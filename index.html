@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UP TGT Biology 2026 - Extreme Hard Mock Test | JobAlerT</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --primary-dark: #093154;
+    --accent: #0d9488;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --purple: #7c3aed;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, 'Noto Sans Devanagari', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  /* Print Watermark (45 deg, 25% opacity) */
+  .print-watermark {
+    display: none;
+  }
+
+  @media print {
+    body {
+      background: #ffffff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .no-print {
+      display: none !important;
+    }
+    .print-watermark {
+      display: flex !important;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+    .print-watermark span {
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: rgba(15, 76, 129, 0.25);
+      opacity: 0.25;
+      transform: rotate(-45deg);
+      white-space: nowrap;
+      user-select: none;
+    }
+    .result-wrapper {
+      box-shadow: none !important;
+      border: 1px solid #cbd5e1 !important;
+      margin: 0 !important;
+      max-width: 100% !important;
+    }
+    .review-card {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+
+  /* Header */
+  .top-banner {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .brand-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+  .brand-sub {
+    font-size: 0.82rem;
+    opacity: 0.9;
+  }
+  .brand-badge {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  /* Start Screen */
+  .start-container {
+    max-width: 760px;
+    margin: 32px auto;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    border: 1px solid var(--border);
+  }
+  .start-header {
+    text-align: center;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+  .start-header h1 {
+    font-size: 1.55rem;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+  .start-header p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .exam-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .meta-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .meta-box .val {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .meta-box .lbl {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .instructions-box {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 16px 18px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+  }
+  .instructions-box h3 {
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+  .instructions-box ul {
+    padding-left: 20px;
+  }
+  .instructions-box li {
+    margin-bottom: 5px;
+  }
+  .name-input-group {
+    margin-bottom: 20px;
+  }
+  .name-input-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 7px;
+    color: var(--primary-dark);
+    font-size: 0.98rem;
+  }
+  .name-input-group input {
+    width: 100%;
+    padding: 13px 15px;
+    font-size: 1rem;
+    border: 2px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .name-input-group input:focus {
+    border-color: var(--primary);
+  }
+  .error-msg {
+    color: var(--danger);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 6px;
+    display: none;
+  }
+  .btn-start {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-start:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 76, 129, 0.25);
+  }
+
+  /* Exam Workspace */
+  .exam-container {
+    display: none;
+    max-width: 1340px;
+    margin: 18px auto;
+    padding: 0 14px;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .exam-container.active {
+    display: flex;
+  }
+  .question-panel {
+    flex: 1;
+    min-width: 0;
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+  .q-topbar {
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-num-badge {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--primary-dark);
+  }
+  .q-tags {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .tag-topic {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 3px 10px;
+    border-radius: 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .tag-marks {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 3px 10px;
+    border-radius: 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .q-body {
+    padding: 22px;
+  }
+  .q-text-en {
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+  .q-text-hi {
+    font-size: 1.01rem;
+    font-weight: 600;
+    color: #1e3a8a;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+
+  /* Statement List Box */
+  .stmt-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .stmt-item {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .stmt-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .stmt-en {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .stmt-hi {
+    font-size: 0.92rem;
+    color: #1e40af;
+    margin-top: 2px;
+  }
+
+  /* Side-by-Side Match Table */
+  .match-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 18px;
+    border: 1px solid #94a3b8;
+    border-radius: 9px;
+  }
+  .match-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+  }
+  .match-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 700;
+    width: 50%;
+    border: 1px solid #64748b;
+  }
+  .match-table td {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    background: #ffffff;
+  }
+  .match-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .m-en {
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .m-hi {
+    font-size: 0.89rem;
+    color: #1e40af;
+    margin-top: 2px;
+  }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .option-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+  }
+  .option-card:hover {
+    border-color: #93c5fd;
+    background: #f0f9ff;
+  }
+  .option-card.selected {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+  .opt-circle {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    margin-top: 2px;
+  }
+  .option-card.selected .opt-circle {
+    background: var(--primary);
+    color: #fff;
+  }
+  .opt-content {
+    flex: 1;
+  }
+  .opt-en {
+    font-weight: 600;
+    font-size: 0.96rem;
+    color: #0f172a;
+  }
+  .opt-hi {
+    font-size: 0.92rem;
+    color: #1e40af;
+    margin-top: 2px;
+  }
+
+  /* Bottom Controls */
+  .q-footer {
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-group-left, .btn-group-right {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 9px 15px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn:hover {
+    opacity: 0.9;
+  }
+  .btn-prev {
+    background: #e2e8f0;
+    color: #1e293b;
+  }
+  .btn-clear {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+  .btn-review {
+    background: #ede9fe;
+    color: #6d28d9;
+  }
+  .btn-next {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-submit {
+    background: var(--success);
+    color: #fff;
+    padding: 10px 18px;
+  }
+
+  /* Sidebar Palette */
+  .sidebar-panel {
+    width: 325px;
+    flex-shrink: 0;
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    padding: 16px;
+    position: sticky;
+    top: 14px;
+  }
+  .timer-box {
+    background: #0f172a;
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .timer-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+  }
+  .timer-val {
+    font-size: 1.65rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #38bdf8;
+  }
+  .timer-val.danger {
+    color: #f87171;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+  .cand-pill {
+    background: #f1f5f9;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 0.76rem;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .dot-ans { background: var(--success); }
+  .dot-notans { background: var(--danger); }
+  .dot-rev { background: var(--purple); }
+  .dot-notvis { background: #e2e8f0; border: 1px solid #94a3b8; }
+
+  .palette-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--primary-dark);
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    max-height: 310px;
+    overflow-y: auto;
+    padding-right: 3px;
+    margin-bottom: 14px;
+  }
+  .p-btn {
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: #334155;
+  }
+  .p-btn.current {
+    outline: 2.5px solid #0284c7;
+    outline-offset: 1px;
+  }
+  .p-btn.answered {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .p-btn.not-answered {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+  .p-btn.marked {
+    background: var(--purple);
+    color: #fff;
+    border-color: var(--purple);
+  }
+
+  /* Result Screen */
+  .result-wrapper {
+    display: none;
+    max-width: 1120px;
+    margin: 24px auto;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 10px 28px rgba(15,23,42,0.09);
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .result-wrapper.active {
+    display: block;
+  }
+  .res-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+  .res-header h2 {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+  }
+  .res-meta {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .btn-print {
+    background: linear-gradient(135deg, #0f4c81, #0284c7);
+    color: #fff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  .score-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .sc-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 16px;
+    text-align: center;
+  }
+  .sc-card.highlight-score {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-color: #3b82f6;
+  }
+  .sc-card.highlight-percentile {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border-color: #22c55e;
+  }
+  .sc-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .sc-value {
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: var(--primary-dark);
+  }
+  .sc-card.highlight-percentile .sc-value {
+    color: #15803d;
+  }
+  .sc-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Filter tabs for solutions */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .f-btn {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+  .f-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Review Cards */
+  .review-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: #fff;
+  }
+  .review-card.correct {
+    border-left: 5px solid var(--success);
+  }
+  .review-card.wrong {
+    border-left: 5px solid var(--danger);
+  }
+  .review-card.skipped {
+    border-left: 5px solid #94a3b8;
+  }
+  .rev-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rev-status {
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+  .st-correct { background: #dcfce7; color: #166534; }
+  .st-wrong { background: #fee2e2; color: #991b1b; }
+  .st-skipped { background: #f1f5f9; color: #475569; }
+
+  .rev-opt {
+    padding: 8px 12px;
+    border-radius: 7px;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    border: 1px solid #e2e8f0;
+  }
+  .rev-opt.ans-true {
+    background: #dcfce7;
+    border-color: #22c55e;
+    font-weight: 700;
+  }
+  .rev-opt.ans-user-wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+  }
+  .exp-box {
+    margin-top: 12px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
+  .exp-box strong {
+    color: #92400e;
+  }
+
+  @media (max-width: 900px) {
+    .exam-container.active {
+      flex-direction: column;
+    }
+    .sidebar-panel {
+      width: 100%;
+      position: static;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Diagonal 45-degree Watermark (25% opacity) for Printed / Saved PDF -->
+<div class="print-watermark">
+  <span>JobAlerT (@JobAlerT678)</span>
+</div>
+
+<div class="top-banner no-print">
+  <div>
+    <div class="brand-title">JobAlerT | UP TGT Biology 2026 All-India Mock Test</div>
+    <div class="brand-sub">Official 2026 New Pattern • Extreme Hard Bilingual Series (Zoology + Botany)</div>
+  </div>
+  <div class="brand-badge">Telegram: @JobAlerT678</div>
+</div>
+
+<!-- PAGE 1: CANDIDATE ENTRY & INSTRUCTIONS -->
+<div id="startScreen" class="start-container">
+  <div class="start-header">
+    <h1>UP TGT BIOLOGY (जीव विज्ञान) — MOCK TEST 2026</h1>
+    <p>Complete Official Syllabus Coverage • Mixed Anti-Guessing New Pattern</p>
+  </div>
+
+  <div class="exam-meta-grid">
+    <div class="meta-box">
+      <div class="val">90</div>
+      <div class="lbl">Total Questions</div>
+    </div>
+    <div class="meta-box">
+      <div class="val">270</div>
+      <div class="lbl">Maximum Marks</div>
+    </div>
+    <div class="meta-box">
+      <div class="val">90 Mins</div>
+      <div class="lbl">Duration (Countdown)</div>
+    </div>
+    <div class="meta-box">
+      <div class="val">+3 / -1</div>
+      <div class="lbl">Marking Scheme</div>
+    </div>
+  </div>
+
+  <div class="instructions-box">
+    <h3>Exam Pattern & Instructions (परीक्षा पैटर्न एवं निर्देश):</h3>
+    <ul>
+      <li><strong>Mixed Question Architecture (90 Questions):</strong> One-Liner (38), 4-Statement Based (11), 5-Statement Based (12), and Side-by-Side Match the Following (29) are completely shuffled in sequence.</li>
+      <li><strong>Bilingual Display:</strong> Every question, statement, matching table, option, and explanation is presented in both <strong>English &amp; Hindi</strong>.</li>
+      <li><strong>Negative Marking:</strong> <strong>+3 marks</strong> for each correct answer and <strong>-1 mark</strong> for each incorrect response. Unattempted questions carry 0 marks.</li>
+      <li><strong>Expected Percentile &amp; PDF Scorecard:</strong> View your live Expected Percentile and download/print your watermarked JobAlerT PDF response sheet immediately after submission.</li>
+    </ul>
+  </div>
+
+  <div class="name-input-group">
+    <label for="candidateName">Enter Candidate Full Name / अभ्यर्थी का पूरा नाम दर्ज करें *</label>
+    <input type="text" id="candidateName" placeholder="e.g., Ananya Verma / अनन्या वर्मा" autocomplete="off" />
+    <div id="nameError" class="error-msg">Please enter your full name before starting the test. / कृपया परीक्षा शुरू करने से पहले अपना नाम दर्ज करें।</div>
+  </div>
+
+  <button class="btn-start" onclick="startTest()">Start UP TGT Biology 2026 Mock Test &rarr;</button>
+</div>
+
+<!-- PAGE 2: INTERACTIVE TEST ENGINE -->
+<div id="examScreen" class="exam-container no-print">
+  <div class="question-panel">
+    <div class="q-topbar">
+      <div class="q-num-badge" id="qHeaderNum">Question 1 of 90</div>
+      <div class="q-tags">
+        <span class="tag-topic" id="qTopicTag">Topic</span>
+        <span class="tag-marks">+3 / -1 Marks</span>
+      </div>
+    </div>
+
+    <div class="q-body" id="questionBody">
+      <!-- Dynamic Question Content -->
+    </div>
+
+    <div class="q-footer">
+      <div class="btn-group-left">
+        <button class="btn btn-prev" onclick="prevQuestion()">&larr; Previous</button>
+        <button class="btn btn-clear" onclick="clearResponse()">Clear Response</button>
+        <button class="btn btn-review" onclick="toggleMarkReview()">Mark for Review</button>
+      </div>
+      <div class="btn-group-right">
+        <button class="btn btn-next" onclick="saveAndNext()">Save &amp; Next &rarr;</button>
+        <button class="btn btn-submit" onclick="confirmSubmit()">Submit Test</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-panel">
+    <div class="timer-box">
+      <div class="timer-label">Time Remaining</div>
+      <div class="timer-val" id="timerDisplay">90:00</div>
+    </div>
+
+    <div class="cand-pill" id="displayCandName">Candidate: Student</div>
+
+    <div class="legend-grid">
+      <div class="legend-item"><span class="dot dot-ans"></span> Answered (<span id="cntAns">0</span>)</div>
+      <div class="legend-item"><span class="dot dot-notans"></span> Not Answered (<span id="cntNotAns">0</span>)</div>
+      <div class="legend-item"><span class="dot dot-rev"></span> Marked Review (<span id="cntRev">0</span>)</div>
+      <div class="legend-item"><span class="dot dot-notvis"></span> Not Visited (<span id="cntNotVis">90</span>)</div>
+    </div>
+
+    <div class="palette-title">Question Palette (1 – 90)</div>
+    <div class="palette-grid" id="paletteGrid"></div>
+
+    <button class="btn btn-submit" style="width:100%;" onclick="confirmSubmit()">Final Submit &amp; View Result</button>
+  </div>
+</div>
+
+<!-- PAGE 3: RESULT & DETAILED BILINGUAL SOLUTIONS -->
+<div id="resultScreen" class="result-wrapper">
+  <div class="res-header">
+    <div>
+      <h2>UP TGT Biology 2026 — Official Scorecard &amp; Analysis</h2>
+      <div class="res-meta" id="resCandidateInfo">Candidate: — | Date: — | Time Taken: —</div>
+    </div>
+    <button class="btn-print no-print" onclick="window.print()">&#128424; Print / Save Result PDF</button>
+  </div>
+
+  <!-- Primary Score & Expected Percentile Cards (Clean Layout without sliding bar) -->
+  <div class="score-cards-grid">
+    <div class="sc-card highlight-score">
+      <div class="sc-title">Total Score</div>
+      <div class="sc-value" id="resTotalScore">0 / 270</div>
+      <div class="sc-sub">+3 Correct | -1 Wrong</div>
+    </div>
+    <div class="sc-card highlight-percentile">
+      <div class="sc-title">Expected Percentile</div>
+      <div class="sc-value" id="resPercentile">0.00%ile</div>
+      <div class="sc-sub">UP TGT 2026 Normalized</div>
+    </div>
+    <div class="sc-card">
+      <div class="sc-title">Correct Answers</div>
+      <div class="sc-value" style="color:var(--success);" id="resCorrect">0</div>
+      <div class="sc-sub" id="resPosMarks">+0 Marks</div>
+    </div>
+    <div class="sc-card">
+      <div class="sc-title">Incorrect Answers</div>
+      <div class="sc-value" style="color:var(--danger);" id="resWrong">0</div>
+      <div class="sc-sub" id="resNegMarks">-0 Marks</div>
+    </div>
+    <div class="sc-card">
+      <div class="sc-title">Unattempted</div>
+      <div class="sc-value" style="color:var(--muted);" id="resSkipped">0</div>
+      <div class="sc-sub">0 Marks</div>
+    </div>
+    <div class="sc-card">
+      <div class="sc-title">Accuracy</div>
+      <div class="sc-value" style="color:var(--primary);" id="resAccuracy">0.00%</div>
+      <div class="sc-sub">Attempted Precision</div>
+    </div>
+  </div>
+
+  <div class="filter-bar no-print">
+    <button class="f-btn active" onclick="filterSolutions('all', this)">All Questions (90)</button>
+    <button class="f-btn" onclick="filterSolutions('correct', this)">Correct Only</button>
+    <button class="f-btn" onclick="filterSolutions('wrong', this)">Incorrect Only</button>
+    <button class="f-btn" onclick="filterSolutions('skipped', this)">Unattempted Only</button>
+  </div>
+
+  <div id="solutionsContainer"></div>
+</div>
+
+<script>
+const QUESTIONS = [{"type": "match", "topic": "Non-Chordata (Larval Forms)", "q_en": "Match List-I (Invertebrate Genus) with List-II (Characteristic Larval Stage):", "q_hi": "सूची-I (अकशेरुकी वंश) को सूची-II (विशिष्ट लार्वा अवस्था) के साथ सुमेलित करें:", "col1_en": ["A. Aurelia", "B. Taenia solium", "C. Nereis", "D. Asterias"], "col2_en": ["1. Trochophore", "2. Bipinnaria and Brachiolaria", "3. Ephyra", "4. Hexacanth / Cysticercus"], "col1_hi": ["A. ऑरेलिया (Aurelia)", "B. टीनिया सोलियम (Taenia solium)", "C. नेरीस (Nereis)", "D. एस्टेरियास (Asterias)"], "col2_hi": ["1. ट्रोकोफोर (Trochophore)", "2. बाइपिनेरिया और ब्रैकियोलेरिया", "3. एफाइरा (Ephyra)", "4. हेक्साकैंथ / सिस्टीसर्कस"], "opts_en": ["A-4, B-3, C-2, D-1", "A-3, B-1, C-4, D-2", "A-3, B-4, C-1, D-2", "A-2, B-4, C-1, D-3"], "opts_hi": ["A-4, B-3, C-2, D-1", "A-3, B-1, C-4, D-2", "A-3, B-4, C-1, D-2", "A-2, B-4, C-1, D-3"], "ans": 2, "exp_en": "Aurelia -> Ephyra formed by strobilation of scyphistoma (A-3); Taenia solium -> Hexacanth (oncosphere) & Cysticercus (bladderworm) (B-4); Nereis -> Trochophore (C-1); Asterias -> Bipinnaria & Brachiolaria (D-2).", "exp_hi": "ऑरेलिया -> एफाइरा (A-3); टीनिया सोलियम -> हेक्साकैंथ / सिस्टीसर्कस (B-4); नेरीस -> ट्रोकोफोर (C-1); एस्टेरियास -> बाइपिनेरिया और ब्रैकियोलेरिया (D-2)।", "id": 1}, {"type": "oneliner", "topic": "Plant Physiology (Photosynthesis)", "q_en": "How many total ATP and NADPH molecules are required to synthesize one molecule of glucose via the C4 (Hatch-Slack) pathway in maize?", "q_hi": "मक्का (maize) में C4 (हैच-स्लैक) पथ के माध्यम से ग्लूकोज के एक अणु के संश्लेषण के लिए कुल कितने ATP और NADPH अणुओं की आवश्यकता होती है?", "opts_en": ["18 ATP and 12 NADPH", "30 ATP and 18 NADPH", "24 ATP and 12 NADPH", "30 ATP and 12 NADPH"], "opts_hi": ["18 ATP और 12 NADPH", "30 ATP और 18 NADPH", "24 ATP और 12 NADPH", "30 ATP और 12 NADPH"], "ans": 3, "exp_en": "In C4 plants, regenerating PEP from pyruvate requires 2 extra ATP per CO2 fixed (12 extra ATP for 6 CO2), added to the 18 ATP and 12 NADPH of the Calvin cycle = 30 ATP and 12 NADPH per glucose.", "exp_hi": "C4 पौधों में पाइरूवेट से PEP के पुनरुत्पादन के लिए प्रति CO2 स्थिरीकरण 2 अतिरिक्त ATP (6 CO2 के लिए 12 अतिरिक्त ATP) की आवश्यकता होती है, जिसे केल्विन चक्र के 18 ATP और 12 NADPH में जोड़ने पर प्रति ग्लूकोज 30 ATP और 12 NADPH बनते हैं।", "id": 2}, {"type": "oneliner", "topic": "Protochordata (Herdmania)", "q_en": "Why is Herdmania considered to undergo retrogressive metamorphosis?", "q_hi": "हर्डमानिया (Herdmania) में प्रतिगामी कायांतरण (retrogressive metamorphosis) क्यों माना जाता है?", "opts_en": ["The active free-swimming ascidian tadpole with notochord and dorsal nerve cord degenerates into a sedentary bag-like adult", "The sedentary larva transforms into a highly active pelagic adult with a well-developed notochord", "The adult retains larval gills and tail throughout its reproductive life (neoteny)", "The adult develops a bony vertebral column replacing the cartilaginous notochord"], "opts_hi": ["पृष्ठरज्जु और पृष्ठीय तंत्रिका रज्जु वाला सक्रिय मुक्त-प्लावी एसीडियन टैडपोल हासित होकर स्थानबद्ध थैलीनुमा वयस्क बन जाता है", "स्थानबद्ध लार्वा सुविकसित पृष्ठरज्जु वाले अत्यधिक सक्रिय वेलापवर्ती वयस्क में बदल जाता है", "वयस्क अपने संपूर्ण प्रजनन जीवन में लार्वा क्लोम और पूंछ बनाए रखता है (नियोटेनी)", "वयस्क उपास्थिल पृष्ठरज्जु के स्थान पर अस्थिल कशेरुक दंड विकसित कर लेता है"], "ans": 0, "exp_en": "In Herdmania, the free-swimming ascidian tadpole possesses advanced chordate features (notochord in tail, dorsal hollow nerve cord, ocellus, statocyst), all of which degenerate during metamorphosis into a sedentary adult.", "exp_hi": "हर्डमानिया में मुक्त-प्लावी एसीडियन टैडपोल में उन्नत कॉर्डेट लक्षण (पूंछ में पृष्ठरज्जु, पृष्ठीय खोखली तंत्रिका रज्जु, नेत्रक) होते हैं, जो कायांतरण के दौरान नष्ट होकर स्थानबद्ध वयस्क बनाते हैं।", "id": 3}, {"type": "oneliner", "topic": "Animal Physiology (Muscle)", "q_en": "During skeletal muscle contraction, binding of ATP to the myosin head directly triggers which immediate molecular event?", "q_hi": "कंकाल पेशी संकुचन के दौरान, मायोसिन शीर्ष (myosin head) से ATP का जुड़ना सीधे किस तात्कालिक आणविक घटना को प्रेरित करता है?", "opts_en": ["Release of Ca2+ ions from the terminal cisternae of sarcoplasmic reticulum", "Detachment of the myosin head from the actin active site", "The power stroke pulling the actin filament toward the M-line", "Exposure of myosin-binding sites on the tropomyosin strand"], "opts_hi": ["सार्कोप्लाज्मिक रेटिकुलम के टर्मिनल सिस्टर्नी से Ca2+ आयनों का मोचन", "एक्टिन सक्रिय स्थल से मायोसिन शीर्ष का पृथक्करण (detachment)", "एक्टिन तंतु को M-रेखा की ओर खींचने वाला पावर स्ट्रोक (power stroke)", "ट्रोपोमायोसिन रज्जुक पर मायोसिन-बंधी स्थलों का अनावरण"], "ans": 1, "exp_en": "In the cross-bridge cycle, binding of a fresh ATP molecule to the myosin head reduces its affinity for actin, causing myosin to detach from actin before ATP hydrolysis cocks the head.", "exp_hi": "क्रॉस-ब्रिज चक्र में, मायोसिन शीर्ष से एक नए ATP अणु के जुड़ने से एक्टिन के प्रति उसकी बंधुता कम हो जाती है, जिससे ATP जल-अपघटन से पहले मायोसिन एक्टिन से अलग हो जाता है।", "id": 4}, {"type": "stmt4", "topic": "Protozoa (Plasmodium)", "q_en": "Consider the following four statements regarding the life cycle of Plasmodium vivax:", "q_hi": "प्लाज्मोडियम वाइवैक्स (Plasmodium vivax) के जीवन चक्र के संबंध में निम्नलिखित चार कथनों पर विचार करें:", "stmts_en": ["1. Schizogony in human hepatocytes is cryptozoic and exo-erythrocytic, producing cryptozoites and metacryptozoites.", "2. Gametocytes undergo gametogony and fertilization inside the human spleen and bone marrow.", "3. The motile zygote (ookinete) encysts on the outer hemocoelic wall of the mosquito's crop to become an oocyst.", "4. Schuffner's dots appear as eosinophilic stipplings in the cytoplasm of host erythrocytes infected by trophozoites."], "stmts_hi": ["1. मानव यकृत कोशिकाओं में शाइजोगोनी क्रिप्टोजोइक और बाह्य-रक्ताणुक होती है, जो क्रिप्टोजोइट्स और मेटाक्रिप्टोजोइट्स उत्पन्न करती है।", "2. युग्मकजनक (Gametocytes) मानव प्लीहा और अस्थि मज्जा के भीतर युग्मकजनन और निषेचन करते हैं।", "3. गतिशील युग्मनज (ookinete) मच्छर के क्रॉप की बाहरी हीमोसीलिक भित्ति पर पुटीबद्ध होकर ऊसिस्ट बन जाता है।", "4. ट्रोफोजोइट्स द्वारा संक्रमित परपोषी रक्ताणुओं के कोशिकाद्रव्य में इओसिनोफिलिक बिंदुओं के रूप में शफनर के बिंदु (Schuffner's dots) दिखाई देते हैं।"], "opts_en": ["All 1, 2, 3 and 4 are correct", "Only 1, 3 and 4 are correct", "Only 2 and 3 are correct", "Only 1 and 4 are correct"], "opts_hi": ["सभी 1, 2, 3 और 4 सही हैं", "केवल 1, 3 और 4 सही हैं", "केवल 2 और 3 सही हैं", "केवल 1 और 4 सही हैं"], "ans": 3, "exp_en": "Statements 1 and 4 are correct. Statement 2 is false because gametogony and fertilization occur in the midgut (stomach) of female Anopheles, not humans. Statement 3 is false because the ookinete encysts on the stomach (midgut) wall, not the crop.", "exp_hi": "कथन 1 और 4 सही हैं। कथन 2 गलत है क्योंकि युग्मकजनन और निषेचन मादा एनोफिलीज के आमाशय (मध्यांत्र) में होते हैं। कथन 3 गलत है क्योंकि ऊकिनेट आमाशय की भित्ति पर पुटीबद्ध होता है, क्रॉप पर नहीं।", "id": 5}, {"type": "oneliner", "topic": "Platyhelminthes (Fasciola)", "q_en": "What is the exact sequence of larval stages in the digenetic life cycle of Fasciola hepatica starting from the fertilized egg?", "q_hi": "फैसिओला हिपैटिका (Fasciola hepatica) के द्विपोषदीय जीवन चक्र में निषेचित अंडे से शुरू होने वाली लार्वा अवस्थाओं का सही क्रम क्या है?", "opts_en": ["Miracidium → Sporocyst → Redia → Cercaria → Metacercaria", "Miracidium → Redia → Sporocyst → Cercaria → Metacercaria", "Oncosphere → Miracidium → Sporocyst → Redia → Cercaria", "Sporocyst → Miracidium → Cercaria → Redia → Metacercaria"], "opts_hi": ["मिरासिडियम → स्पोरोसिस्ट → रेडिया → सर्केरिया → मेटासर्केरिया", "मिरासिडियम → रेडिया → स्पोरोसिस्ट → सर्केरिया → मेटासर्केरिया", "ऑन्कोस्फीयर → मिरासिडियम → स्पोरोसिस्ट → रेडिया → सर्केरिया", "स्पोरोसिस्ट → मिरासिडियम → सर्केरिया → रेडिया → मेटासर्केरिया"], "ans": 0, "exp_en": "The correct developmental order in Fasciola hepatica is: Egg → Miracidium (infects snail Lymnaea) → Sporocyst → Redia → Cercaria (leaves snail) → Metacercaria (infective stage to sheep).", "exp_hi": "फैसिओला हिपैटिका में विकास का सही क्रम है: अंडा → मिरासिडियम (घोंघे को संक्रमित करता है) → स्पोरोसिस्ट → रेडिया → सर्केरिया → मेटासर्केरिया (भेड़ के लिए संक्रामक अवस्था)।", "id": 6}, {"type": "stmt4", "topic": "Bryophytes & Pteridophytes", "q_en": "Evaluate the following four statements comparing Bryophytes and Pteridophytes:", "q_hi": "ब्रायोफाइट्स और टेरिडोफाइट्स की तुलना करने वाले निम्नलिखित चार कथनों का मूल्यांकन करें:", "stmts_en": ["1. In Funaria, the peristome consists of a single ring of 16 hygroscopic arthrodontous teeth.", "2. Selaginella is strictly homosporous and lacks a ligule on the adaxial base of its microphylls.", "3. Equisetum stems have vascular bundles arranged in two rings with prominent carinal and vallecular canals, and elaters are absent on spores.", "4. Rhynia gwynne-vaughanii was a rootless, leafless Silurian-Devonian vascular plant with dichotomously branched aerial axes and terminal sporangia."], "stmts_hi": ["1. फ्यूनेरिया (Funaria) में परिमुख (peristome) 16 आर्द्रताग्राही आर्थ्रोडॉन्टस दांतों के एकल वलय से बना होता है।", "2. सिलेजिनेला (Selaginella) पूर्णतः समबीजाणुक है और इसके लघुपर्णों के अभ्यक्ष आधार पर जिह्विका (ligule) का अभाव होता है।", "3. इक्वीसिटम (Equisetum) के तनों में दो वलयों में संवहन बंडल तथा कैरिनल और वैलेकुलर नाल होती हैं, और बीजाणुओं पर इलेटर्स अनुपस्थित होते हैं।", "4. राइनिया ग्विनी-वॉघनी (Rhynia gwynne-vaughanii) द्विभाजी शाखित वायवीय अक्षों और शीर्षस्थ बीजाणुधानियों वाला एक मूलहीन, पर्णहीन सिल्यूरियन-डेवोनियन संवहनी पादप था।"], "opts_en": ["Only 4 is correct", "Only 3 and 4 are correct", "Only 1 and 4 are correct", "Only 2 and 3 are correct"], "opts_hi": ["केवल 4 सही है", "केवल 3 और 4 सही हैं", "केवल 1 और 4 सही हैं", "केवल 2 और 3 सही हैं"], "ans": 0, "exp_en": "Only statement 4 is correct! Funaria has a double peristome of 32 teeth (16 outer + 16 inner - 1 is false); Selaginella is heterosporous and ligulate (2 is false); Equisetum spores have 4 ribbon-like hygroscopic elaters formed from perispore (3 is false).", "exp_hi": "केवल कथन 4 सही है! फ्यूनेरिया में 32 दांतों का दोहरा परिमुख होता है (1 गलत); सिलेजिनेला विषमबीजाणुक और जिह्विकीय है (2 गलत); इक्वीसिटम के बीजाणुओं पर 4 रिबन जैसे आर्द्रताग्राही इलेटर्स होते हैं (3 गलत)।", "id": 7}, {"type": "match", "topic": "Pteridophytes (Comparative)", "q_en": "Match List-I (Pteridophyte) with List-II (Common Name & Stelar Type):", "q_hi": "सूची-I (टेरिडोफाइट) को सूची-II (सामान्य नाम और रंभ प्रकार) के साथ सुमेलित करें:", "col1_en": ["A. Lycopodium clavatum", "B. Selaginella kraussiana", "C. Equisetum arvense", "D. Marsilea minuta"], "col2_en": ["1. Horsetail / Scouring rush; Ectophloic siphonostele with carinal canals", "2. Water fern / Pepperwort; Amphiphloic solenostele", "3. Club moss; Plectostele with alternating xylem and phloem plates", "4. Spike moss / Little club moss; Polystelic with trabeculated endodermis"], "col1_hi": ["A. लाइकोपोडियम क्लैवेटम", "B. सिलेजिनेला क्रॉसियाना", "C. इक्वीसिटम आर्वेन्स", "D. मार्सीलिया माइन्यूटा"], "col2_hi": ["1. हॉर्सटेल / स्काउरिंग रश; कैरिनल नालों वाला बाह्यफ्लोएमी नालरंभ", "2. वॉटर फर्न / पेपरवॉर्ट; उभयफ्लोएमी सोलेनोस्टील", "3. क्लब मॉस; एकांतरित जाइलम और फ्लोएम पट्टिकाओं वाला प्लेक्टोस्टील", "4. स्पाइक मॉस; ट्रैबेक्युलेटेड अंतस्त्वचा वाला बहुरंभ (polystelic)"], "opts_en": ["A-3, B-1, C-4, D-2", "A-2, B-4, C-1, D-3", "A-3, B-4, C-1, D-2", "A-4, B-3, C-2, D-1"], "opts_hi": ["A-3, B-1, C-4, D-2", "A-2, B-4, C-1, D-3", "A-3, B-4, C-1, D-2", "A-4, B-3, C-2, D-1"], "ans": 2, "exp_en": "Lycopodium clavatum -> Club moss / Plectostele (A-3); Selaginella kraussiana -> Spike moss / Polystelic with trabeculae (B-4); Equisetum -> Horsetail / Ectophloic siphonostele (C-1); Marsilea -> Water fern / Amphiphloic solenostele (D-2).", "exp_hi": "लाइकोपोडियम क्लैवेटम -> क्लब मॉस / प्लेक्टोस्टील (A-3); सिलेजिनेला क्रॉसियाना -> स्पाइक मॉस / ट्रैबेक्युली (B-4); इक्वीसिटम -> हॉर्सटेल (C-1); मार्सीलिया -> वॉटर फर्न / उभयफ्लोएमी सोलेनोस्टील (D-2)।", "id": 8}, {"type": "oneliner", "topic": "Biotechnology (Agrobacterium)", "q_en": "During Agrobacterium tumefaciens-mediated plant transformation, which Vir proteins act as site-specific endonucleases to nick the 25-bp right and left T-DNA border repeats?", "q_hi": "एग्रोबैक्टीरियम ट्यूमेफेसियन्स (Agrobacterium tumefaciens) मध्यस्थ पादप रूपांतरण के दौरान, कौन-से Vir प्रोटीन 25-bp दाएं और बाएं T-DNA सीमा पुनरावृत्तियों को काटने के लिए स्थल-विशिष्ट एंडोन्यूक्लिएज के रूप में कार्य करते हैं?", "opts_en": ["VirA and VirG", "VirD1 and VirD2", "VirC1 and VirF", "VirE2 and VirB1"], "opts_hi": ["VirA और VirG", "VirD1 और VirD2", "VirC1 और VirF", "VirE2 और VirB1"], "ans": 1, "exp_en": "Acetosyringone activates the VirA/VirG two-component system, inducing vir gene expression; VirD1 and VirD2 act together as an endonuclease to nick the T-DNA borders, with VirD2 remaining covalently attached to the 5' end of the T-strand.", "exp_hi": "एसिटोसिरिंगोन VirA/VirG द्वि-घटक तंत्र को सक्रिय करता है; VirD1 और VirD2 मिलकर एंडोन्यूक्लिएज के रूप में T-DNA सीमाओं को काटते हैं, तथा VirD2 T-रज्जुक के 5' सिरे से सहसंयोजक रूप से जुड़ा रहता है।", "id": 9}, {"type": "oneliner", "topic": "Comparative Anatomy (Chordates)", "q_en": "In adult birds (Aves) and mammals, which embryonic aortic arch persists to form the systemic arch, and in which direction does it curve?", "q_hi": "वयस्क पक्षियों (Aves) और स्तनधारियों में, कौन-सा भ्रूणीय महाधमनी चाप (aortic arch) दैहिक चाप (systemic arch) बनाने के लिए बना रहता है, और यह किस दिशा में मुड़ता है?", "opts_en": ["Arch V in both; symmetric on both sides", "Arch IV in birds (left) and Arch VI in mammals (right)", "Arch IV in both; curves to the right in birds and to the left in mammals", "Arch III in both; curves to the left in birds and right in mammals"], "opts_hi": ["दोनों में चाप V; दोनों ओर सममित", "पक्षियों में चाप IV (बाएं) और स्तनधारियों में चाप VI (दाएं)", "दोनों में चाप IV; पक्षियों में दाईं ओर और स्तनधारियों में बाईं ओर मुड़ता है", "दोनों में चाप III; पक्षियों में बाईं ओर और स्तनधारियों में दाईं ओर मुड़ता है"], "ans": 2, "exp_en": "In both birds and mammals, the systemic aorta develops from the 4th embryonic aortic arch, but birds retain only the right systemic arch whereas mammals retain only the left systemic arch.", "exp_hi": "पक्षियों और स्तनधारियों दोनों में दैहिक महाधमनी चौथे भ्रूणीय महाधमनी चाप से विकसित होती है, परंतु पक्षियों में केवल दायां दैहिक चाप जबकि स्तनधारियों में केवल बायां दैहिक चाप बना रहता है।", "id": 10}, {"type": "stmt5", "topic": "Non-Chordata (Arthropoda & Mollusca)", "q_en": "Analyze the following five statements regarding Arthropods and Molluscs:", "q_hi": "आर्थ्रोपोड्स और मोलस्क्स के संबंध में निम्नलिखित पांच कथनों का विश्लेषण करें:", "stmts_en": ["1. In Palaemon (prawn), the green glands (antennary glands) open at the base of the antennae via renal apertures.", "2. In Periplaneta, blood (hemolymph) contains hemocyanin dissolved in plasma for oxygen transport.", "3. Torsion in gastropods (e.g., Pila) twists the visceral mass 180° counterclockwise during larval development, crossing the pleurovisceral nerve connectives into a figure-of-8 (chiastoneury).", "4. Book lungs are the exclusive respiratory organs of aquatic crustaceans such as crabs and prawns.", "5. Glochidium larva of Unio is an ectoparasite on the gills and fins of freshwater fishes."], "stmts_hi": ["1. पैलीमॉन (झींगा) में, हरित ग्रंथियां (शृंगिका ग्रंथियां) वृक्क छिद्रों के माध्यम से शृंगिकाओं के आधार पर खुलती हैं।", "2. पेरिप्लैनेटा में, रक्त (हीमोलिम्फ) में ऑक्सीजन परिवहन के लिए प्लाज्मा में घुला हीमोसायनिन होता है।", "3. गैस्ट्रोपोड्स (जैसे पाइला) में ऐंठन (Torsion) लार्वा विकास के दौरान अंतरंग पिंड को 180° वामावर्त घुमाती है, जिससे प्लूरोविसरल तंत्रिका संयोजी 8 के आकार (chiastoneury) में पार हो जाते हैं।", "4. पुस्त-फुफ्फुस (Book lungs) केकड़ों और झींगों जैसे जलीय क्रस्टेशियंस के अनन्य श्वसन अंग हैं।", "5. यूनियो (Unio) का ग्लोकिडियम लार्वा अलवणजलीय मछलियों के क्लोम और पंखों पर एक बाह्यपरजीवी है।"], "opts_en": ["Only 1, 2 and 4 are correct", "Only 2, 3 and 5 are correct", "Only 1, 3 and 5 are correct", "All 1, 2, 3, 4 and 5 are correct"], "opts_hi": ["केवल 1, 2 और 4 सही हैं", "केवल 2, 3 और 5 सही हैं", "केवल 1, 3 और 5 सही हैं", "सभी 1, 2, 3, 4 और 5 सही हैं"], "ans": 2, "exp_en": "Statements 1, 3, and 5 are correct. Statement 2 is false because cockroach hemolymph lacks respiratory pigments (O2 is delivered directly via tracheoles). Statement 4 is false because book lungs occur in terrestrial arachnids (scorpions, spiders), whereas crustaceans use gills.", "exp_hi": "कथन 1, 3 और 5 सही हैं। कथन 2 गलत है क्योंकि कॉकरोच के हीमोलिम्फ में श्वसन वर्णक नहीं होते। कथन 4 गलत है क्योंकि पुस्त-फुफ्फुस स्थलीय एरेक्निड्स (बिच्छू, मकड़ी) में होते हैं।", "id": 11}, {"type": "match", "topic": "Molecular Biology (Inhibitors)", "q_en": "Match List-I (Antibiotic / Toxin) with List-II (Specific Molecular Target):", "q_hi": "सूची-I (प्रतिजैविक / आविष) को सूची-II (विशिष्ट आणविक लक्ष्य) के साथ सुमेलित करें:", "col1_en": ["A. Rifampicin", "B. Alpha-amanitin", "C. Chloramphenicol", "D. Cycloheximide"], "col2_en": ["1. Inhibits peptidyl transferase of eukaryotic 60S ribosomal subunit", "2. Binds beta-subunit of bacterial RNA polymerase, blocking transcription initiation", "3. Inhibits peptidyl transferase of prokaryotic 50S ribosomal subunit", "4. Potent inhibitor of eukaryotic RNA Polymerase II"], "col1_hi": ["A. रिफैम्पिसिन (Rifampicin)", "B. अल्फा-अमैनिटिन (Alpha-amanitin)", "C. क्लोरैम्फेनिकॉल (Chloramphenicol)", "D. साइक्लोहेक्सिमाइड (Cycloheximide)"], "col2_hi": ["1. यूकैरियोटिक 60S राइबोसोमल उप-इकाई के पेप्टिडाइल ट्रांसफरेज़ को संदमित करता है", "2. जीवाणु आरएनए पॉलीमरेज़ की बीटा-उपइकाई से जुड़कर अनुलेखन प्रारंभन को रोकता है", "3. प्रोकैरियोटिक 50S राइबोसोमल उप-इकाई के पेप्टिडाइल ट्रांसफरेज़ को संदमित करता है", "4. यूकैरियोटिक आरएनए पॉलीमरेज़ II का प्रबल संदमक"], "opts_en": ["A-4, B-2, C-1, D-3", "A-2, B-3, C-4, D-1", "A-1, B-4, C-3, D-2", "A-2, B-4, C-3, D-1"], "opts_hi": ["A-4, B-2, C-1, D-3", "A-2, B-3, C-4, D-1", "A-1, B-4, C-3, D-2", "A-2, B-4, C-3, D-1"], "ans": 3, "exp_en": "Rifampicin -> Bacterial RNA Pol beta-subunit (A-2); Alpha-amanitin -> Eukaryotic RNA Pol II (B-4); Chloramphenicol -> Bacterial 50S peptidyl transferase (C-3); Cycloheximide -> Eukaryotic 60S peptidyl transferase (D-1).", "exp_hi": "रिफैम्पिसिन -> जीवाणु आरएनए पॉलीमरेज़ (A-2); अल्फा-अमैनिटिन -> यूकैरियोटिक आरएनए पॉलीमरेज़ II (B-4); क्लोरैम्फेनिकॉल -> प्रोकैरियोटिक 50S (C-3); साइक्लोहेक्सिमाइड -> यूकैरियोटिक 60S (D-1)।", "id": 12}, {"type": "match", "topic": "Ecology (Interactions)", "q_en": "Match List-I (Ecological Interaction) with List-II (Classic Biological Example):", "q_hi": "सूची-I (पारिस्थितिक पारस्परिक क्रिया) को सूची-II (उत्कृष्ट जैविक उदाहरण) के साथ सुमेलित करें:", "col1_en": ["A. Amensalism (- / 0)", "B. Protocooperation (+ / + non-obligatory)", "C. Brood parasitism", "D. Obligate mutualism (+ / +)"], "col2_en": ["1. Adamsia (sea anemone) attached to the gastropod shell of Eupagurus (hermit crab)", "2. Penicillium notatum secreting penicillin inhibiting Staphylococcus growth", "3. Pronuba (Tegeticula) yuccasella moth pollinating Yucca flowers", "4. Eudynamys scolopaceus (Asian koel) laying eggs in the nest of Corvus splendens (crow)"], "col1_hi": ["A. असहभोजिता / अमैनसलिज्म (- / 0)", "B. आद्य-सहयोग / प्रोटोकोऑपरेशन (+ / +)", "C. अंड परजीविता (Brood parasitism)", "D. अविकल्पी सहोपकारिता (+ / +)"], "col2_hi": ["1. यूपैगुरस (हर्मिट केकड़ा) के कवच पर जुड़ा एडम्सिया (समुद्री एनीमोन)", "2. पेनिसिलियम नोटेटम द्वारा पेनिसिलिन स्रावित कर स्टैफिलोकोकस वृद्धि को रोकना", "3. युक्का (Yucca) के पुष्पों का परागण करने वाला प्रोनुबा शलभ", "4. कोयल द्वारा कौवे के घोंसले में अंडे देना"], "opts_en": ["A-2, B-1, C-4, D-3", "A-2, B-4, C-1, D-3", "A-1, B-2, C-3, D-4", "A-3, B-1, C-4, D-2"], "opts_hi": ["A-2, B-1, C-4, D-3", "A-2, B-4, C-1, D-3", "A-1, B-2, C-3, D-4", "A-3, B-1, C-4, D-2"], "ans": 0, "exp_en": "Amensalism -> Penicillium inhibiting bacteria (A-2); Protocooperation -> Hermit crab & sea anemone (B-1); Brood parasitism -> Koel & crow (C-4); Obligate mutualism -> Yucca & Pronuba moth (D-3).", "exp_hi": "अमैनसलिज्म -> पेनिसिलियम द्वारा जीवाणु संदमन (A-2); प्रोटोकोऑपरेशन -> हर्मिट केकड़ा और समुद्री एनीमोन (B-1); अंड परजीविता -> कोयल और कौवा (C-4); अविकल्पी सहोपकारिता -> युक्का और प्रोनुबा शलभ (D-3)।", "id": 13}, {"type": "oneliner", "topic": "Plant Anatomy (Anomalous Growth)", "q_en": "In the stem of Dracaena, anomalous secondary growth occurs via:", "q_hi": "ड्रेसीना (Dracaena) के तने में असंगत द्वितीयक वृद्धि (anomalous secondary growth) किसके माध्यम से होती है?", "opts_en": ["Included (interxylary) phloem islands formed by a single persistent cambium", "Four deep furrows of phloem interrupting the secondary xylem cylinder", "An extrastelar secondary cambium arising in the cortex that cuts off amphivasal (leptocentric) vascular bundles inwardly", "Successive concentric rings of vascular cambium originating in the pericycle"], "opts_hi": ["एकल स्थायी एधा द्वारा निर्मित अंतःकाष्ठीय (interxylary) फ्लोएम द्वीप", "द्वितीयक जाइलम सिलेंडर को बाधित करने वाले फ्लोएम के चार गहरे खांचे", "वल्कुट (cortex) में उत्पन्न एक बाह्यरंभीय द्वितीयक एधा जो अंदर की ओर उभयवाही (amphivasal) संवहन बंडल काटती है", "परिरंभ (pericycle) से उत्पन्न संवहनी एधा के क्रमिक संकेंद्री वलय"], "ans": 2, "exp_en": "In monocot stems like Dracaena and Yucca, a secondary thickening meristem arises in the inner cortex/pericycle outside the primary bundles and produces secondary amphivasal (xylem surrounding phloem) bundles embedded in conjunctive tissue.", "exp_hi": "ड्रेसीना और युक्का जैसे एकबीजपत्री तनों में प्राथमिक बंडलों के बाहर आंतरिक वल्कुट में एक द्वितीयक स्थूलन विभज्योतक उत्पन्न होता है जो संयोजी ऊतक में धंसे उभयवाही (amphivasal) द्वितीयक संवहन बंडल बनाता है।", "id": 14}, {"type": "oneliner", "topic": "Microbiology (Bacteria)", "q_en": "During bacterial conjugation in E. coli, what is the genetic status of the recipient F- cell after mating with an Hfr donor cell?", "q_hi": "ई. कोलाई (E. coli) में जीवाणु संयुग्मन के दौरान, एक Hfr दाता कोशिका के साथ संयुग्मन के बाद ग्राही F- कोशिका की आनुवंशिक स्थिति क्या होती है?", "opts_en": ["It usually remains F- because the F factor is integrated into the chromosome and enters last", "It almost always converts into an F+ cell because the entire F factor enters first", "It immediately becomes an Hfr strain in 100% of conjugation events", "It loses its chromosomal DNA and retains only the F' plasmid"], "opts_hi": ["यह सामान्यतः F- ही रहती है क्योंकि F कारक गुणसूत्र में समाकलित होता है और सबसे अंत में प्रवेश करता है", "यह लगभग सदैव F+ कोशिका में बदल जाती है क्योंकि संपूर्ण F कारक सबसे पहले प्रवेश करता है", "यह 100% संयुग्मन घटनाओं में तुरंत Hfr प्रभेद बन जाती है", "यह अपना गुणसूत्री डीएनए खो देती है और केवल F' प्लाज्मिड बनाए रखती है"], "ans": 0, "exp_en": "In Hfr × F- crosses, transfer begins at the oriT inside the integrated F factor, transferring part of F first, then host chromosomal genes, and the remainder of F last; fragile conjugation bridges usually break before complete transfer, so the recipient remains F-.", "exp_hi": "Hfr × F- संकरण में, स्थानांतरण समाकलित F कारक के भीतर oriT से शुरू होता है, जिससे पहले F का कुछ भाग, फिर गुणसूत्री जीन, और अंत में F का शेष भाग जाता है; संयुग्मन सेतु पहले ही टूट जाने से ग्राही प्रायः F- ही रहता है।", "id": 15}, {"type": "match", "topic": "Economic Botany", "q_en": "Match List-I (Economically Important Plant) with List-II (Morphological Part Used & Product):", "q_hi": "सूची-I (आर्थिक रूप से महत्वपूर्ण पादप) को सूची-II (उपयोग किया जाने वाला आकारिकीय भाग और उत्पाद) के साथ सुमेलित करें:", "col1_en": ["A. Crocus sativus (Iridaceae)", "B. Syzygium aromaticum (Myrtaceae)", "C. Hevea brasiliensis (Euphorbiaceae)", "D. Corchorus capsularis (Malvaceae/Tiliaceae)"], "col2_en": ["1. Unopened dried flower buds; clove oil (eugenol)", "2. Secondary phloem (bast) fibers; jute", "3. Dried trifid stigmas and tops of styles; saffron", "4. Articulated laticifers in secondary phloem; natural rubber (cis-1,4-polyisoprene)"], "col1_hi": ["A. क्रोकस सैटाइवस (इरिडेसी)", "B. सिज़ीजियम एरोमैटिकम (मिर्टेसी)", "C. हीविया ब्रासिलिएन्सिस (यूफोरबिएसी)", "D. कोरकोरस कैप्सुलरिस (मालवेसी/टिलिएसी)"], "col2_hi": ["1. अनखुली सूखी पुष्प कलिकाएं; लौंग का तेल (यूजेनॉल)", "2. द्वितीयक फ्लोएम (बास्ट) रेशे; जूट", "3. सूखे त्रिशाखित वर्तिकाग्र और वर्तिका के शीर्ष; केसर", "4. द्वितीयक फ्लोएम में संधित क्षीरवाहिकाएं; प्राकृतिक रबर"], "opts_en": ["A-3, B-1, C-4, D-2", "A-1, B-3, C-2, D-4", "A-3, B-4, C-1, D-2", "A-2, B-1, C-4, D-3"], "opts_hi": ["A-3, B-1, C-4, D-2", "A-1, B-3, C-2, D-4", "A-3, B-4, C-1, D-2", "A-2, B-1, C-4, D-3"], "ans": 0, "exp_en": "Crocus sativus -> Dried stigmas/styles = Saffron (A-3); Syzygium aromaticum -> Dried unopened flower buds = Clove (B-1); Hevea brasiliensis -> Phloem latex = Rubber (C-4); Corchorus -> Phloem bast fibers = Jute (D-2).", "exp_hi": "क्रोकस सैटाइवस -> वर्तिकाग्र = केसर (A-3); सिज़ीजियम एरोमैटिकम -> पुष्प कलिकाएं = लौंग (B-1); हीविया ब्रासिलिएन्सिस -> फ्लोएम क्षीर = रबर (C-4); कोरकोरस -> बास्ट रेशे = जूट (D-2)।", "id": 16}, {"type": "match", "topic": "Morphology & Taxonomy (Fruits)", "q_en": "Match List-I (Plant / Family) with List-II (Botanical Fruit Type):", "q_hi": "सूची-I (पादप / कुल) को सूची-II (वानस्पतिक फल प्रकार) के साथ सुमेलित करें:", "col1_en": ["A. Cucumis (Cucurbitaceae)", "B. Citrus (Rutaceae)", "C. Coriandrum (Apiaceae)", "D. Calotropis (Apocynaceae)"], "col2_en": ["1. Hesperidium (axile placentation with juicy placental hairs)", "2. Cremocarp (schizocarp splitting into two mericarps suspended on a carpophore)", "3. Pepo (inferior tricarpellary ovary with parietal placentation and hard rind)", "4. Etaerio of follicles (paired follicles with comose seeds)"], "col1_hi": ["A. कुकुमिस (कुकुर्बिटेसी)", "B. सिट्रस (रूटेसी)", "C. कोरिएंड्रम (एपिएसी)", "D. कैलोट्रोपिस (एपोसाइनेसी)"], "col2_hi": ["1. हेस्पेरिडियम (रसदार बीजांडासनी रोमों के साथ स्तंभीय बीजांडन्यास)", "2. क्रीमोकार्प (कार्पोफोर पर लटके दो फलांशकों में विभक्त होने वाला भिदुर फल)", "3. पीपो (कठोर छिलके और भित्तीय बीजांडन्यास वाला अधोवर्ती त्रिअंडपी अंडाशय)", "4. पुंजफल (रोमगुच्छ युक्त बीजों वाले युग्मित फॉलिकल्स)"], "opts_en": ["A-3, B-2, C-1, D-4", "A-3, B-1, C-2, D-4", "A-1, B-3, C-4, D-2", "A-4, B-1, C-2, D-3"], "opts_hi": ["A-3, B-2, C-1, D-4", "A-3, B-1, C-2, D-4", "A-1, B-3, C-4, D-2", "A-4, B-1, C-2, D-3"], "ans": 1, "exp_en": "Cucumis -> Pepo (A-3); Citrus -> Hesperidium (B-1); Coriandrum -> Cremocarp (C-2); Calotropis -> Etaerio of paired follicles (D-4).", "exp_hi": "कुकुमिस -> पीपो (A-3); सिट्रस -> हेस्पेरिडियम (B-1); कोरिएंड्रम -> क्रीमोकार्प (C-2); कैलोट्रोपिस -> युग्मित फॉलिकल्स का पुंजफल (D-4)।", "id": 17}, {"type": "match", "topic": "Fungi (Ascomycetes)", "q_en": "Match List-I (Ascomycete Genus) with List-II (Type of Ascocarp):", "q_hi": "सूची-I (एस्कोमाइसिटीज वंश) को सूची-II (एस्कोकार्प का प्रकार) के साथ सुमेलित करें:", "col1_en": ["A. Peziza", "B. Neurospora", "C. Aspergillus (Eurotium)", "D. Saccharomyces"], "col2_en": ["1. Perithecium (flask-shaped ascocarp with an apical ostiole)", "2. Cleistothecium (completely closed spherical ascocarp without ostiole)", "3. No ascocarp formed (naked asci)", "4. Apothecium (open cup- or saucer-shaped ascocarp)"], "col1_hi": ["A. पेज़िज़ा (Peziza)", "B. न्यूरोस्पोरा (Neurospora)", "C. एस्परजिलस (Eurotium)", "D. सैकेरोमाइसीज (Saccharomyces)"], "col2_hi": ["1. पेरिथीसियम (शीर्षस्थ ऑस्टियोल वाला फ्लास्क के आकार का एस्कोकार्प)", "2. क्लिस्टोथीसियम (बिना ऑस्टियोल वाला पूर्णतः बंद गोलाकार एस्कोकार्प)", "3. कोई एस्कोकार्प नहीं बनता (नग्न एसाई)", "4. एपोथीसियम (खुला प्याले या तश्तरी के आकार का एस्कोकार्प)"], "opts_en": ["A-4, B-2, C-1, D-3", "A-4, B-1, C-2, D-3", "A-1, B-4, C-3, D-2", "A-2, B-1, C-4, D-3"], "opts_hi": ["A-4, B-2, C-1, D-3", "A-4, B-1, C-2, D-3", "A-1, B-4, C-3, D-2", "A-2, B-1, C-4, D-3"], "ans": 1, "exp_en": "Peziza -> Apothecium (A-4); Neurospora -> Perithecium (B-1); Eurotium (Aspergillus) -> Cleistothecium (C-2); Saccharomyces (yeast) -> Naked ascus, no ascocarp (D-3).", "exp_hi": "पेज़िज़ा -> एपोथीसियम (A-4); न्यूरोस्पोरा -> पेरिथीसियम (B-1); यूरोटियम -> क्लिस्टोथीसियम (C-2); सैकेरोमाइसीज -> नग्न एस्कस (D-3)।", "id": 18}, {"type": "match", "topic": "Plant Embryology (Embryo Sacs)", "q_en": "Match List-I (Embryo Sac Type) with List-II (Developmental Origin & Nuclear Count):", "q_hi": "सूची-I (भ्रूणकोष प्रकार) को सूची-II (विकासीय उत्पत्ति और केंद्रक संख्या) के साथ सुमेलित करें:", "col1_en": ["A. Polygonum type", "B. Allium type", "C. Peperomia type", "D. Adoxa type"], "col2_en": ["1. Bisporic, 8-nucleate (chalazal dyad cell develops)", "2. Tetrasporic, 16-nucleate (all 4 megaspore nuclei divide twice)", "3. Monosporic, 8-nucleate (chalazal functional megaspore divides 3 times)", "4. Tetrasporic, 8-nucleate (all 4 megaspore nuclei divide once)"], "col1_hi": ["A. पॉलीगोनम प्रकार", "B. एलियम प्रकार", "C. पेपेरोमिया प्रकार", "D. एडॉक्सा प्रकार"], "col2_hi": ["1. द्विबीजाणुज, 8-केंद्रकी (निभागीय द्विक कोशिका विकसित होती है)", "2. चतुष्बीजाणुज, 16-केंद्रकी (सभी 4 गुरुबीजाणु केंद्रक दो बार विभाजित होते हैं)", "3. एकबीजाणुज, 8-केंद्रकी (निभागीय कार्यात्मक गुरुबीजाणु 3 बार विभाजित होता है)", "4. चतुष्बीजाणुज, 8-केंद्रकी (सभी 4 गुरुबीजाणु केंद्रक एक बार विभाजित होते हैं)"], "opts_en": ["A-3, B-2, C-1, D-4", "A-1, B-3, C-4, D-2", "A-3, B-1, C-2, D-4", "A-4, B-1, C-2, D-3"], "opts_hi": ["A-3, B-2, C-1, D-4", "A-1, B-3, C-4, D-2", "A-3, B-1, C-2, D-4", "A-4, B-1, C-2, D-3"], "ans": 2, "exp_en": "Polygonum -> Monosporic 8-nucleate (A-3); Allium -> Bisporic 8-nucleate (B-1); Peperomia -> Tetrasporic 16-nucleate (C-2); Adoxa -> Tetrasporic 8-nucleate (D-4).", "exp_hi": "पॉलीगोनम -> एकबीजाणुज 8-केंद्रकी (A-3); एलियम -> द्विबीजाणुज 8-केंद्रकी (B-1); पेपेरोमिया -> चतुष्बीजाणुज 16-केंद्रकी (C-2); एडॉक्सा -> चतुष्बीजाणुज 8-केंद्रकी (D-4)।", "id": 19}, {"type": "match", "topic": "Taxonomy (Floral Formulae)", "q_en": "Match List-I (Angiosperm Family) with List-II (Diagnostic Floral Formula):", "q_hi": "सूची-I (आवृतबीजी कुल) को सूची-II (नैदानिक पुष्प सूत्र) के साथ सुमेलित करें:", "col1_en": ["A. Fabaceae (Papilionoideae)", "B. Solanaceae", "C. Liliaceae", "D. Brassicaceae"], "col2_en": ["1. ⊕ ⚥ K(5) C(5) A5 G(2) (superior, oblique ovary)", "2. % ⚥ K(5) C1+2+(2) A(9)+1 G1 (superior)", "3. ⊕ ⚥ K2+2 C×4 A2+4 G(2) (superior)", "4. ⊕ ⚥ P(3+3) A3+3 G(3) (superior)"], "col1_hi": ["A. फैबेसी (पैपिलियोनॉइडी)", "B. सोलेनेसी (Solanaceae)", "C. लिलिएसी (Liliaceae)", "D. ब्रैसिकेसी (Brassicaceae)"], "col2_hi": ["1. ⊕ ⚥ K(5) C(5) A5 G(2) (ऊर्ध्ववर्ती, तिरछा अंडाशय)", "2. % ⚥ K(5) C1+2+(2) A(9)+1 G1 (ऊर्ध्ववर्ती)", "3. ⊕ ⚥ K2+2 C×4 A2+4 G(2) (ऊर्ध्ववर्ती)", "4. ⊕ ⚥ P(3+3) A3+3 G(3) (ऊर्ध्ववर्ती)"], "opts_en": ["A-1, B-2, C-3, D-4", "A-2, B-4, C-1, D-3", "A-2, B-1, C-4, D-3", "A-3, B-1, C-4, D-2"], "opts_hi": ["A-1, B-2, C-3, D-4", "A-2, B-4, C-1, D-3", "A-2, B-1, C-4, D-3", "A-3, B-1, C-4, D-2"], "ans": 2, "exp_en": "Fabaceae -> Zygomorphic, papilionaceous C1+2+(2), diadelphous A(9)+1, monocarpellary G1 (A-2); Solanaceae -> Epipetalous A5, G(2) (B-1); Liliaceae -> Epiphyllous P(3+3) A3+3, G(3) (C-4); Brassicaceae -> K2+2 C×4 A2+4 G(2) (D-3).", "exp_hi": "फैबेसी -> एकव्याससममित, द्विसंघी A(9)+1, एकांडपी G1 (A-2); सोलेनेसी -> दललग्न A5, G(2) (B-1); लिलिएसी -> परिदललग्न P(3+3) A3+3, G(3) (C-4); ब्रैसिकेसी -> K2+2 C×4 A2+4 G(2) (D-3)।", "id": 20}, {"type": "oneliner", "topic": "Mollusca (Pila)", "q_en": "Which sensory organ in Pila globosa tests the physical and chemical nature of the incoming respiratory water current?", "q_hi": "पाइला ग्लोबोसा (Pila globosa) में कौन-सा संवेदी अंग भीतर आने वाली श्वसन जल धारा की भौतिक और रासायनिक प्रकृति का परीक्षण करता है?", "opts_en": ["Ctenidium", "Statocyst", "Osphradium", "Radula"], "opts_hi": ["टीनिडियम (Ctenidium)", "स्टैटोसिस्ट (Statocyst)", "ऑस्फ्रेडियम (Osphradium)", "रेडुला (Radula)"], "ans": 2, "exp_en": "The osphradium in Pila is a bipectinate chemoreceptor located near the left nuchal lobe at the base of the mantle cavity to test incoming water quality.", "exp_hi": "पाइला में ऑस्फ्रेडियम बाएं न्युकल लोब के पास मैंटल गुहा के आधार पर स्थित एक द्विकंकती रसायनग्राही (chemoreceptor) है जो आने वाले जल की गुणवत्ता का परीक्षण करता है।", "id": 21}, {"type": "match", "topic": "Protozoa & Parasitology", "q_en": "Match List-I (Parasitic Protozoan) with List-II (Vector / Mode of Transmission & Pathology):", "q_hi": "सूची-I (परजीवी प्रोटोजोआ) को सूची-II (वाहक / संचरण विधि और विकृति) के साथ सुमेलित करें:", "col1_en": ["A. Leishmania donovani", "B. Trypanosoma gambiense", "C. Entamoeba histolytica", "D. Giardia intestinalis"], "col2_en": ["1. Glossina palpalis (Tsetse fly); African sleeping sickness", "2. Quadrinucleate mature cyst via fecal-oral route; amoebic dysentery", "3. Phlebotomus argentipes (Sandfly); visceral leishmaniasis (Kala-azar)", "4. Binucleate pear-shaped trophozoite with ventral sucking disc; steatorrhea"], "col1_hi": ["A. लीशमैनिया डोनोवानी", "B. ट्रिपैनोसोमा गैम्बिएंस", "C. एंटअमीबा हिस्टोलिटिका", "D. जियार्डिया इंटेस्टिनालिस"], "col2_hi": ["1. ग्लोसिना पैल्पेलिस (त्से-त्से मक्खी); अफ्रीकी निद्रा रोग", "2. मल-मुख मार्ग से चतुष्केंद्रकी परिपक्व पुटी; अमीबीय पेचिश", "3. फ्लेबोटोमस अर्जेंटिपेस (सैंडफ्लाई); काला-अजार", "4. अधर चूषक डिस्क वाला द्विकेंद्रकी नाशपाती के आकार का ट्रोफोजोइट; स्टीटोरिया"], "opts_en": ["A-1, B-3, C-4, D-2", "A-3, B-1, C-2, D-4", "A-4, B-1, C-2, D-3", "A-3, B-2, C-1, D-4"], "opts_hi": ["A-1, B-3, C-4, D-2", "A-3, B-1, C-2, D-4", "A-4, B-1, C-2, D-3", "A-3, B-2, C-1, D-4"], "ans": 1, "exp_en": "Leishmania donovani -> Sandfly (Phlebotomus) causing Kala-azar (A-3); Trypanosoma gambiense -> Tsetse fly (Glossina) causing sleeping sickness (B-1); Entamoeba histolytica -> Quadrinucleate cyst (C-2); Giardia -> Binucleate flagellate with sucking disc (D-4).", "exp_hi": "लीशमैनिया डोनोवानी -> सैंडफ्लाई / काला-अजार (A-3); ट्रिपैनोसोमा गैम्बिएंस -> त्से-त्से मक्खी / निद्रा रोग (B-1); एंटअमीबा हिस्टोलिटिका -> चतुष्केंद्रकी पुटी (C-2); जियार्डिया -> चूषक डिस्क वाला द्विकेंद्रकी कशाभी (D-4)।", "id": 22}, {"type": "match", "topic": "Plant Anatomy (Stomata)", "q_en": "Match List-I (Stomatal Type) with List-II (Subsidiary Cell Arrangement & Typical Family):", "q_hi": "सूची-I (रंध्र प्रकार) को सूची-II (सहायक कोशिका विन्यास और विशिष्ट कुल) के साथ सुमेलित करें:", "col1_en": ["A. Anomocytic (Ranunculaceous)", "B. Anisocytic (Cruciferous)", "C. Paracytic (Rubiaceous)", "D. Diacytic (Caryophyllaceous)"], "col2_en": ["1. Stoma surrounded by 3 unequal subsidiary cells, one distinctly smaller; Brassicaceae", "2. Stoma surrounded by 2 subsidiary cells whose common wall is at right angles to guard cells; Lamiaceae/Caryophyllaceae", "3. Stoma surrounded by ordinary epidermal cells indistinguishable from other epidermal cells; Ranunculaceae", "4. Stoma accompanied by 2 subsidiary cells parallel to the long axis of guard cells; Rubiaceae/Fabaceae"], "col1_hi": ["A. अनियमितकोशिक (Anomocytic)", "B. असमकोशिक (Anisocytic)", "C. समानांतरकोशिक (Paracytic)", "D. लम्बकोशिक (Diacytic)"], "col2_hi": ["1. रंध्र 3 असमान सहायक कोशिकाओं से घिरा, जिनमें एक स्पष्ट रूप से छोटी; ब्रैसिकेसी", "2. रंध्र 2 सहायक कोशिकाओं से घिरा जिनकी उभयनिष्ठ भित्ति द्वार कोशिकाओं के समकोण पर होती है; लैमिएसी/कैरियोफिलेसी", "3. रंध्र सामान्य बाह्यत्वचीय कोशिकाओं से घिरा; रैननकुलेसी", "4. द्वार कोशिकाओं के दीर्घ अक्ष के समानांतर 2 सहायक कोशिकाएं; रूबिएसी/फैबेसी"], "opts_en": ["A-2, B-1, C-4, D-3", "A-1, B-3, C-2, D-4", "A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2"], "opts_hi": ["A-2, B-1, C-4, D-3", "A-1, B-3, C-2, D-4", "A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2"], "ans": 3, "exp_en": "Anomocytic -> No distinct subsidiary cells (Ranunculaceae -> A-3); Anisocytic -> 3 unequal subsidiary cells (Brassicaceae -> B-1); Paracytic -> Parallel subsidiary cells (Rubiaceae -> C-4); Diacytic -> Perpendicular subsidiary cells (Caryophyllaceae/Lamiaceae -> D-2).", "exp_hi": "अनियमितकोशिक -> रैननकुलेसी (A-3); असमकोशिक -> ब्रैसिकेसी (B-1); समानांतरकोशिक -> रूबिएसी (C-4); लम्बकोशिक -> लैमिएसी/कैरियोफिलेसी (D-2)।", "id": 23}, {"type": "stmt5", "topic": "Evolution (Origin of Life & Human Evolution)", "q_en": "Consider the following five statements on evolutionary biology:", "q_hi": "विकासीय जीवविज्ञान पर निम्नलिखित पांच कथनों पर विचार करें:", "stmts_en": ["1. In Stanley Miller's 1953 spark-discharge experiment, CH4, NH3, H2, and water vapor at 800°C yielded amino acids such as glycine, alanine, and aspartic acid.", "2. Sydney Fox heated dry mixtures of amino acids to form proteinoid microspheres capable of budding and osmotic swelling.", "3. Genetic drift (Sewall Wright effect) has its strongest evolutionary impact in very large panmictic populations.", "4. Homo habilis had a cranial capacity of ~650–800 cc and was the first hominid known to make stone tools (Oldowan industry).", "5. Industrial melanism in Biston betularia is a classic example of directional natural selection."], "stmts_hi": ["1. स्टेनली मिलर के 1953 के स्पार्क-डिस्चार्ज प्रयोग में, 800°C पर CH4, NH3, H2 और जलवाष्प से ग्लाइसिन, एलानिन और एस्पार्टिक अम्ल जैसे अमीनो अम्ल प्राप्त हुए।", "2. सिडनी फॉक्स ने मुकुलन और परासरणी फूलने में सक्षम प्रोटीनॉइड माइक्रोस्फीयर बनाने के लिए अमीनो अम्लों के शुष्क मिश्रण को गर्म किया।", "3. आनुवंशिक विचलन (सिवाल राइट प्रभाव) का सबसे प्रबल विकासीय प्रभाव बहुत बड़ी यादृच्छिक संगम वाली आबादियों में होता है।", "4. होमो हैबिलिस (Homo habilis) की कपाल क्षमता ~650–800 cc थी और यह पत्थर के औजार बनाने वाला पहला ज्ञात होमिनिड था।", "5. बिस्टन बेटुलेरिया (Biston betularia) में औद्योगिक अतिकृष्णता दिशात्मक प्राकृतिक वरण का एक उत्कृष्ट उदाहरण है।"], "opts_en": ["Only 2, 3 and 5 are correct", "All 1, 2, 3, 4 and 5 are correct", "Only 1, 3 and 4 are correct", "Only 1, 2, 4 and 5 are correct"], "opts_hi": ["केवल 2, 3 और 5 सही हैं", "सभी 1, 2, 3, 4 और 5 सही हैं", "केवल 1, 3 और 4 सही हैं", "केवल 1, 2, 4 और 5 सही हैं"], "ans": 3, "exp_en": "Statements 1, 2, 4, and 5 are correct. Statement 3 is false because genetic drift is a stochastic sampling error whose impact is strongest in small, isolated populations, not large panmictic ones.", "exp_hi": "कथन 1, 2, 4 और 5 सही हैं। कथन 3 गलत है क्योंकि आनुवंशिक विचलन का प्रभाव छोटी, विलगित आबादियों में सबसे प्रबल होता है, न कि बड़ी आबादियों में।", "id": 24}, {"type": "match", "topic": "Plant Anatomy (Anomalous Growth)", "q_en": "Match List-I (Plant Stem) with List-II (Specific Anomalous Secondary Structure):", "q_hi": "सूची-I (पादप तना) को सूची-II (विशिष्ट असंगत द्वितीयक संरचना) के साथ सुमेलित करें:", "col1_en": ["A. Nyctanthes arbor-tristis", "B. Bignonia", "C. Salvadora", "D. Mirabilis jalapa"], "col2_en": ["1. Four deep wedges/furrows of secondary phloem intruding into secondary xylem cylinder", "2. Four inversely oriented cortical vascular bundles at the four corners of the quadrangular stem", "3. Included (interxylary) phloem islands embedded within secondary xylem", "4. Successive concentric rings of vascular cambium producing conjunctive tissue and vascular bundles"], "col1_hi": ["A. निक्टैंथस आर्बर-ट्रिस्टिस (हरसिंगार)", "B. बिग्नोनिया (Bignonia)", "C. सल्वाडोरा (Salvadora)", "D. मिराबिलिस जलापा (Mirabilis jalapa)"], "col2_hi": ["1. द्वितीयक जाइलम सिलेंडर में धंसे द्वितीयक फ्लोएम के चार गहरे खांचे", "2. चतुष्कोणीय तने के चारों कोनों पर चार प्रतिलोमित वल्कुटीय संवहन बंडल", "3. द्वितीयक जाइलम के भीतर अंतर्निहित (अंतःकाष्ठीय) फ्लोएम द्वीप", "4. संयोजी ऊतक और संवहन बंडल बनाने वाले संवहनी एधा के क्रमिक संकेंद्री वलय"], "opts_en": ["A-2, B-3, C-1, D-4", "A-1, B-2, C-4, D-3", "A-4, B-1, C-3, D-2", "A-2, B-1, C-3, D-4"], "opts_hi": ["A-2, B-3, C-1, D-4", "A-1, B-2, C-4, D-3", "A-4, B-1, C-3, D-2", "A-2, B-1, C-3, D-4"], "ans": 3, "exp_en": "Nyctanthes -> 4 inversely oriented cortical bundles (xylem outer, phloem inner) (A-2); Bignonia -> 4 furrowed phloem wedges (B-1); Salvadora -> Interxylary/included phloem (C-3); Mirabilis -> Successive cambial rings (D-4).", "exp_hi": "निक्टैंथस -> 4 प्रतिलोमित वल्कुटीय बंडल (A-2); बिग्नोनिया -> 4 फ्लोएम खांचे (B-1); सल्वाडोरा -> अंतःकाष्ठीय फ्लोएम (C-3); मिराबिलिस -> क्रमिक एधा वलय (D-4)।", "id": 25}, {"type": "oneliner", "topic": "Animal Physiology (Respiration)", "q_en": "Under physiological conditions, what causes the Bohr effect—a rightward shift of the oxyhemoglobin dissociation curve?", "q_hi": "शारीरिक परिस्थितियों में, बोहर प्रभाव (Bohr effect)—ऑक्सीहीमोग्लोबिन वियोजन वक्र का दाईं ओर विस्थापन—किस कारण होता है?", "opts_en": ["Decreased 2,3-BPG concentration and increased fetal hemoglobin (HbF)", "Decreased blood pH (increased H+), increased pCO2, and elevated 2,3-BPG", "Increased partial pressure of oxygen (pO2) in pulmonary capillaries", "Increased blood pH, decreased pCO2, and decreased temperature"], "opts_hi": ["2,3-BPG सांद्रता में कमी और भ्रूणीय हीमोग्लोबिन (HbF) में वृद्धि", "रक्त के pH में कमी (बढ़ा हुआ H+), pCO2 में वृद्धि, और 2,3-BPG में वृद्धि", "फुफ्फुसीय केशिकाओं में ऑक्सीजन के आंशिक दाब (pO2) में वृद्धि", "रक्त के pH में वृद्धि, pCO2 में कमी, और तापमान में कमी"], "ans": 1, "exp_en": "In metabolically active tissues, high pCO2, low pH (high [H+]), elevated temperature, and 2,3-BPG stabilize the T (tense) state of hemoglobin, lowering its O2 affinity (rightward shift = Bohr effect).", "exp_hi": "उपापचयी रूप से सक्रिय ऊतकों में उच्च pCO2, कम pH (उच्च [H+]), बढ़ा हुआ तापमान और 2,3-BPG हीमोग्लोबिन की T-अवस्था को स्थिर करते हैं, जिससे O2 बंधुता कम हो जाती है (दाईं ओर विस्थापन = बोहर प्रभाव)।", "id": 26}, {"type": "oneliner", "topic": "Economic Botany", "q_en": "Colchicine, an alkaloid widely used to induce polyploidy by inhibiting spindle microtubule assembly, is extracted from the corms of:", "q_hi": "कोल्चिसिन (Colchicine), एक एल्कलॉइड जिसका उपयोग तर्कु सूक्ष्मनलिका संयोजन को बाधित करके बहुगुणिता प्रेरित करने के लिए किया जाता है, किसके घनकंद (corms) से प्राप्त किया जाता है?", "opts_en": ["Papaver somniferum (Papaveraceae)", "Atropa belladonna (Solanaceae)", "Colchicum autumnale (Colchicaceae / Liliaceae)", "Rauvolfia serpentina (Apocynaceae)"], "opts_hi": ["पैपावर सोम्निफेरम (पैपावरेसी)", "एट्रोपा बेलाडोना (सोलेनेसी)", "कोल्चिकम ऑटमनेल (कोल्चिकेसी / लिलिएसी)", "राउवोल्फिया सर्पेंटिना (एपोसाइनेसी)"], "ans": 2, "exp_en": "Colchicine is extracted from the corms and seeds of Colchicum autumnale (autumn crocus); it binds to tubulin dimers and prevents microtubule polymerization during metaphase.", "exp_hi": "कोल्चिसिन कोल्चिकम ऑटमनेल (ऑटम क्रोकस) के घनकंदों और बीजों से प्राप्त किया जाता है; यह ट्यूबुलिन द्वितय से जुड़कर मध्यावस्था के दौरान सूक्ष्मनलिका बहुलकीकरण को रोकता है।", "id": 27}, {"type": "stmt5", "topic": "Angiosperm Taxonomy (Comparative Families)", "q_en": "Evaluate the following five diagnostic statements on Angiosperm families:", "q_hi": "आवृतबीजी कुलों पर निम्नलिखित पांच नैदानिक कथनों का मूल्यांकन करें:", "stmts_en": ["1. Brassicaceae is characterized by cruciform corolla, tetradynamous stamens (4 long inner + 2 short outer), and a bicarpellary syncarpous ovary with parietal placentation divided by a false septum (replum).", "2. Malvaceae exhibits monadelphous stamens with monothecous reniform anthers, epicalyx, and axile placentation.", "3. Solanaceae shows obliquely placed bicarpellary syncarpous ovary with swollen placenta and persistent accrescent calyx in Physalis and Withania.", "4. Poaceae possesses a versatile anther, trimerous actinomorphic flowers with brightly colored perianth, and a legume fruit.", "5. Euphorbiaceae (e.g., Euphorbia) is characterized by cyathium inflorescence where a single achlamydeous female flower is surrounded by numerous achlamydeous male flowers (each a single stamen) inside a nectar-gland-bearing involucre."], "stmts_hi": ["1. ब्रैसिकेसी की विशेषता क्रूसरूपी दलपुंज, चतुर्दीर्घी पुंकेसर (4 लंबे आंतरिक + 2 छोटे बाहरी), और एक आभासी पट (replum) द्वारा विभाजित भित्तीय बीजांडन्यास वाला द्विअंडपी युक्तांडपी अंडाशय है।", "2. मालवेसी में एककोष्ठी वृक्काकार परागकोशों वाले एकसंघी पुंकेसर, अनुबाह्यदलपुंज (epicalyx), और स्तंभीय बीजांडन्यास पाया जाता है।", "3. सोलेनेसी में फूले हुए बीजांडासन के साथ तिरछा स्थित द्विअंडपी युक्तांडपी अंडाशय तथा फाइसेलिस और विथानिया में स्थायी वर्धमान बाह्यदलपुंज होता है।", "4. पोएसी में मुक्तदोली परागकोश, चमकीले रंग के परिदलपुंज वाले त्रितयी त्रिज्यासममित पुष्प और शिंब (legume) फल होता है।", "5. यूफोरबिएसी (जैसे यूफोरबिया) की विशेषता साइएथियम (cyathium) पुष्पक्रम है जहाँ एक परिदलहीन मादा पुष्प मकरंद-ग्रंथि युक्त सहपत्रचक्र के भीतर अनेक परिदलहीन नर पुष्पों (प्रत्येक एक एकल पुंकेसर) से घिरा होता है।"], "opts_en": ["All 1, 2, 3, 4 and 5 are correct", "Only 1, 2 and 4 are correct", "Only 2, 3, 4 and 5 are correct", "Only 1, 2, 3 and 5 are correct"], "opts_hi": ["सभी 1, 2, 3, 4 और 5 सही हैं", "केवल 1, 2 और 4 सही हैं", "केवल 2, 3, 4 और 5 सही हैं", "केवल 1, 2, 3 और 5 सही हैं"], "ans": 3, "exp_en": "Statements 1, 2, 3, and 5 are completely accurate. Statement 4 is false because Poaceae (grasses) have reduced perianth represented by lodicules, feathery stigmas, and a caryopsis fruit (not legume).", "exp_hi": "कथन 1, 2, 3 और 5 पूर्णतः सटीक हैं। कथन 4 गलत है क्योंकि पोएसी (घास कुल) में परिदलपुंज लोडिक्यूल्स (lodicules) द्वारा निरूपित होता है और फल कैरियोप्सिस होता है।", "id": 28}, {"type": "stmt4", "topic": "Chordata (Mammalia - Rabbit)", "q_en": "Consider the following four statements regarding the anatomy of Oryctolagus cuniculus (Rabbit):", "q_hi": "ऑरिक्टोलेगस क्यूनिकुलस (खरगोश) की शारीरिकी के संबंध में निम्नलिखित चार कथनों पर विचार करें:", "stmts_en": ["1. The dental formula of an adult rabbit is 2033 / 1023, and there is a wide diastema due to the absence of canines.", "2. The corpus callosum is a prominent transverse commissure connecting the two cerebral hemispheres.", "3. The renal portal system is well-developed and carries venous blood from the hindlimbs directly to the kidneys.", "4. The testes descend into scrotal sacs via the inguinal canal during the breeding season and can be withdrawn into the abdomen."], "stmts_hi": ["1. वयस्क खरगोश का दंत सूत्र 2033 / 1023 है, और रदनक (canines) की अनुपस्थिति के कारण एक चौड़ा दंतावकाश (diastema) होता है।", "2. कॉर्पस कैलोसम दोनों प्रमस्तिष्क गोलार्धों को जोड़ने वाला एक प्रमुख अनुप्रस्थ संयोजी (commissure) है।", "3. वृक्क निवाहिका तंत्र (renal portal system) सुविकसित होता है और पश्चपादों से शिरापरक रक्त को सीधे वृक्कों तक ले जाता है।", "4. प्रजनन ऋतु के दौरान वृषण वंक्षण नाल (inguinal canal) के माध्यम से वृषण कोष में उतरते हैं और उदर में वापस खींचे जा सकते हैं।"], "opts_en": ["All 1, 2, 3 and 4 are correct", "Only 1 and 3 are correct", "Only 1, 2 and 4 are correct", "Only 2, 3 and 4 are correct"], "opts_hi": ["सभी 1, 2, 3 और 4 सही हैं", "केवल 1 और 3 सही हैं", "केवल 1, 2 और 4 सही हैं", "केवल 2, 3 और 4 सही हैं"], "ans": 2, "exp_en": "Statements 1, 2, and 4 are true. Statement 3 is false because in mammals (including rabbits), the renal portal system is completely absent.", "exp_hi": "कथन 1, 2 और 4 सत्य हैं। कथन 3 गलत है क्योंकि स्तनधारियों (खरगोश सहित) में वृक्क निवाहिका तंत्र पूर्णतः अनुपस्थित होता है।", "id": 29}, {"type": "oneliner", "topic": "Algae (Polysiphonia)", "q_en": "In the triphasic diplobiontic life cycle of Polysiphonia, what is the ploidy level of the carposporophyte and tetrasporophyte respectively?", "q_hi": "पॉलीसाइफोनिया (Polysiphonia) के त्रिप्रावस्थी द्विबीजाणुद्भिद (triphasic diplobiontic) जीवन चक्र में कार्पोस्पोरोफाइट और टेट्रास्पोरोफाइट का गुणितता स्तर (ploidy level) क्रमशः क्या होता है?", "opts_en": ["Haploid (n) and Diploid (2n)", "Diploid (2n) and Haploid (n)", "Diploid (2n) and Diploid (2n)", "Triploid (3n) and Diploid (2n)"], "opts_hi": ["अगुणित (n) और द्विगुणित (2n)", "द्विगुणित (2n) और अगुणित (n)", "द्विगुणित (2n) और द्विगुणित (2n)", "त्रिगुणित (3n) और द्विगुणित (2n)"], "ans": 2, "exp_en": "Polysiphonia exhibits a triphasic life cycle: haploid gametophyte (n) → diploid carposporophyte (2n, parasitic on female gametophyte) → diploid tetrasporophyte (2n, free-living, undergoes meiosis to form haploid tetraspores).", "exp_hi": "पॉलीसाइफोनिया में त्रिप्रावस्थी जीवन चक्र होता है: अगुणित युग्मकोद्भिद (n) → द्विगुणित कार्पोस्पोरोफाइट (2n, मादा युग्मकोद्भिद पर परजीवी) → द्विगुणित टेट्रास्पोरोफाइट (2n, स्वतंत्रजीवी, अर्धसूत्री विभाजन द्वारा अगुणित टेट्रास्पोर बनाता है)।", "id": 30}, {"type": "oneliner", "topic": "Gymnosperms (Cycas & Pinus)", "q_en": "What is the exact ploidy level of the female gametophyte (endosperm) in Cycas and Pinus, and when is it formed?", "q_hi": "साइकस (Cycas) और पाइनस (Pinus) में मादा युग्मकोद्भिद (भ्रूणपोष) का सटीक गुणितता स्तर क्या होता है, और इसका निर्माण कब होता है?", "opts_en": ["Diploid (2n); formed from nucellar tissue after syngamy", "Tetraploid (4n); formed by fusion of four megaspore nuclei", "Haploid (n); formed from the functional megaspore prior to fertilization", "Triploid (3n); formed after double fertilization"], "opts_hi": ["द्विगुणित (2n); युग्मकसंलयन के बाद बीजांडकाय ऊतक से निर्मित", "चतुर्गुणित (4n); चार गुरुबीजाणु केंद्रकों के संलयन से निर्मित", "अगुणित (n); निषेचन से पूर्व कार्यात्मक गुरुबीजाणु से निर्मित", "त्रिगुणित (3n); दोहरे निषेचन के बाद निर्मित"], "ans": 2, "exp_en": "Unlike angiosperms (3n post-fertilization endosperm), gymnosperm endosperm is the haploid (n) female gametophyte developed from the functional megaspore before fertilization.", "exp_hi": "आवृतबीजियों (3n निषेचन-पश्च भ्रूणपोष) के विपरीत, अनावृतबीजियों का भ्रूणपोष अगुणित (n) मादा युग्मकोद्भिद होता है जो निषेचन से पहले कार्यात्मक गुरुबीजाणु से विकसित होता है।", "id": 31}, {"type": "oneliner", "topic": "Coelenterata (Obelia)", "q_en": "In the metagenetic life cycle of Obelia, the free-swimming medusa is formed asexually from which exact structure?", "q_hi": "ओबेलिया (Obelia) के पीढ़ी एकांतरण (metagenetic) जीवन चक्र में मुक्त-प्लावी मेडुसा का अलैंगिक निर्माण किस सटीक संरचना से होता है?", "opts_en": ["Planula larva by metamorphosis", "Blastostyle by lateral budding", "Coenosarc by strobilation", "Hydranth by transverse fission"], "opts_hi": ["कायांतरण द्वारा प्लैनुला लार्वा से", "पार्श्व मुकुलन द्वारा ब्लास्टोस्टाइल (Blastostyle) से", "स्ट्रोबिलेशन द्वारा सीनोसार्क (Coenosarc) से", "अनुप्रस्थ विखंडन द्वारा हाइड्रैंथ (Hydranth) से"], "ans": 1, "exp_en": "In Obelia, the gonangium consists of a central blastostyle enclosed by a gonotheca; the blastostyle produces medusa buds asexually by lateral budding.", "exp_hi": "ओबेलिया में गोनैंगियम के भीतर स्थित केंद्रीय ब्लास्टोस्टाइल (blastostyle) से पार्श्व मुकुलन (lateral budding) द्वारा अलैंगिक रूप से मेडुसा मुकुल उत्पन्न होते हैं।", "id": 32}, {"type": "oneliner", "topic": "Genetics (Operon)", "q_en": "In an E. coli merozygote with genotype I+ P+ O^c Z- Y+ / I- P+ O+ Z+ Y-, how will beta-galactosidase and permease be expressed?", "q_hi": "जीनप्ररूप I+ P+ O^c Z- Y+ / I- P+ O+ Z+ Y- वाले ई. कोलाई (E. coli) आंशिक द्विगुणित (merozygote) में बीटा-गैलेक्टोसिडेज़ और पर्मिएज़ की अभिव्यक्ति कैसे होगी?", "opts_en": ["Neither enzyme will be expressed even in the presence of lactose", "Both beta-galactosidase and permease will be expressed constitutively", "Beta-galactosidase will be inducible, whereas permease will be expressed constitutively", "Beta-galactosidase will be expressed constitutively, whereas permease will be inducible"], "opts_hi": ["लैक्टोज की उपस्थिति में भी कोई भी एंजाइम अभिव्यक्त नहीं होगा", "बीटा-गैलेक्टोसिडेज़ और पर्मिएज़ दोनों सतत (constitutively) रूप से अभिव्यक्त होंगे", "बीटा-गैलेक्टोसिडेज़ प्रेरणीय (inducible) होगा, जबकि पर्मिएज़ सतत रूप से अभिव्यक्त होगा", "बीटा-गैलेक्टोसिडेज़ सतत रूप से अभिव्यक्त होगा, जबकि पर्मिएज़ प्रेरणीय होगा"], "ans": 2, "exp_en": "O^c (operator constitutive) is cis-dominant: on the first chromosome (O^c Z- Y+), Y+ (permease) is expressed constitutively. On the second chromosome (O+ Z+ Y-), O+ is regulated in trans by I+ from the first chromosome, making Z+ (beta-galactosidase) inducible.", "exp_hi": "O^c सिस-प्रभावी (cis-dominant) होता है: पहले गुणसूत्र (O^c Z- Y+) पर Y+ (पर्मिएज़) सतत रूप से अभिव्यक्त होता है। दूसरे गुणसूत्र (O+ Z+ Y-) पर O+ पहले गुणसूत्र के I+ द्वारा ट्रांस-नियंत्रित होता है, जिससे Z+ (बीटा-गैलेक्टोसिडेज़) प्रेरणीय बनता है।", "id": 33}, {"type": "match", "topic": "Animal Physiology (Endocrine)", "q_en": "Match List-I (Endocrine Disorder) with List-II (Hormonal Etiology):", "q_hi": "सूची-I (अंतःस्रावी विकार) को सूची-II (हार्मोनल कारण) के साथ सुमेलित करें:", "col1_en": ["A. Graves' disease", "B. Addison's disease", "C. Conn's syndrome", "D. Acromegaly"], "col2_en": ["1. Primary hyperaldosteronism causing hypertension and hypokalemia", "2. Hypersecretion of growth hormone (GH) after epiphyseal plate closure", "3. Autoimmune thyroid-stimulating immunoglobulins (TSI) causing hyperthyroidism", "4. Primary adrenocortical insufficiency causing hyponatremia, hyperkalemia, and bronzing"], "col1_hi": ["A. ग्रेव्स रोग (Graves' disease)", "B. एडिसन रोग (Addison's disease)", "C. कॉन सिंड्रोम (Conn's syndrome)", "D. एक्रोमेगाली (Acromegaly)"], "col2_hi": ["1. प्राथमिक अति-एल्डोस्टेरोनवाद जिससे उच्च रक्तचाप और हाइपोकैलिमिया होता है", "2. एपिफाइसियल प्लेट बंद होने के बाद वृद्धि हार्मोन (GH) का अतिस्राव", "3. स्वप्रतिरक्षी थायरॉइड-उद्दीपक इम्यूनोग्लोबुलिन (TSI) जिससे अतिगलग्रंथिता होती है", "4. प्राथमिक अधिवृक्क वल्कुट अपर्याप्तता जिससे हाइपोनेट्रिमिया, हाइपरकैलिमिया और त्वचा का कांस्यीकरण होता है"], "opts_en": ["A-2, B-4, C-1, D-3", "A-3, B-4, C-1, D-2", "A-4, B-3, C-2, D-1", "A-3, B-1, C-4, D-2"], "opts_hi": ["A-2, B-4, C-1, D-3", "A-3, B-4, C-1, D-2", "A-4, B-3, C-2, D-1", "A-3, B-1, C-4, D-2"], "ans": 1, "exp_en": "Graves' disease -> TSI autoantibodies (A-3); Addison's disease -> Adrenocortical insufficiency (B-4); Conn's syndrome -> Hyperaldosteronism (C-1); Acromegaly -> Adult GH excess (D-2).", "exp_hi": "ग्रेव्स रोग -> TSI स्वप्रतिरक्षी (A-3); एडिसन रोग -> अधिवृक्क वल्कुट अपर्याप्तता (B-4); कॉन सिंड्रोम -> अति-एल्डोस्टेरोनवाद (C-1); एक्रोमेगाली -> वयस्क GH अधिकता (D-2)।", "id": 34}, {"type": "stmt5", "topic": "Biochemistry (Carbohydrates & Proteins)", "q_en": "Assess the following five biochemical statements:", "q_hi": "निम्नलिखित पांच जैव-रासायनिक कथनों का आकलन करें:", "stmts_en": ["1. Sucrose is a reducing disaccharide composed of alpha-D-glucose and beta-D-fructose linked by an alpha-1,4-glycosidic bond.", "2. In a right-handed alpha-helix of a protein, there are 3.6 amino acid residues per turn with a pitch of 5.4 Å, stabilized by intrachain hydrogen bonds between C=O of residue n and N-H of residue n+4.", "3. Proline and glycine are strong alpha-helix formers due to their flexible side chains.", "4. Ramachandran plot maps sterically allowed phi (Φ) and psi (Ψ) torsion angles of peptide backbones.", "5. Heparin is a heteropolysaccharide (glycosaminoglycan) composed of sulfated D-glucosamine and D-glucuronic/L-iduronic acid residues that acts as a natural anticoagulant."], "stmts_hi": ["1. सुक्रोज एक अपचायक डाइसैकेराइड है जो अल्फा-1,4-ग्लाइकोसिडिक बंध द्वारा जुड़े अल्फा-D-ग्लूकोज और बीटा-D-फ्रुक्टोज से बना होता है।", "2. प्रोटीन के दक्षिणावर्ती अल्फा-हेलिक्स में, 5.4 Å के पिच के साथ प्रति मोड़ 3.6 अमीनो अम्ल अवशेष होते हैं, जो अवशेष n के C=O और अवशेष n+4 के N-H के बीच अंतःशृंखला हाइड्रोजन बंधों द्वारा स्थिर होते हैं।", "3. प्रोलीन और ग्लाइसिन अपनी लचीली पार्श्व शृंखलाओं के कारण प्रबल अल्फा-हेलिक्स निर्माता हैं।", "4. रामाचंद्रन प्लॉट पेप्टाइड मेरुदंड के त्रिविम रूप से अनुमत फाई (Φ) और साई (Ψ) मरोड़ कोणों को दर्शाता है।", "5. हेपरिन सल्फेटेड D-ग्लूकोसामाइन और D-ग्लूकुरोनिक/L-इडुरोनिक अम्ल अवशेषों से बना एक विषमपॉलीसैकेराइड (ग्लाइकोसामिनोग्लाइकन) है जो प्राकृतिक प्रतिस्कंदक के रूप में कार्य करता है।"], "opts_en": ["Only 2, 3, 4 and 5 are correct", "Only 2, 4 and 5 are correct", "All 1, 2, 3, 4 and 5 are correct", "Only 1, 2 and 4 are correct"], "opts_hi": ["केवल 2, 3, 4 और 5 सही हैं", "केवल 2, 4 और 5 सही हैं", "सभी 1, 2, 3, 4 और 5 सही हैं", "केवल 1, 2 और 4 सही हैं"], "ans": 1, "exp_en": "Statements 2, 4, and 5 are correct. Statement 1 is false because sucrose is a non-reducing sugar with an alpha-1,beta-2 linkage. Statement 3 is false because proline (imino ring) and glycine (too flexible) are classic alpha-helix breakers.", "exp_hi": "कथन 2, 4 और 5 सही हैं। कथन 1 गलत है क्योंकि सुक्रोज अल्फा-1,बीटा-2 बंध वाला एक अनपचायक शर्करा है। कथन 3 गलत है क्योंकि प्रोलीन और ग्लाइसिन अल्फा-हेलिक्स भंजक (helix breakers) हैं।", "id": 35}, {"type": "stmt4", "topic": "Ecology (Biogeochemical & Succession)", "q_en": "Evaluate the following four statements on ecological succession and nutrient cycling:", "q_hi": "पारिस्थितिक अनुक्रमण और पोषक चक्रण पर निम्नलिखित चार कथनों का मूल्यांकन करें:", "stmts_en": ["1. In a phosphorus cycle, atmospheric phosphine gas serves as the primary global reservoir.", "2. During primary hydrarch succession, submerged plant stage is followed by rooted floating-leaved stage, reed-swamp stage, and marsh-meadow stage.", "3. As an ecosystem progresses toward climax, the Gross Primary Production to Respiration ratio (P/R) approaches 1.", "4. Autogenic succession is driven by biotic communities modifying their own abiotic environment."], "stmts_hi": ["1. फॉस्फोरस चक्र में, वायुमंडलीय फॉस्फीन गैस प्राथमिक वैश्विक भंडार के रूप में कार्य करती है।", "2. प्राथमिक जलारंभी (hydrarch) अनुक्रमण के दौरान, निमग्न पादप अवस्था के बाद मूलयुक्त प्लवी-पर्ण अवस्था, नरकुल-अनूप अवस्था और कच्छ-शाद्वल अवस्था आती है।", "3. जैसे-जैसे एक पारितंत्र चरम अवस्था (climax) की ओर बढ़ता है, सकल प्राथमिक उत्पादन और श्वसन का अनुपात (P/R) 1 के निकट पहुँच जाता है।", "4. स्वजनित (Autogenic) अनुक्रमण जैविक समुदायों द्वारा अपने स्वयं के अजैविक पर्यावरण को संशोधित करने से प्रेरित होता है।"], "opts_en": ["All 1, 2, 3 and 4 are correct", "Only 2 and 4 are correct", "Only 2, 3 and 4 are correct", "Only 1 and 2 are correct"], "opts_hi": ["सभी 1, 2, 3 और 4 सही हैं", "केवल 2 और 4 सही हैं", "केवल 2, 3 और 4 सही हैं", "केवल 1 और 2 सही हैं"], "ans": 2, "exp_en": "Statements 2, 3, and 4 are correct. Statement 1 is false because phosphorus is a sedimentary cycle whose primary reservoir is phosphate rocks/crust, with no significant gaseous phase.", "exp_hi": "कथन 2, 3 और 4 सही हैं। कथन 1 गलत है क्योंकि फॉस्फोरस एक अवसादी चक्र है जिसका प्राथमिक भंडार फॉस्फेट चट्टानें हैं और इसमें कोई महत्वपूर्ण गैसीय प्रावस्था नहीं होती।", "id": 36}, {"type": "oneliner", "topic": "Plant Physiology (Phytohormones)", "q_en": "Which phytohormone induces de novo synthesis of alpha-amylase in the aleurone layer of germinating barley seeds by promoting degradation of DELLA repressor proteins?", "q_hi": "कौन-सा पादप हार्मोन DELLA दमनकारी प्रोटीन के निम्नीकरण को बढ़ावा देकर अंकुरित जौ के बीजों की एल्यूरोन परत में अल्फा-एमाइलेज के डी नोवो (de novo) संश्लेषण को प्रेरित करता है?", "opts_en": ["Abscisic acid (ABA)", "Kinetin", "Indole-3-acetic acid (IAA)", "Gibberellic acid (GA3)"], "opts_hi": ["एब्सिसिक अम्ल (ABA)", "काइनेटिन (Kinetin)", "इंडोल-3-एसिटिक अम्ल (IAA)", "जिबरेलिक अम्ल (GA3)"], "ans": 3, "exp_en": "Gibberellins (GA) bind to the GID1 receptor, targeting DELLA repressors for ubiquitin-proteasome degradation, which derepresses GAMYB transcription factor to activate alpha-amylase transcription in aleurone cells.", "exp_hi": "जिबरेलिन (GA) GID1 ग्राही से जुड़कर DELLA दमनकारियों को यूबिक्विटिन-प्रोटियासोम निम्नीकरण के लिए लक्षित करता है, जिससे GAMYB अनुलेखन कारक सक्रिय होकर एल्यूरोन कोशिकाओं में अल्फा-एमाइलेज का संश्लेषण करता है।", "id": 37}, {"type": "match", "topic": "Animal Physiology (Digestion)", "q_en": "Match List-I (Gastrointestinal Hormone) with List-II (Site of Secretion & Primary Action):", "q_hi": "सूची-I (जठरांत्र हार्मोन) को सूची-II (स्राव स्थल और प्राथमिक क्रिया) के साथ सुमेलित करें:", "col1_en": ["A. Secretin", "B. Cholecystokinin (CCK)", "C. Gastrin", "D. Gastric Inhibitory Peptide (GIP)"], "col2_en": ["1. G-cells of pyloric antrum; stimulates HCl secretion from parietal cells", "2. K-cells of duodenum/jejunum; inhibits gastric motility and stimulates insulin release", "3. S-cells of duodenum; stimulates bicarbonate-rich pancreatic ductal secretion", "4. I-cells of duodenum/jejunum; stimulates gallbladder contraction and pancreatic enzyme release"], "col1_hi": ["A. सीक्रेटिन (Secretin)", "B. कोलेसिस्टोकाइनिन (CCK)", "C. गैस्ट्रिन (Gastrin)", "D. गैस्ट्रिक इनहिबिटरी पेप्टाइड (GIP)"], "col2_hi": ["1. पाइलोरिक एंट्रम की G-कोशिकाएं; भित्तीय कोशिकाओं से HCl स्राव को प्रेरित करता है", "2. ग्रहणी/मध्यांत्र की K-कोशिकाएं; आमाशय गतिशीलता को रोकता है और इंसुलिन मोचन को प्रेरित करता है", "3. ग्रहणी की S-कोशिकाएं; बाइकार्बोनेट-समृद्ध अग्नाशयी वाहिनी स्राव को प्रेरित करता है", "4. ग्रहणी/मध्यांत्र की I-कोशिकाएं; पित्ताशय संकुचन और अग्नाशयी एंजाइम मोचन को प्रेरित करता है"], "opts_en": ["A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2", "A-4, B-3, C-1, D-2", "A-2, B-4, C-1, D-3"], "opts_hi": ["A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2", "A-4, B-3, C-1, D-2", "A-2, B-4, C-1, D-3"], "ans": 0, "exp_en": "Secretin -> S-cells / HCO3- secretion (A-3); CCK -> I-cells / gallbladder & acinar enzymes (B-4); Gastrin -> G-cells / HCl secretion (C-1); GIP -> K-cells / inhibits gastric acid & stimulates insulin (D-2).", "exp_hi": "सीक्रेटिन -> S-कोशिकाएं / बाइकार्बोनेट स्राव (A-3); CCK -> I-कोशिकाएं / पित्ताशय संकुचन (B-4); गैस्ट्रिन -> G-कोशिकाएं / HCl स्राव (C-1); GIP -> K-कोशिकाएं / इंसुलिन मोचन (D-2)।", "id": 38}, {"type": "oneliner", "topic": "Animal Physiology (Endocrine)", "q_en": "Which zone of the human adrenal cortex lacks the enzyme 17-alpha-hydroxylase and specifically expresses aldosterone synthase (CYP11B2)?", "q_hi": "मानव अधिवृक्क वल्कुट (adrenal cortex) के किस क्षेत्र में एंजाइम 17-अल्फा-हाइड्रॉक्सीलेज का अभाव होता है और यह विशेष रूप से एल्डोस्टेरोन सिंथेज (CYP11B2) को अभिव्यक्त करता है?", "opts_en": ["Adrenal medulla", "Zona glomerulosa", "Zona fasciculata", "Zona reticularis"], "opts_hi": ["अधिवृक्क मध्यांश (Adrenal medulla)", "ज़ोना ग्लोमेरुलोसा (Zona glomerulosa)", "ज़ोना फैसीकुलाटा (Zona fasciculata)", "ज़ोना रेटिकुलारिस (Zona reticularis)"], "ans": 1, "exp_en": "The outermost zona glomerulosa lacks 17-alpha-hydroxylase (so it cannot make cortisol or androgens) and uniquely possesses aldosterone synthase to synthesize mineralocorticoids (aldosterone).", "exp_hi": "सबसे बाहरी ज़ोना ग्लोमेरुलोसा में 17-अल्फा-हाइड्रॉक्सीलेज का अभाव होता है (अतः यह कॉर्टिसोल या एंड्रोजन नहीं बना सकता) और इसमें मिनरलोकॉर्टिकॉइड्स (एल्डोस्टेरोन) के संश्लेषण के लिए विशिष्ट रूप से एल्डोस्टेरोन सिंथेज होता है।", "id": 39}, {"type": "match", "topic": "Wildlife & Conservation", "q_en": "Match List-I (Protected Area) with List-II (State & Key Conserved Fauna):", "q_hi": "सूची-I (संरक्षित क्षेत्र) को सूची-II (राज्य और प्रमुख संरक्षित प्राणीजात) के साथ सुमेलित करें:", "col1_en": ["A. Keibul Lamjao National Park", "B. Dachigam National Park", "C. Bhitarkanika National Park", "D. Katerniaghat Wildlife Sanctuary"], "col2_en": ["1. Odisha; Saltwater crocodile (Crocodylus porosus) and Olive Ridley turtles", "2. Uttar Pradesh (Bahraich); Gharial, Gangetic dolphin, and Swamp deer", "3. Manipur (Loktak Lake); Floating phumdis and Sangai deer", "4. Jammu & Kashmir; Hangul (Kashmir stag)"], "col1_hi": ["A. कीबुल लामजाओ राष्ट्रीय उद्यान", "B. दाचीगाम राष्ट्रीय उद्यान", "C. भितरकनिका राष्ट्रीय उद्यान", "D. कतर्नियाघाट वन्यजीव अभयारण्य"], "col2_hi": ["1. ओडिशा; खारे पानी का मगरमच्छ और ऑलिव रिडले कछुआ", "2. उत्तर प्रदेश (बहराइच); घड़ियाल, गांगेय डॉल्फिन और दलदली हिरण", "3. मणिपुर (लोकटक झील); तैरती फुमडी और संगाई हिरण", "4. जम्मू और कश्मीर; हंगुल (कश्मीरी बारहसिंघा)"], "opts_en": ["A-2, B-4, C-1, D-3", "A-4, B-3, C-2, D-1", "A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2"], "opts_hi": ["A-2, B-4, C-1, D-3", "A-4, B-3, C-2, D-1", "A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2"], "ans": 2, "exp_en": "Keibul Lamjao -> Manipur / Sangai (A-3); Dachigam -> J&K / Hangul (B-4); Bhitarkanika -> Odisha / Saltwater crocodile (C-1); Katerniaghat -> UP / Gharial & Gangetic dolphin (D-2).", "exp_hi": "कीबुल लामजाओ -> मणिपुर / संगाई (A-3); दाचीगाम -> जम्मू-कश्मीर / हंगुल (B-4); भितरकनिका -> ओडिशा / खारे पानी का मगरमच्छ (C-1); कतर्नियाघाट -> उत्तर प्रदेश / घड़ियाल (D-2)।", "id": 40}, {"type": "oneliner", "topic": "Ecology (Population)", "q_en": "In the logistic growth equation dN/dt = rN[(K - N)/K], at what population size (N) does the population experience its maximum absolute growth rate (dN/dt)?", "q_hi": "लॉजिस्टिक वृद्धि समीकरण dN/dt = rN[(K - N)/K] में, किस जनसंख्या आकार (N) पर जनसंख्या अपनी अधिकतम निरपेक्ष वृद्धि दर (dN/dt) का अनुभव करती है?", "opts_en": ["When N = K / 2", "When N approaches 0", "When N = K / 4", "When N approaches K"], "opts_hi": ["जब N = K / 2", "जब N शून्य (0) के निकट पहुँचता है", "जब N = K / 4", "जब N वहन क्षमता (K) के निकट पहुँचता है"], "ans": 0, "exp_en": "The inflection point of the sigmoid logistic growth curve occurs at N = K/2, where dN/dt reaches its maximum value of rK/4.", "exp_hi": "सिग्मॉइड लॉजिस्टिक वृद्धि वक्र का नति परिवर्तन बिंदु (inflection point) N = K/2 पर होता है, जहाँ dN/dt अपने अधिकतम मान rK/4 पर पहुँच जाता है।", "id": 41}, {"type": "match", "topic": "Ecology (Environmental Biology)", "q_en": "Match List-I (Pollutant / Phenomenon) with List-II (Specific Environmental / Physiological Impact):", "q_hi": "सूची-I (प्रदूषक / परिघटना) को सूची-II (विशिष्ट पर्यावरणीय / कार्यिकीय प्रभाव) के साथ सुमेलित करें:", "col1_en": ["A. Peroxyacetyl nitrate (PAN)", "B. Methylmercury (CH3Hg+)", "C. Cadmium (Cd)", "D. Chlorofluorocarbons (CFCs)"], "col2_en": ["1. Causes Itai-itai disease (painful osteomalacia and renal tubular damage)", "2. Secondary pollutant in photochemical smog causing eye irritation and bronzing of leaves", "3. Releases active Cl• radicals in stratosphere that catalytically destroy ozone (O3)", "4. Biomagnifies in aquatic food chains causing Minamata disease (neurotoxicity)"], "col1_hi": ["A. परॉक्सीएसिटिल नाइट्रेट (PAN)", "B. मिथाइलमर्करी (CH3Hg+)", "C. कैडमियम (Cd)", "D. क्लोरोफ्लोरोकार्बन (CFCs)"], "col2_hi": ["1. इटाई-इटाई रोग (दर्दनाक अस्थिमृदुता और वृक्क नलिका क्षति) उत्पन्न करता है", "2. प्रकाश-रासायनिक धूमकोहरे में द्वितीयक प्रदूषक जो आंखों में जलन और पत्तियों का कांस्यीकरण करता है", "3. समताप मंडल में सक्रिय Cl• मुक्त मूलक छोड़ता है जो उत्प्रेरक रूप से ओजोन को नष्ट करते हैं", "4. जलीय खाद्य शृंखलाओं में जैव-आवर्धन होकर मिनामाता रोग उत्पन्न करता है"], "opts_en": ["A-2, B-4, C-1, D-3", "A-3, B-4, C-1, D-2", "A-4, B-2, C-3, D-1", "A-2, B-1, C-4, D-3"], "opts_hi": ["A-2, B-4, C-1, D-3", "A-3, B-4, C-1, D-2", "A-4, B-2, C-3, D-1", "A-2, B-1, C-4, D-3"], "ans": 0, "exp_en": "PAN -> Photochemical smog secondary pollutant (A-2); Methylmercury -> Minamata disease (B-4); Cadmium -> Itai-itai disease (C-1); CFCs -> Stratospheric ozone depletion (D-3).", "exp_hi": "PAN -> प्रकाश-रासायनिक धूमकोहरा (A-2); मिथाइलमर्करी -> मिनामाता रोग (B-4); कैडमियम -> इटाई-इटाई रोग (C-1); CFCs -> ओजोन क्षरण (D-3)।", "id": 42}, {"type": "stmt4", "topic": "Animal Physiology (Excretion)", "q_en": "Examine the following four statements regarding the countercurrent mechanism in the mammalian kidney:", "q_hi": "स्तनधारी वृक्क में प्रतिधारा क्रियाविधि (countercurrent mechanism) के संबंध में निम्नलिखित चार कथनों की जांच करें:", "stmts_en": ["1. The descending limb of the loop of Henle is permeable to water via aquaporin-1 but virtually impermeable to electrolytes.", "2. The thick ascending limb of the loop of Henle actively reabsorbs Na+, K+, and Cl- via the NKCC2 cotransporter and is highly permeable to water.", "3. Urea recycling between the inner medullary collecting duct and the thin limb of Henle contributes nearly 40-50% of the inner medullary osmotic gradient.", "4. Antidiuretic hormone (ADH) decreases cAMP in principal cells and removes aquaporin-2 channels from the apical membrane."], "stmts_hi": ["1. हेनले पाश की अवरोही भुजा एक्वापोरिन-1 के माध्यम से जल के लिए पारगम्य है परंतु विद्युत-अपघट्यों के लिए लगभग अपारगम्य है।", "2. हेनले पाश की मोटी आरोही भुजा NKCC2 सह-परिवहनक द्वारा सक्रिय रूप से Na+, K+, और Cl- का पुनरावशोषण करती है और जल के लिए अत्यधिक पारगम्य है।", "3. आंतरिक मध्यांश संग्रह वाहिनी और हेनले की पतली भुजा के बीच यूरिया पुनर्चक्रण आंतरिक मध्यांश परासरण प्रवणता में लगभग 40-50% योगदान देता है।", "4. प्रतिमूत्रल हार्मोन (ADH) प्रमुख कोशिकाओं में cAMP को कम करता है और शीर्षस्थ झिल्ली से एक्वापोरिन-2 चैनलों को हटा देता है।"], "opts_en": ["Only 2 and 4 are correct", "Only 1, 3 and 4 are correct", "Only 1 and 3 are correct", "Only 1, 2 and 3 are correct"], "opts_hi": ["केवल 2 और 4 सही हैं", "केवल 1, 3 और 4 सही हैं", "केवल 1 और 3 सही हैं", "केवल 1, 2 और 3 सही हैं"], "ans": 2, "exp_en": "Statements 1 and 3 are correct. Statement 2 is false because the thick ascending limb is impermeable to water (diluting segment). Statement 4 is false because ADH increases cAMP and inserts aquaporin-2 channels.", "exp_hi": "कथन 1 और 3 सही हैं। कथन 2 गलत है क्योंकि मोटी आरोही भुजा जल के लिए अपारगम्य होती है। कथन 4 गलत है क्योंकि ADH cAMP बढ़ाता है और एक्वापोरिन-2 चैनलों को अंतःस्थापित करता है।", "id": 43}, {"type": "stmt4", "topic": "Plant Physiology (Nitrogen Fixation)", "q_en": "Assess the following four statements about biological nitrogen fixation in legume root nodules:", "q_hi": "दलहनी जड़ ग्रंथिकाओं में जैविक नाइट्रोजन स्थिरीकरण के बारे में निम्नलिखित चार कथनों का आकलन करें:", "stmts_en": ["1. The nitrogenase enzyme complex consists of an Fe protein (dinitrogenase) and a larger MoFe protein (dinitrogenase reductase).", "2. Reduction of one molecule of N2 to two molecules of NH3 consumes 8 electrons and 8 molecules of ATP.", "3. Leghemoglobin is synthesized jointly by the plant host (apoprotein) and the Rhizobium bacteroid (heme moiety).", "4. Leghemoglobin acts as an oxygen scavenger to maintain microaerophilic conditions protecting oxygen-labile nitrogenase."], "stmts_hi": ["1. नाइट्रोजनेज एंजाइम संकुल में एक Fe प्रोटीन (डाइनाइट्रोजनेज) और एक बड़ा MoFe प्रोटीन (डाइनाइट्रोजनेज रिडक्टेज) होता है।", "2. N2 के एक अणु के NH3 के दो अणुओं में अपचयन में 8 इलेक्ट्रॉन और 8 ATP अणुओं की खपत होती है।", "3. लेगहीमोग्लोबिन का संश्लेषण पादप परपोषी (एपोप्रोटीन) और राइजोबियम बैक्टीरॉइड (हीम भाग) द्वारा संयुक्त रूप से किया जाता है।", "4. लेगहीमोग्लोबिन ऑक्सीजन-अस्थिर नाइट्रोजनेज की रक्षा हेतु सूक्ष्मवायुजीवी परिस्थितियां बनाए रखने के लिए ऑक्सीजन अपमार्जक के रूप में कार्य करता है।"], "opts_en": ["Only 3 and 4 are correct", "Only 1, 3 and 4 are correct", "Only 1 and 2 are correct", "Only 2 and 4 are correct"], "opts_hi": ["केवल 3 और 4 सही हैं", "केवल 1, 3 और 4 सही हैं", "केवल 1 और 2 सही हैं", "केवल 2 और 4 सही हैं"], "ans": 0, "exp_en": "Statements 3 and 4 are correct. Statement 1 swaps the names (Fe protein = dinitrogenase reductase; MoFe protein = dinitrogenase). Statement 2 is false because reducing 1 N2 requires 8 electrons and 16 ATP (2 ATP per electron).", "exp_hi": "कथन 3 और 4 सही हैं। कथन 1 में नाम उलटे हैं (Fe प्रोटीन = डाइनाइट्रोजनेज रिडक्टेज; MoFe प्रोटीन = डाइनाइट्रोजनेज)। कथन 2 गलत है क्योंकि 1 N2 के अपचयन में 8 इलेक्ट्रॉन और 16 ATP लगते हैं।", "id": 44}, {"type": "stmt5", "topic": "Plant Embryology (Double Fertilization & Apomixis)", "q_en": "Evaluate the following five statements regarding angiosperm reproduction:", "q_hi": "आवृतबीजी प्रजनन के संबंध में निम्नलिखित पांच कथनों का मूल्यांकन करें:", "stmts_en": ["1. Sporopollenin in the exine of pollen grains is synthesized by Ubisch bodies (orbicules) secreted by the glandular tapetum.", "2. Filiform apparatus of the synergids secretes chemotropic signals (LURE peptides) guiding the pollen tube into the embryo sac.", "3. Helobial endosperm development is intermediate between nuclear and cellular types and is common in monocot order Helobiales.", "4. Adventive embryony occurs when diploid embryos develop directly from nucellar or integumentary cells without forming an embryo sac (e.g., Citrus, Mangifera).", "5. Nemec phenomenon refers to the formation of an 8-nucleate embryo sac-like structure from a pollen grain (e.g., Hyacinthus)."], "stmts_hi": ["1. परागकणों के बाह्यचोल (exine) में स्पोरोपोलेनिन का संश्लेषण ग्रंथिल टेपीटम द्वारा स्रावित यूबिश कायों (Ubisch bodies) द्वारा किया जाता है।", "2. सहाय कोशिकाओं (synergids) का तंतुरूप समुच्चय (filiform apparatus) रसायनानुवर्ती संकेत (LURE पेप्टाइड्स) स्रावित करता है जो पराग नलिका को भ्रूणकोष में निर्देशित करते हैं।", "3. हेलोबियल भ्रूणपोष विकास केंद्रकीय और कोशिकीय प्रकारों के बीच का मध्यवर्ती है और एकबीजपत्री गण हेलोबिएल्स में सामान्य है।", "4. अपस्थानिक भ्रूणता (Adventive embryony) तब होती है जब बिना भ्रूणकोष बनाए सीधे बीजांडकाय या अध्यावरण कोशिकाओं से द्विगुणित भ्रूण विकसित होते हैं (जैसे सिट्रस, आम)।", "5. नेमेक परिघटना (Nemec phenomenon) परागकण से 8-केंद्रकी भ्रूणकोष जैसी संरचना के निर्माण को संदर्भित करती है (जैसे हायसिंथस)।"], "opts_en": ["All 1, 2, 3, 4 and 5 are correct", "Only 1, 2 and 4 are correct", "Only 2, 3, 4 and 5 are correct", "Only 1, 2, 3 and 4 are correct"], "opts_hi": ["सभी 1, 2, 3, 4 और 5 सही हैं", "केवल 1, 2 और 4 सही हैं", "केवल 2, 3, 4 और 5 सही हैं", "केवल 1, 2, 3 और 4 सही हैं"], "ans": 0, "exp_en": "All five statements are advanced, textbook-verified facts of plant embryology (Bhojwani & Bhatnagar / Maheshwari).", "exp_hi": "सभी पांचों कथन पादप भ्रूणविज्ञान के उच्च-स्तरीय और पूर्णतः सत्य तथ्य हैं।", "id": 45}, {"type": "oneliner", "topic": "Bryophytes (Anthoceros)", "q_en": "Why is the sporophyte of Anthoceros considered evolutionarily unique among bryophytes?", "q_hi": "ब्रायोफाइट्स में एंथोसीरोस (Anthoceros) का बीजाणुद्भिद (sporophyte) विकासीय रूप से अद्वितीय क्यों माना जाता है?", "opts_en": ["It lacks a foot and consists solely of a spherical capsule without stomata", "It is completely independent of the gametophyte from the zygote stage", "Its sporogenous tissue develops exclusively from the endothecium without a columella", "It possesses an intercalary meristem at the base of the capsule enabling indeterminate growth, plus photosynthetic epidermis with stomata"], "opts_hi": ["इसमें पाद (foot) का अभाव होता है और यह रंध्रहीन गोलाकार संपुट से बना होता है", "यह युग्मनज अवस्था से ही युग्मकोद्भिद से पूर्णतः स्वतंत्र होता है", "इसका बीजाणुजन ऊतक कोलुमेला के बिना पूर्णतः एंडोथीसियम से विकसित होता है", "इसके संपुट के आधार पर अंतर्वेशी विभज्योतक (intercalary meristem) होता है जो अनिश्चित वृद्धि कराता है, तथा रंध्रयुक्त प्रकाशसंश्लेषी बाह्यत्वचा होती है"], "ans": 3, "exp_en": "Anthoceros sporophyte features a basal intercalary meristematic zone allowing continuous growth, a central sterile columella from endothecium, and functional stomata on the photosynthetic capsule wall.", "exp_hi": "एंथोसीरोस के बीजाणुद्भिद में आधारीय अंतर्वेशी विभज्योतक क्षेत्र होता है जो निरंतर वृद्धि करता है, एंडोथीसियम से बना केंद्रीय बंध्य कोलुमेला तथा प्रकाशसंश्लेषी संपुट भित्ति पर कार्यात्मक रंध्र होते हैं।", "id": 46}, {"type": "stmt5", "topic": "Animal Physiology (Circulation & Cardiac Cycle)", "q_en": "Evaluate the following five statements on human cardiovascular physiology:", "q_hi": "मानव हृदय-संवहनी कार्यिकी पर निम्नलिखित पांच कथनों का मूल्यांकन करें:", "stmts_en": ["1. The first heart sound ('lub') is produced by the closure of the tricuspid and bicuspid (mitral) valves at the onset of ventricular systole.", "2. During isovolumetric ventricular relaxation, both atrioventricular (AV) and semilunar valves remain open.", "3. In a standard Lead II ECG, the QRS complex represents ventricular depolarization, while atrial repolarization is masked within it.", "4. Atrial natriuretic peptide (ANP) secreted by atrial myocytes in response to stretch promotes natriuresis and inhibits renin-angiotensin-aldosterone secretion.", "5. The Bainbridge reflex increases heart rate in response to increased venous return stretching the right atrial stretch receptors."], "stmts_hi": ["1. प्रथम हृदय ध्वनि ('लब') निलय प्रकुंचन की शुरुआत में त्रिवलन और द्विवलन (माइट्रल) कपाटों के बंद होने से उत्पन्न होती है।", "2. समआयतनी निलय शिथिलन (isovolumetric ventricular relaxation) के दौरान, अलिंद-निलय (AV) और अर्धचंद्र दोनों कपाट खुले रहते हैं।", "3. एक मानक लीड II ईसीजी में, QRS संकुल निलय विध्रुवण को दर्शाता है, जबकि अलिंद पुनर्ध्रुवण इसके भीतर छिपा रहता है।", "4. खिंचाव की प्रतिक्रिया में अलिंद पेशीकोशिकाओं द्वारा स्रावित एट्रियल नैट्रियूरेटिक पेप्टाइड (ANP) नैट्रियूरेसिस को बढ़ावा देता है और रेनिन-एंजियोटेंसिन-एल्डोस्टेरोन स्राव को संदमित करता है।", "5. बेनब्रिज प्रतिवर्त (Bainbridge reflex) दाएं अलिंद के खिंचाव ग्राहियों को खींचने वाले बढ़े हुए शिरापरक प्रवाह की प्रतिक्रिया में हृदय गति को बढ़ाता है।"], "opts_en": ["Only 1, 3, 4 and 5 are correct", "Only 1, 2 and 3 are correct", "Only 2, 4 and 5 are correct", "All 1, 2, 3, 4 and 5 are correct"], "opts_hi": ["केवल 1, 3, 4 और 5 सही हैं", "केवल 1, 2 और 3 सही हैं", "केवल 2, 4 और 5 सही हैं", "सभी 1, 2, 3, 4 और 5 सही हैं"], "ans": 0, "exp_en": "Statements 1, 3, 4, and 5 are correct. Statement 2 is false because during isovolumetric relaxation (and isovolumetric contraction), all four heart valves (both AV and semilunar) are closed.", "exp_hi": "कथन 1, 3, 4 और 5 सही हैं। कथन 2 गलत है क्योंकि समआयतनी शिथिलन के दौरान हृदय के चारों कपाट (AV और अर्धचंद्र दोनों) बंद रहते हैं।", "id": 47}, {"type": "oneliner", "topic": "Annelida (Pheretima)", "q_en": "In Pheretima posthuma, septal nephridia are absent in which segments and where do they discharge their excretory fluid?", "q_hi": "फेरेटिमा पोस्थुमा (Pheretima posthuma) में पटिय वृक्कक (septal nephridia) किन खंडों में अनुपस्थित होते हैं और वे अपना उत्सर्जी तरल कहाँ विसर्जित करते हैं?", "opts_en": ["Absent behind segment 20; discharge into the dorsal blood vessel", "Absent in first 14 segments; discharge directly onto the body surface via nephridiopores", "Absent in clitellar segments 14–16; discharge into the pharynx", "Absent in first 15 segments; discharge into the supra-intestinal excretory duct opening into the intestine"], "opts_hi": ["20वें खंड के पीछे अनुपस्थित; पृष्ठीय रुधिर वाहिनी में विसर्जित करते हैं", "प्रथम 14 खंडों में अनुपस्थित; नेफ्रिडियोपोर द्वारा सीधे शरीर की सतह पर विसर्जित करते हैं", "पर्याणिका (clitellar) खंडों 14–16 में अनुपस्थित; ग्रसनी में विसर्जित करते हैं", "प्रथम 15 खंडों में अनुपस्थित; आंत में खुलने वाली अधिजठर उत्सर्जी वाहिनी (supra-intestinal excretory duct) में विसर्जित करते हैं"], "ans": 3, "exp_en": "Septal nephridia occur on intersegmental septa starting from septum 15/16 onwards (absent in first 15 segments) and are enteronephric, pouring wastes into the supra-intestinal excretory duct.", "exp_hi": "पटिय वृक्कक 15/16 पट से प्रारंभ होकर पीछे के खंडों में पाए जाते हैं (प्रथम 15 खंडों में अनुपस्थित) और आंत्रवृक्कीय होते हैं, जो उत्सर्जी पदार्थ अधिजठर उत्सर्जी वाहिनी में डालते हैं।", "id": 48}, {"type": "oneliner", "topic": "Cytology (Cell Cycle)", "q_en": "Which specific cyclin-CDK complex phosphorylates nuclear lamins and condensins to trigger nuclear envelope breakdown and chromosome condensation at the G2/M transition?", "q_hi": "कौन-सा विशिष्ट साइक्लिन-सीडीके (Cyclin-CDK) संकुल G2/M संक्रमण पर केंद्रक आवरण के विघटन और गुणसूत्र संघनन को प्रेरित करने के लिए न्यूक्लियर लैमिन और कंडेनसिन का फॉस्फोरिलीकरण करता है?", "opts_en": ["Cyclin B – CDK1 (MPF)", "Cyclin D – CDK4", "Cyclin A – CDK2", "Cyclin E – CDK2"], "opts_hi": ["साइक्लिन B – CDK1 (MPF)", "साइक्लिन D – CDK4", "साइक्लिन A – CDK2", "साइक्लिन E – CDK2"], "ans": 0, "exp_en": "Maturation Promoting Factor (MPF), composed of Cyclin B and CDK1 (cdc2), drives cells from G2 into M phase by phosphorylating nuclear lamins, histone H1, and condensin subunits.", "exp_hi": "परिपक्वता प्रेरक कारक (MPF), जो साइक्लिन B और CDK1 से बना होता है, न्यूक्लियर लैमिन, हिस्टोन H1 और कंडेनसिन उप-इकाइयों का फॉस्फोरिलीकरण करके कोशिकाओं को G2 से M प्रावस्था में ले जाता है।", "id": 49}, {"type": "oneliner", "topic": "Protozoa (Euglena)", "q_en": "During palmella stage in Euglena viridis, what happens to the locomotor apparatus and mode of nutrition?", "q_hi": "यूग्लीना विरिडिस (Euglena viridis) में पामेला अवस्था (Palmella stage) के दौरान चलन अंग (locomotor apparatus) और पोषण की विधि में क्या परिवर्तन होता है?", "opts_en": ["Paraflagellar body enlarges, and nutrition becomes exclusively holozoic via cytostome", "Flagellum is retained inside the reservoir, and nutrition shifts to strictly saprophytic", "Flagellum is cast off, mucilaginous cyst forms, and nutrition remains strictly holophytic", "Flagellum is shed, cells divide repeatedly inside a gelatinous matrix, and nutrition is saprophytic/holophytic"], "opts_hi": ["पैराफ्लैजेलर काय बड़ा हो जाता है, और कोशिकामुख द्वारा पोषण पूर्णतः प्राणिसम हो जाता है", "कशाभ जलाशय (reservoir) के भीतर सुरक्षित रहता है, और पोषण पूर्णतः मृतोपजीवी हो जाता है", "कशाभ (Flagellum) त्याग दिया जाता है, श्लेष्म पुटी बनती है, और पोषण पूर्णतः पादपसम (holophytic) रहता है", "कशाभ गिर जाता है, कोशिकाएं जिलेटिनी आव्यूह के भीतर बार-बार विभाजित होती हैं, और पोषण मृतोपजीवी/पादपसम होता है"], "ans": 3, "exp_en": "In unfavorable conditions (drought/scarcity), Euglena sheds its flagellum, secretes a thick mucilaginous sheath, and undergoes repeated longitudinal binary fission forming a palmella stage; it continues holophytic and saprophytic nutrition.", "exp_hi": "प्रतिकूल परिस्थितियों में यूग्लीना अपना कशाभ त्यागकर एक मोटा श्लेष्म आवरण स्रावित करता है और पामेला अवस्था में बार-बार अनुदैर्ध्य द्विविभाजन करता है; यह पादपसम और मृतोपजीवी पोषण जारी रखता है।", "id": 50}, {"type": "match", "topic": "Genetics (Human Syndromes)", "q_en": "Match List-I (Syndrome) with List-II (Chromosomal Basis):", "q_hi": "सूची-I (सिंड्रोम) को सूची-II (गुणसूत्री आधार) के साथ सुमेलित करें:", "col1_en": ["A. Cri-du-chat syndrome", "B. Edwards syndrome", "C. Patau syndrome", "D. Chronic Myeloid Leukemia (CML)"], "col2_en": ["1. Trisomy 13", "2. Reciprocal translocation t(9;22)(q34;q11) creating BCR-ABL fusion", "3. Terminal deletion on short arm of chromosome 5 (5p-)", "4. Trisomy 18"], "col1_hi": ["A. क्राई-डू-चैट सिंड्रोम", "B. एडवर्ड्स सिंड्रोम", "C. पटाऊ सिंड्रोम", "D. क्रोनिक माइलॉयड ल्यूकेमिया (CML)"], "col2_hi": ["1. ट्राइसोमी 13 (Trisomy 13)", "2. पारस्परिक स्थानांतरण t(9;22)(q34;q11) जिससे BCR-ABL संलयन बनता है", "3. गुणसूत्र 5 की छोटी भुजा पर अंतस्थ विलोपन (5p-)", "4. ट्राइसोमी 18 (Trisomy 18)"], "opts_en": ["A-4, B-3, C-2, D-1", "A-2, B-4, C-1, D-3", "A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2"], "opts_hi": ["A-4, B-3, C-2, D-1", "A-2, B-4, C-1, D-3", "A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2"], "ans": 2, "exp_en": "Cri-du-chat -> 5p deletion (A-3); Edwards -> Trisomy 18 (B-4); Patau -> Trisomy 13 (C-1); CML -> Philadelphia chromosome t(9;22) (D-2).", "exp_hi": "क्राई-डू-चैट -> 5p विलोपन (A-3); एडवर्ड्स -> ट्राइसोमी 18 (B-4); पटाऊ -> ट्राइसोमी 13 (C-1); CML -> फिलाडेल्फिया गुणसूत्र t(9;22) (D-2)।", "id": 51}, {"type": "match", "topic": "Evolution (Geological Eras)", "q_en": "Match List-I (Geological Period) with List-II (Major Evolutionary Milestone):", "q_hi": "सूची-I (भूवैज्ञानिक कल्प) को सूची-II (प्रमुख विकासीय मील का पत्थर) के साथ सुमेलित करें:", "col1_en": ["A. Silurian", "B. Devonian", "C. Carboniferous", "D. Cretaceous"], "col2_en": ["1. Age of Fishes; origin of amphibians and first seed ferns (pteridosperms)", "2. Extinction of non-avian dinosaurs and ammonites; rapid radiation of angiosperms", "3. Earliest vascular land plants (Cooksonia) and jawed placoderm fishes", "4. Age of Amphibians; extensive coal-forming lycopod/horsetail forests and origin of first reptiles (cotylosaurs)"], "col1_hi": ["A. सिल्यूरियन (Silurian)", "B. डेवोनियन (Devonian)", "C. कार्बोनिफेरस (Carboniferous)", "D. क्रिटेशियस (Cretaceous)"], "col2_hi": ["1. मछलियों का युग; उभयचरों और प्रथम बीज फर्नों की उत्पत्ति", "2. गैर-पक्षी डायनासोर और एमोनाइट्स का विलोपन; आवृतबीजियों का तीव्र विकिरण", "3. प्रारंभिक संवहनी स्थलीय पौधे (कुकसोनिया) और जबड़ेदार प्लैकोडर्म मछलियां", "4. उभयचरों का युग; विशाल कोयला-निर्माता जंगल और प्रथम सरीसृपों की उत्पत्ति"], "opts_en": ["A-2, B-1, C-4, D-3", "A-1, B-3, C-2, D-4", "A-3, B-1, C-4, D-2", "A-3, B-4, C-1, D-2"], "opts_hi": ["A-2, B-1, C-4, D-3", "A-1, B-3, C-2, D-4", "A-3, B-1, C-4, D-2", "A-3, B-4, C-1, D-2"], "ans": 2, "exp_en": "Silurian -> First vascular plants & jawed fishes (A-3); Devonian -> Age of Fishes / first amphibians (B-1); Carboniferous -> Coal forests & first reptiles (C-4); Cretaceous -> Extinction of dinosaurs & angiosperm dominance (D-2).", "exp_hi": "सिल्यूरियन -> प्रारंभिक संवहनी पौधे (A-3); डेवोनियन -> मछलियों का युग (B-1); कार्बोनिफेरस -> कोयला जंगल और प्रथम सरीसृप (C-4); क्रिटेशियस -> डायनासोर का विलोपन और आवृतबीजी विकिरण (D-2)।", "id": 52}, {"type": "oneliner", "topic": "Ecology & Wildlife (India/UP)", "q_en": "Dudhwa National Park in Lakhimpur Kheri (Uttar Pradesh) is globally renowned as a prime conservation stronghold for which endangered cervid subspecies?", "q_hi": "लखीमपुर खीरी (उत्तर प्रदेश) में स्थित दुधवा राष्ट्रीय उद्यान किस संकटग्रस्त मृग उप-प्रजाति के प्रमुख संरक्षण गढ़ के रूप में विश्व स्तर पर प्रसिद्ध है?", "opts_en": ["Rucervus eldii eldii (Sangai / Brow-antlered deer)", "Axis porcinus (Hog Deer)", "Rucervus duvaucelii duvaucelii (Northern Swamp Deer / Barasingha)", "Moschus chrysogaster (Alpine Musk Deer)"], "opts_hi": ["रुसर्वस एल्डी एल्डी (संगाई / भौंह-सींग वाला हिरण)", "एक्सिस पोर्सिनस (हॉग हिरण)", "रुसर्वस डुवाउसेली डुवाउसेली (उत्तरी दलदली हिरण / बारहसिंघा)", "मॉस्कस क्राइसोगास्टर (अल्पाइन कस्तूरी मृग)"], "ans": 2, "exp_en": "Dudhwa Tiger Reserve / National Park in Uttar Pradesh hosts the largest surviving population of the Northern Swamp Deer or Barasingha (Rucervus duvaucelii duvaucelii).", "exp_hi": "उत्तर प्रदेश में स्थित दुधवा टाइगर रिजर्व / राष्ट्रीय उद्यान उत्तरी दलदली हिरण या बारहसिंघा (Rucervus duvaucelii duvaucelii) की सबसे बड़ी जीवित आबादी का संरक्षण स्थल है।", "id": 53}, {"type": "oneliner", "topic": "Porifera (Sycon)", "q_en": "Which specific cells in Sycon (Scypha) are totipotent and capable of transforming into scleroblasts, trophocytes, or germ cells?", "q_hi": "साइकन (Scypha) में कौन-सी विशिष्ट कोशिकाएं पूर्णशक्त (totipotent) होती हैं और स्क्लेरोब्लास्ट, ट्रोफोसाइट्स या जनन कोशिकाओं में रूपांतरित होने में सक्षम होती हैं?", "opts_en": ["Archaeocytes", "Choanocytes", "Pinacocytes", "Myocytes"], "opts_hi": ["आर्कियोसाइट्स (Archaeocytes)", "कोएनोसाइट्स (Choanocytes)", "पिनेकोसाइट्स (Pinacocytes)", "मायोसाइट्स (Myocytes)"], "ans": 0, "exp_en": "Archaeocytes are undifferentiated, amoeboid totipotent cells in the mesohyl of sponges that differentiate into all other specialized sponge cell types including gametes and scleroblasts.", "exp_hi": "आर्कियोसाइट्स स्पंज के मीसोहिल में पाई जाने वाली अविभेदित, अमीबीय पूर्णशक्त कोशिकाएं हैं जो युग्मकों और स्क्लेरोब्लास्ट सहित अन्य सभी विशिष्ट कोशिकाओं में विभेदित हो सकती हैं।", "id": 54}, {"type": "match", "topic": "Plant Physiology (Photosynthesis)", "q_en": "Match List-I (Photosynthetic Feature / Enzyme) with List-II (Pathway / Location):", "q_hi": "सूची-I (प्रकाशसंश्लेषी विशेषता / एंजाइम) को सूची-II (पथ / स्थान) के साथ सुमेलित करें:", "col1_en": ["A. Kranz anatomy with agranal bundle sheath chloroplasts", "B. Nocturnal stomatal opening and malic acid accumulation in vacuole", "C. Phosphoglycolate phosphatase and serine hydroxymethyltransferase", "D. Plastoquinol-plastocyanin oxidoreductase"], "col2_en": ["1. Photorespiration (C2 cycle) across chloroplast, peroxisome, and mitochondrion", "2. Cytochrome b6f complex translocating protons into thylakoid lumen", "3. C4 plants (e.g., Zea mays, Sorghum)", "4. CAM plants (e.g., Opuntia, Bryophyllum)"], "col1_hi": ["A. अग्रानल पूलाच्छद हरितलवकों के साथ क्रैंज शारीरिकी", "B. रात्रिकालीन रंध्र खुलना और रसधानी में मैलिक अम्ल का संचय", "C. फॉस्फोग्लाइकोलेट फॉस्फेटेज और सेरीन हाइड्रॉक्सीमेथिलट्रांसफरेज़", "D. प्लास्टोक्विनोल-प्लास्टोसायनिन ऑक्सीडोरिडक्टेज"], "col2_hi": ["1. हरितलवक, परॉक्सीसोम और माइटोकॉन्ड्रिया में प्रकाश-श्वसन (C2 चक्र)", "2. थायलाकोइड अवकाशिका में प्रोटॉन स्थानांतरित करने वाला साइटोक्रोम b6f संकुल", "3. C4 पौधे (जैसे मक्का, ज्वार)", "4. CAM पौधे (जैसे नागफनी, ब्रायोफिलम)"], "opts_en": ["A-4, B-3, C-2, D-1", "A-3, B-1, C-4, D-2", "A-3, B-4, C-1, D-2", "A-2, B-4, C-1, D-3"], "opts_hi": ["A-4, B-3, C-2, D-1", "A-3, B-1, C-4, D-2", "A-3, B-4, C-1, D-2", "A-2, B-4, C-1, D-3"], "ans": 2, "exp_en": "Kranz anatomy -> C4 plants (A-3); Nocturnal malic acid accumulation -> CAM plants (B-4); Phosphoglycolate phosphatase -> Photorespiration (C-1); Plastoquinol-plastocyanin oxidoreductase -> Cytochrome b6f (D-2).", "exp_hi": "क्रैंज शारीरिकी -> C4 पौधे (A-3); रात्रिकालीन मैलिक अम्ल संचय -> CAM पौधे (B-4); फॉस्फोग्लाइकोलेट फॉस्फेटेज -> प्रकाश-श्वसन (C-1); साइटोक्रोम b6f संकुल (D-2)।", "id": 55}, {"type": "oneliner", "topic": "Plant Physiology (Water Relations)", "q_en": "A flaccid plant cell with solute potential (Ψs) = -1.2 MPa is placed in a sucrose solution with osmotic potential = -0.8 MPa. At equilibrium, what will be the cell's pressure potential (Ψp) and water potential (Ψw)?", "q_hi": "विलेय विभव (Ψs) = -1.2 MPa वाली एक श्लथ (flaccid) पादप कोशिका को परासरण विभव = -0.8 MPa वाले सुक्रोज विलयन में रखा जाता है। साम्यावस्था पर, कोशिका का दाब विभव (Ψp) और जल विभव (Ψw) क्या होगा?", "opts_en": ["Ψp = +0.4 MPa and Ψw = -0.8 MPa", "Ψp = +0.8 MPa and Ψw = -0.4 MPa", "Ψp = 0.0 MPa and Ψw = -1.2 MPa", "Ψp = -0.4 MPa and Ψw = -1.2 MPa"], "opts_hi": ["Ψp = +0.4 MPa और Ψw = -0.8 MPa", "Ψp = +0.8 MPa और Ψw = -0.4 MPa", "Ψp = 0.0 MPa और Ψw = -1.2 MPa", "Ψp = -0.4 MPa और Ψw = -1.2 MPa"], "ans": 0, "exp_en": "At equilibrium, Ψw(cell) = Ψw(solution) = -0.8 MPa. Since Ψw = Ψs + Ψp, -0.8 = -1.2 + Ψp => Ψp = +0.4 MPa.", "exp_hi": "साम्यावस्था पर, Ψw(कोशिका) = Ψw(विलयन) = -0.8 MPa। चूंकि Ψw = Ψs + Ψp, अतः -0.8 = -1.2 + Ψp => Ψp = +0.4 MPa।", "id": 56}, {"type": "stmt5", "topic": "Plant Anatomy (Steles & Secondary Growth)", "q_en": "Analyze the following five statements regarding vascular tissues and stelar evolution:", "q_hi": "संवहनी ऊतकों और रंभ विकास (stelar evolution) के संबंध में निम्नलिखित पांच कथनों का विश्लेषण करें:", "stmts_en": ["1. In an amphiphloic siphonostele (solenostele), xylem forms a central solid core completely surrounded by phloem, as seen in Rhynia.", "2. Dictyostele is a dissected siphonostele with overlapping leaf gaps, characteristic of pteridophytes like Dryopteris and Pteris.", "3. In Boerhaavia diffusa stem, medullary vascular bundles occur in the pith alongside successive concentric rings of extrafascicular cambium in the cortex.", "4. Tyloses are balloon-like ingrowths of axial/ray parenchyma cells into the lumen of heartwood vessels through pits, blocking water conduction.", "5. In roots, protoxylem is endarch and metaxylem is exarch."], "stmts_hi": ["1. उभयफ्लोएमी नालरंभ (amphiphloic siphonostele) में, जाइलम एक केंद्रीय ठोस कोर बनाता है जो पूरी तरह फ्लोएम से घिरा होता है, जैसा कि राइनिया में देखा जाता है।", "2. जालरंभ (Dictyostele) अतिव्यापी पर्ण अंतरालों वाला एक विच्छेदित नालरंभ है, जो ड्रायोप्टेरिस और टेरिस जैसे टेरिडोफाइट्स की विशेषता है।", "3. बोएरहाविया डिफ्यूजा (Boerhaavia diffusa) के तने में, वल्कुट में बाह्यपूलीय एधा के क्रमिक संकेंद्री वलयों के साथ मज्जा में मज्जा संवहन बंडल पाए जाते हैं।", "4. टायलोसिस (Tyloses) गर्तों के माध्यम से अंतःकाष्ठ वाहिकाओं की गुहा में अक्षीय/किरण मृदूतक कोशिकाओं की गुब्बारे जैसी अतिवृद्धियां हैं, जो जल संवहन को अवरुद्ध करती हैं।", "5. जड़ों में, आदिदारु (protoxylem) अंतःआदिदारुक (endarch) और अनुदारु (metaxylem) बाह्यआदिदारुक (exarch) होता है।"], "opts_en": ["Only 1, 2 and 5 are correct", "Only 3 and 4 are correct", "Only 2, 3 and 4 are correct", "Only 1, 3, 4 and 5 are correct"], "opts_hi": ["केवल 1, 2 और 5 सही हैं", "केवल 3 और 4 सही हैं", "केवल 2, 3 और 4 सही हैं", "केवल 1, 3, 4 और 5 सही हैं"], "ans": 2, "exp_en": "Statements 2, 3, and 4 are correct. Statement 1 describes a haplostele (protostele), not an amphiphloic siphonostele (which has a central pith with phloem on both inner and outer sides of xylem). Statement 5 is false because roots have exarch xylem (protoxylem toward periphery).", "exp_hi": "कथन 2, 3 और 4 सही हैं। कथन 1 एक ठोसरंभ (haplostele) का वर्णन करता है, उभयफ्लोएमी नालरंभ का नहीं। कथन 5 गलत है क्योंकि जड़ों में जाइलम बाह्यआदिदारुक (exarch) होता है।", "id": 57}, {"type": "oneliner", "topic": "Plant Physiology (Respiration)", "q_en": "In plant mitochondria, the cyanide-resistant alternative oxidase (AOX) pathway transfers electrons directly from ubiquinol to oxygen, bypassing which complexes?", "q_hi": "पादप माइटोकॉन्ड्रिया में, साइनाइड-प्रतिरोधी वैकल्पिक ऑक्सीडेज (AOX) पथ यूबिक्विनॉल से सीधे ऑक्सीजन में इलेक्ट्रॉन स्थानांतरित करता है, जिससे किन संकुलों (complexes) को बाईपास किया जाता है?", "opts_en": ["Complex I and Complex II", "Complex II and Complex III", "Complex I and ATP Synthase only", "Complex III and Complex IV"], "opts_hi": ["संकुल I और संकुल II", "संकुल II और संकुल III", "केवल संकुल I और ATP सिंथेज", "संकुल III और संकुल IV"], "ans": 3, "exp_en": "Alternative oxidase (AOX) accepts electrons directly from the ubiquinone pool and reduces O2 to H2O without proton pumping, bypassing Complex III (cytochrome bc1) and Complex IV (cytochrome c oxidase, which is inhibited by cyanide).", "exp_hi": "वैकल्पिक ऑक्सीडेज (AOX) सीधे यूबिक्विनोन पूल से इलेक्ट्रॉन ग्रहण करता है और बिना प्रोटॉन पंपिंग के O2 को H2O में अपचयित करता है, जिससे संकुल III और साइनाइड-संवेदनशील संकुल IV बाईपास हो जाते हैं।", "id": 58}, {"type": "stmt4", "topic": "Angiosperm Families (Asteraceae)", "q_en": "Evaluate the following four statements about family Asteraceae (Compositae):", "q_hi": "एस्टेरेसी / कम्पोजिटी (Asteraceae / Compositae) कुल के बारे में निम्नलिखित चार कथनों का मूल्यांकन करें:", "stmts_en": ["1. The stamens are monadelphous with free anthers and fused filaments.", "2. The ovary is bicarpellary, syncarpous, unilocular, inferior with a single basal anatropous ovule.", "3. The calyx is invariably modified into five persistent green leafy sepals.", "4. The fruit is a siliqua derived from a superior ovary with a false septum (replum)."], "stmts_hi": ["1. पुंकेसर एकसंघी (monadelphous) होते हैं जिनमें परागकोश स्वतंत्र और पुतंतु संलयित होते हैं।", "2. अंडाशय द्विअंडपी, युक्तांडपी, एककोष्ठकी, अधोवर्ती (inferior) होता है जिसमें एक आधारीय प्रतीप बीजांड होता है।", "3. बाह्यदलपुंज सदैव पांच स्थायी हरे पर्णिल बाह्यदलों में रूपांतरित होता है।", "4. फल एक सिलिकुआ (siliqua) है जो आभासी पट (replum) वाले ऊर्ध्ववर्ती अंडाशय से विकसित होता है।"], "opts_en": ["Only 2 is correct", "Only 1, 3 and 4 are correct", "Only 1 and 2 are correct", "Only 2 and 3 are correct"], "opts_hi": ["केवल 2 सही है", "केवल 1, 3 और 4 सही हैं", "केवल 1 और 2 सही हैं", "केवल 2 और 3 सही हैं"], "ans": 0, "exp_en": "Only statement 2 is correct! In Asteraceae, stamens are syngenesious (anthers fused, filaments free - so 1 is false), calyx is modified into hairy pappus (3 is false), and fruit is a cypsela (siliqua is in Brassicaceae - 4 is false).", "exp_hi": "केवल कथन 2 सही है! एस्टेरेसी में पुंकेसर युक्तकोशी (syngenesious) होते हैं (1 गलत), बाह्यदलपुंज रोमगुच्छ (pappus) में बदल जाता है (3 गलत), और फल सिप्सेला (cypsela) होता है (4 गलत)।", "id": 59}, {"type": "match", "topic": "Cytology (Organelles & Enzymes)", "q_en": "Match List-I (Subcellular Compartment) with List-II (Diagnostic Marker Enzyme):", "q_hi": "सूची-I (उपकोशिकीय कक्ष) को सूची-II (नैदानिक मार्कर एंजाइम) के साथ सुमेलित करें:", "col1_en": ["A. Peroxisome", "B. Lysosome", "C. Inner Mitochondrial Membrane", "D. Smooth Endoplasmic Reticulum"], "col2_en": ["1. Acid phosphatase", "2. Glucose-6-phosphatase", "3. Catalase and Urate oxidase", "4. Succinate dehydrogenase"], "col1_hi": ["A. परॉक्सीसोम (Peroxisome)", "B. लाइसोसोम (Lysosome)", "C. आंतरिक माइटोकॉन्ड्रियल झिल्ली", "D. चिकनी अंतर्द्रव्यी जालिका"], "col2_hi": ["1. एसिड फॉस्फेटेज", "2. ग्लूकोज-6-फॉस्फेटेज", "3. कैटालेज और यूरेट ऑक्सीडेज", "4. सक्सिनेट डिहाइड्रोजनेज"], "opts_en": ["A-1, B-3, C-2, D-4", "A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2", "A-2, B-1, C-4, D-3"], "opts_hi": ["A-1, B-3, C-2, D-4", "A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2", "A-2, B-1, C-4, D-3"], "ans": 2, "exp_en": "Peroxisome -> Catalase (A-3); Lysosome -> Acid phosphatase (B-1); Inner mitochondrial membrane -> Succinate dehydrogenase (C-4); Smooth ER -> Glucose-6-phosphatase (D-2).", "exp_hi": "परॉक्सीसोम -> कैटालेज (A-3); लाइसोसोम -> एसिड फॉस्फेटेज (B-1); आंतरिक माइटोकॉन्ड्रियल झिल्ली -> सक्सिनेट डिहाइड्रोजनेज (C-4); चिकनी अंतर्द्रव्यी जालिका -> ग्लूकोज-6-फॉस्फेटेज (D-2)।", "id": 60}, {"type": "stmt5", "topic": "Fungi & Viruses", "q_en": "Examine the following five statements regarding Fungi and Viruses:", "q_hi": "कवकों और विषाणुओं के संबंध में निम्नलिखित पांच कथनों की जांच करें:", "stmts_en": ["1. Tobacco Mosaic Virus (TMV) contains double-stranded circular DNA enclosed within a helical capsid of 2,130 capsomeres.", "2. Clamp connections in Basidiomycetes (e.g., Agaricus) ensure the maintenance of the dikaryotic (n + n) condition during hyphal cell division.", "3. In Rhizopus stolonifer, zygospores are thick-walled diploid resting spores formed by gametangial copulation between compatible (+) and (-) strains.", "4. Viroids discovered by T.O. Diener are infectious proteinaceous particles completely devoid of nucleic acid.", "5. Heterothallism in fungi was first discovered by A.F. Blakeslee in Mucorales (Rhizopus/Mucor)."], "stmts_hi": ["1. तंबाकू मोजेक वायरस (TMV) में 2,130 कैप्सोमियर के कुंडलित कैप्सिड के भीतर घिरा द्विरज्जुकी वृत्ताकार डीएनए होता है।", "2. बेसिडियोमाइसिटीज (जैसे एगैरिकस) में क्लैंप बंधन (Clamp connections) कवकतंतु कोशिका विभाजन के दौरान द्विकेंद्रकी (n + n) अवस्था को बनाए रखना सुनिश्चित करते हैं।", "3. राइजोपस स्टोलोनिफर में, युग्माण्वणु (zygospores) संगत (+) और (-) प्रभेदों के बीच युग्मकधानी संयुग्मन द्वारा निर्मित मोटी भित्ति वाले द्विगुणित विश्रामी बीजाणु हैं।", "4. टी.ओ. डाइनर द्वारा खोजे गए वाइरोइड्स (Viroids) न्यूक्लिक अम्ल से पूर्णतः रहित संक्रामक प्रोटीनयुक्त कण हैं।", "5. कवकों में विषमजालिकता (Heterothallism) की खोज सर्वप्रथम ए.एफ. ब्लेकस्ली द्वारा म्यूकोरेल्स (राइजोपस/म्यूकर) में की गई थी।"], "opts_en": ["Only 2, 3 and 5 are correct", "Only 1, 2 and 5 are correct", "Only 1, 3 and 4 are correct", "Only 2, 3, 4 and 5 are correct"], "opts_hi": ["केवल 2, 3 और 5 सही हैं", "केवल 1, 2 और 5 सही हैं", "केवल 1, 3 और 4 सही हैं", "केवल 2, 3, 4 और 5 सही हैं"], "ans": 0, "exp_en": "Statements 2, 3, and 5 are correct. Statement 1 is false because TMV has single-stranded positive-sense RNA, not dsDNA. Statement 4 is false because viroids are naked infectious ssRNA molecules (infectious proteins without nucleic acid are prions).", "exp_hi": "कथन 2, 3 और 5 सही हैं। कथन 1 गलत है क्योंकि TMV में एकरज्जुकी आरएनए (ssRNA) होता है। कथन 4 गलत है क्योंकि वाइरोइड्स नग्न संक्रामक ssRNA अणु होते हैं (बिना न्यूक्लिक अम्ल वाले संक्रामक प्रोटीन प्रायन कहलाते हैं)।", "id": 61}, {"type": "match", "topic": "Biotechnology", "q_en": "Match List-I (Molecular Tool / Vector) with List-II (Key Property / Insert Capacity):", "q_hi": "सूची-I (आणविक उपकरण / संवाहक) को सूची-II (मुख्य विशेषता / निवेश क्षमता) के साथ सुमेलित करें:", "col1_en": ["A. pBR322", "B. Cosmid", "C. Bacterial Artificial Chromosome (BAC)", "D. EcoRI"], "col2_en": ["1. Hybrid of plasmid and lambda cos sites; accepts ~35–45 kb DNA inserts", "2. Type II restriction endonuclease producing 5'-AATT staggered sticky ends", "3. Engineered plasmid vector (~4.36 kb) with amp^R, tet^R, and rop genes", "4. Based on E. coli F-factor plasmid; clones ~100–300 kb genomic DNA fragments"], "col1_hi": ["A. pBR322", "B. कॉस्मिड (Cosmid)", "C. जीवाणु कृत्रिम गुणसूत्र (BAC)", "D. EcoRI"], "col2_hi": ["1. प्लाज्मिड और लैम्ब्डा cos स्थलों का संकर; ~35–45 kb डीएनए निवेश स्वीकार करता है", "2. 5'-AATT चिपचिपे सिरे उत्पन्न करने वाला टाइप II प्रतिबंधन एंडोन्यूक्लिएज", "3. amp^R, tet^R और rop जीन वाला अभियांत्रित प्लाज्मिड संवाहक (~4.36 kb)", "4. ई. कोलाई F-कारक प्लाज्मिड पर आधारित; ~100–300 kb जीनोमिक डीएनए खंडों की क्लोनिंग करता है"], "opts_en": ["A-3, B-1, C-4, D-2", "A-2, B-1, C-4, D-3", "A-1, B-3, C-2, D-4", "A-3, B-4, C-1, D-2"], "opts_hi": ["A-3, B-1, C-4, D-2", "A-2, B-1, C-4, D-3", "A-1, B-3, C-2, D-4", "A-3, B-4, C-1, D-2"], "ans": 0, "exp_en": "pBR322 -> Plasmid with ampR/tetR (A-3); Cosmid -> Lambda cos + plasmid, ~45 kb (B-1); BAC -> F-plasmid based, 100-300 kb (C-4); EcoRI -> 5'-AATT overhangs (D-2).", "exp_hi": "pBR322 -> ampR/tetR युक्त प्लाज्मिड (A-3); कॉस्मिड -> ~35–45 kb निवेश (B-1); BAC -> F-प्लाज्मिड आधारित, ~100–300 kb (C-4); EcoRI -> 5'-AATT चिपचिपे सिरे (D-2)।", "id": 62}, {"type": "oneliner", "topic": "Pisces (Scoliodon)", "q_en": "In Scoliodon, the ampulla of Lorenzini functions primarily as a receptor for detecting:", "q_hi": "स्कोलियोडॉन (Scoliodon) में लॉरेंजिनी की तुंबिका (ampulla of Lorenzini) मुख्य रूप से किसका पता लगाने वाले ग्राही के रूप में कार्य करती है?", "opts_en": ["Salinity gradients in estuarine waters", "Angular acceleration during rapid swimming", "Hydrostatic pressure changes at great depths", "Weak bioelectric fields and thermal fluctuations in surrounding water"], "opts_hi": ["ज्वारनदमुखी जल में लवणता प्रवणता", "तीव्र तैराकी के दौरान कोणीय त्वरण", "अत्यधिक गहराई पर द्रवस्थैतिक दाब में परिवर्तन", "आसपास के जल में दुर्बल जैव-विद्युत क्षेत्र और तापीय उतार-चढ़ाव"], "ans": 3, "exp_en": "Ampullae of Lorenzini on the snout of elasmobranchs (like Scoliodon) are specialized electroreceptors (and thermoreceptors) capable of detecting weak electric fields generated by prey.", "exp_hi": "इलास्मोब्रैंक मछलियों (जैसे स्कोलियोडॉन) के प्रोथ पर स्थित लॉरेंजिनी की तुंबिकाएं विशिष्ट विद्युतग्राही (और तापग्राही) होती हैं जो शिकार द्वारा उत्पन्न दुर्बल विद्युत क्षेत्रों का पता लगाती हैं।", "id": 63}, {"type": "match", "topic": "Plant Physiology (Mineral Nutrition)", "q_en": "Match List-I (Essential Mineral Element) with List-II (Specific Enzymatic / Physiological Role):", "q_hi": "सूची-I (अनिवार्य खनिज तत्व) को सूची-II (विशिष्ट एंजाइमी / कार्यिकीय भूमिका) के साथ सुमेलित करें:", "col1_en": ["A. Molybdenum (Mo)", "B. Manganese (Mn)", "C. Zinc (Zn)", "D. Boron (B)"], "col2_en": ["1. Required for oxygen-evolving complex (water splitting) in PS II", "2. Essential for tryptophan synthesis (IAA precursor) and carbonic anhydrase", "3. Cofactor of nitrate reductase and nitrogenase", "4. Required for pollen germination, cell wall pectin cross-linking, and phloem sugar translocation"], "col1_hi": ["A. मोलिब्डेनम (Mo)", "B. मैंगनीज (Mn)", "C. जिंक (Zn)", "D. बोरॉन (B)"], "col2_hi": ["1. PS II में ऑक्सीजन-उत्सर्जक संकुल (जल विखंडन) के लिए आवश्यक", "2. ट्रिप्टोफैन संश्लेषण (IAA पूर्ववर्ती) और कार्बोनिक एनहाइड्रेज के लिए आवश्यक", "3. नाइट्रेट रिडक्टेज और नाइट्रोजनेज का सहकारक", "4. पराग अंकुरण, कोशिका भित्ति पेक्टिन क्रॉस-लिंकिंग और फ्लोएम शर्करा स्थानांतरण के लिए आवश्यक"], "opts_en": ["A-4, B-1, C-2, D-3", "A-1, B-3, C-4, D-2", "A-3, B-2, C-1, D-4", "A-3, B-1, C-2, D-4"], "opts_hi": ["A-4, B-1, C-2, D-3", "A-1, B-3, C-4, D-2", "A-3, B-2, C-1, D-4", "A-3, B-1, C-2, D-4"], "ans": 3, "exp_en": "Mo -> Nitrate reductase & nitrogenase (A-3); Mn -> Water splitting in PS II (B-1); Zn -> IAA synthesis & carbonic anhydrase (C-2); B -> Pollen germination & sugar translocation (D-4).", "exp_hi": "Mo -> नाइट्रेट रिडक्टेज और नाइट्रोजनेज (A-3); Mn -> PS II में जल विखंडन (B-1); Zn -> IAA संश्लेषण (C-2); B -> पराग अंकुरण और शर्करा स्थानांतरण (D-4)।", "id": 64}, {"type": "match", "topic": "Comparative Anatomy (Excretion)", "q_en": "Match List-I (Animal) with List-II (Primary Excretory Structure):", "q_hi": "सूची-I (जंतु) को सूची-II (प्राथमिक उत्सर्जी संरचना) के साथ सुमेलित करें:", "col1_en": ["A. Balanoglossus", "B. Pila globosa", "C. Fasciola hepatica", "D. Amphioxus (Branchiostoma)"], "col2_en": ["1. Solenocytes (protonephridia with Hatschek's nephridium)", "2. Proboscis gland (glomerulus)", "3. Organ of Bojanus (renal organ)", "4. Flame cells (protonephridia)"], "col1_hi": ["A. बैलेनोग्लोसस (Balanoglossus)", "B. पाइला ग्लोबोसा (Pila globosa)", "C. फैसिओला हिपैटिका (Fasciola hepatica)", "D. एम्फीऑक्सस (Branchiostoma)"], "col2_hi": ["1. सोलेनोसाइट्स (हैश्चेक के वृक्कक सहित आदि-वृक्कक)", "2. शुंड ग्रंथि (Proboscis gland / ग्लोमेरुलस)", "3. बोजानस का अंग (Organ of Bojanus)", "4. ज्वाला कोशिकाएं (Flame cells)"], "opts_en": ["A-3, B-2, C-1, D-4", "A-2, B-4, C-3, D-1", "A-1, B-3, C-4, D-2", "A-2, B-3, C-4, D-1"], "opts_hi": ["A-3, B-2, C-1, D-4", "A-2, B-4, C-3, D-1", "A-1, B-3, C-4, D-2", "A-2, B-3, C-4, D-1"], "ans": 3, "exp_en": "Balanoglossus -> Proboscis gland (A-2); Pila -> Organ of Bojanus (B-3); Fasciola -> Flame cells (C-4); Amphioxus -> Solenocytes (D-1).", "exp_hi": "बैलेनोग्लोसस -> शुंड ग्रंथि (A-2); पाइला -> बोजानस का अंग (B-3); फैसिओला -> ज्वाला कोशिकाएं (C-4); एम्फीऑक्सस -> सोलेनोसाइट्स (D-1)।", "id": 65}, {"type": "stmt5", "topic": "Genetics (Linkage & Mutations)", "q_en": "Examine the following five statements on classical and molecular genetics:", "q_hi": "चिरसम्मत और आणविक आनुवंशिकी पर निम्नलिखित पांच कथनों की जांच करें:", "stmts_en": ["1. Complete linkage in Drosophila melanogaster occurs exclusively in females due to the absence of synaptonemal complexes.", "2. In a three-point test cross, the double-crossover progeny classes always exhibit the lowest phenotypic frequencies.", "3. Base analog 5-bromouracil causes frameshift mutations by intercalating between adjacent stacked base pairs.", "4. Non-disjunction of sex chromosomes during meiosis I in a human female (XX) followed by fertilization with a normal Y-bearing sperm produces a 47, XXY (Klinefelter) zygote.", "5. Coefficient of coincidence is always greater than 1 when positive interference occurs."], "stmts_hi": ["1. ड्रोसोफिला मेलानोगास्टर में पूर्ण सहलग्नता सिनैप्टोनीमल संकुल की अनुपस्थिति के कारण विशेष रूप से मादाओं में होती है।", "2. त्रि-बिंदु परीक्षार्थ संकरण (three-point test cross) में, दोहरे जीन विनिमय (double-crossover) संतति वर्ग सदैव सबसे कम लक्षणप्ररूप आवृत्तियां प्रदर्शित करते हैं।", "3. क्षार एनालॉग 5-ब्रोमोयूरेसिल आसन्न क्षार युग्मों के बीच अंतर्वेशित होकर फ्रेमशिफ्ट उत्परिवर्तन उत्पन्न करता है।", "4. मानव मादा (XX) में अर्धसूत्री विभाजन I के दौरान लिंग गुणसूत्रों के अवियोजन के बाद सामान्य Y-युक्त शुक्राणु के निषेचन से 47, XXY (क्लाइनफेल्टर) युग्मनज बनता है।", "5. धनात्मक व्यतिकरण (positive interference) होने पर संपात गुणांक (coefficient of coincidence) सदैव 1 से अधिक होता है।"], "opts_en": ["Only 1 and 4 are correct", "Only 1, 3 and 5 are correct", "Only 2, 3 and 4 are correct", "Only 2 and 4 are correct"], "opts_hi": ["केवल 1 और 4 सही हैं", "केवल 1, 3 और 5 सही हैं", "केवल 2, 3 और 4 सही हैं", "केवल 2 और 4 सही हैं"], "ans": 3, "exp_en": "Only statements 2 and 4 are correct! In Drosophila, crossing over is absent in males, not females (1 is false); 5-bromouracil causes base-pair transitions (tautomeric shift), whereas acridine dyes cause frameshifts (3 is false); positive interference means observed DCO < expected DCO, so CoC < 1 (5 is false).", "exp_hi": "केवल कथन 2 और 4 सही हैं! ड्रोसोफिला में जीन विनिमय नर में अनुपस्थित होता है, मादा में नहीं (1 गलत); 5-ब्रोमोयूरेसिल संक्रमण (transition) उत्परिवर्तन करता है (3 गलत); धनात्मक व्यतिकरण में संपात गुणांक < 1 होता है (5 गलत)।", "id": 66}, {"type": "stmt4", "topic": "Plant Pathology", "q_en": "Consider the following four statements about plant diseases and their causal organisms:", "q_hi": "पादप रोगों और उनके रोगकारक जीवों के बारे में निम्नलिखित चार कथनों पर विचार करें:", "stmts_en": ["1. Late blight of potato is caused by the basidiomycete fungus Alternaria solani.", "2. White rust of crucifers is caused by Albugo candida, an obligate biotrophic oomycete that produces intercellular coenocytic mycelium with knob-like haustoria.", "3. Red rot of sugarcane is caused by the bacterium Xanthomonas citri.", "4. Loose smut of wheat (Ustilago tritici) is internally seed-borne, where dormant dikaryotic mycelium persists inside the embryo."], "stmts_hi": ["1. आलू की पछेती अंगमारी (Late blight) बेसिडियोमाइसिटीज कवक अल्टरनेरिया सोलेनाई के कारण होती है।", "2. क्रूसीफर का श्वेत किट्ट (White rust) एल्ब्यूगो कैंडिडा के कारण होता है, जो एक अविकल्पी जैवपोषी ऊमाइसिटीज है और घुंडीदार चूषकांगों वाला संकोशिक कवकजाल बनाता है।", "3. गन्ने का लाल सड़न रोग (Red rot) जीवाणु ज़ैंथोमोनास सिट्राई के कारण होता है।", "4. गेहूं का अनावृत कंड (Ustilago tritici) आंतरिक रूप से बीजजनित होता है, जिसमें प्रसुप्त द्विकेंद्रकी कवकजाल भ्रूण के भीतर बना रहता है।"], "opts_en": ["Only 2 and 4 are correct", "Only 2, 3 and 4 are correct", "Only 1 and 3 are correct", "Only 1, 2 and 4 are correct"], "opts_hi": ["केवल 2 और 4 सही हैं", "केवल 2, 3 और 4 सही हैं", "केवल 1 और 3 सही हैं", "केवल 1, 2 और 4 सही हैं"], "ans": 0, "exp_en": "Statements 2 and 4 are correct. Late blight of potato is caused by Phytophthora infestans (Alternaria solani causes early blight - 1 is false); Red rot of sugarcane is caused by Colletotrichum falcatum (3 is false).", "exp_hi": "कथन 2 और 4 सही हैं। आलू की पछेती अंगमारी फाइटोफ्थोरा इन्फेस्टैंस से होती है (1 गलत); गन्ने का लाल सड़न रोग कोलेटोट्राइकम फाल्केटम से होता है (3 गलत)।", "id": 67}, {"type": "oneliner", "topic": "Arthropoda (Periplaneta)", "q_en": "In Periplaneta americana, the conglobate (phallic) gland is associated with which structure and opens where?", "q_hi": "पेरिप्लैनेटा अमेरिकाना (Periplaneta americana) में कॉन्ग्लोबेट (फैलिक) ग्रंथि किस संरचना से संबंधित है और कहाँ खुलती है?", "opts_en": ["Female collateral glands; opens into the genital chamber", "Proventriculus; opens into the stomodaeum", "Male reproductive system; opens close to the male gonopore on the ventral phallomere", "Mushroom gland; opens into the ejaculatory duct"], "opts_hi": ["मादा संपार्श्विक (collateral) ग्रंथियां; जनन कक्ष में खुलती है", "प्रोवेंट्रिकुलस; स्टोमोडियम में खुलती है", "नर जनन तंत्र; अधर फैलॉमियर (ventral phallomere) पर नर जनन छिद्र के निकट खुलती है", "छत्रक (Mushroom) ग्रंथि; स्खलनीय वाहिनी में खुलती है"], "ans": 2, "exp_en": "The conglobate (phallic) gland is a large, elongated club-shaped accessory gland in male cockroaches situated beneath the utricular gland; its duct opens near the male gonopore.", "exp_hi": "कॉन्ग्लोबेट (फैलिक) ग्रंथि नर कॉकरोच में यूट्रिकुलर ग्रंथि के नीचे स्थित एक बड़ी सहायक ग्रंथि है, जिसकी वाहिनी नर जनन छिद्र के पास खुलती है।", "id": 68}, {"type": "oneliner", "topic": "Taxonomy (Angiosperms)", "q_en": "Presence of gynobasic style, verticillaster inflorescence, bilabiate corolla, and four nutlets as fruit is diagnostic of which family?", "q_hi": "जायांगनाभिक वर्तिका (gynobasic style), कूटचक्रक (verticillaster) पुष्पक्रम, द्विओष्ठी दलपुंज, और फल के रूप में चार नटलेट्स की उपस्थिति किस कुल का नैदानिक लक्षण है?", "opts_en": ["Apocynaceae", "Solanaceae", "Asteraceae", "Lamiaceae (Labiatae)"], "opts_hi": ["एपोसाइनेसी (Apocynaceae)", "सोलेनेसी (Solanaceae)", "एस्टेरेसी (Asteraceae)", "लैमिएसी / लेबिएटी (Lamiaceae / Labiatae)"], "ans": 3, "exp_en": "Family Lamiaceae (mint family, e.g., Ocimum, Salvia) is characterized by quadrangular stems, opposite decussate aromatic leaves, verticillaster inflorescence, bilabiate corolla, didynamous stamens, gynobasic style, and carcerulus (4 nutlets).", "exp_hi": "लैमिएसी कुल (जैसे तुलसी, साल्विया) की विशेषता चतुष्कोणीय तना, अभिमुख क्रॉसित सुगंधित पत्तियां, कूटचक्रक पुष्पक्रम, द्विओष्ठी दलपुंज, द्विकदीर्घी पुंकेसर, जायांगनाभिक वर्तिका और कार्सिरुलस (4 नटलेट्स) हैं।", "id": 69}, {"type": "stmt4", "topic": "Cytology (Meiosis)", "q_en": "Assess the following four statements regarding Prophase I of Meiosis:", "q_hi": "अर्धसूत्री विभाजन की पूर्वावस्था I (Prophase I) के संबंध में निम्नलिखित चार कथनों का आकलन करें:", "stmts_en": ["1. The synaptonemal complex begins assembling during zygotene and is fully formed during pachytene, where recombination nodules mediate crossing over.", "2. Terminalization of chiasmata is completed during leptotene before homologous pairing.", "3. In oocytes of many vertebrates, diplotene chromosomes uncoil into transcriptionally active lampbrush chromosomes and arrest at diakinesis for decades.", "4. Sister chromatids separate from each other during Anaphase I due to cleavage of centromeric cohesin by separase."], "stmts_hi": ["1. सिनैप्टोनीमल संकुल जाइगोटीन के दौरान संयोजित होना शुरू होता है और पैकीटीन के दौरान पूर्ण रूप से बनता है, जहाँ पुनर्संयोजन ग्रंथिकाएं जीन विनिमय कराती हैं।", "2. समजात युग्मन से पहले लेप्टोटीन के दौरान काइज्मेटा का उपांतीभवन (terminalization) पूरा हो जाता है।", "3. कई कशेरुकियों के अंडाणुओं में, डिप्लोटीन गुणसूत्र अनुलेखन रूप से सक्रिय लैंपब्रश गुणसूत्रों में खुल जाते हैं और दशकों तक डायकाइनेसिस पर रुके रहते हैं।", "4. सेपरेज़ द्वारा गुणसूत्रबिंदु कोहेसिन के विदलन के कारण पश्चावस्था I (Anaphase I) के दौरान संतति अर्धगुणसूत्र एक-दूसरे से अलग हो जाते हैं।"], "opts_en": ["Only 1 is correct", "Only 1 and 3 are correct", "Only 1, 3 and 4 are correct", "Only 2 and 4 are correct"], "opts_hi": ["केवल 1 सही है", "केवल 1 और 3 सही हैं", "केवल 1, 3 और 4 सही हैं", "केवल 2 और 4 सही हैं"], "ans": 0, "exp_en": "Only statement 1 is correct! Chiasmata terminalize during diakinesis (2 is false); vertebrate oocytes arrest at diplotene (dictyate stage), not diakinesis (3 is false); in Anaphase I, homologous chromosomes separate while centromeric cohesin is protected by Shugoshin (4 is false).", "exp_hi": "केवल कथन 1 सही है! काइज्मेटा का उपांतीभवन डायकाइनेसिस में होता है (2 गलत); कशेरुकी अंडाणु डिप्लोटीन (डिक्टिएट अवस्था) पर रुकते हैं (3 गलत); पश्चावस्था I में समजात गुणसूत्र अलग होते हैं जबकि गुणसूत्रबिंदु कोहेसिन शूगोशिन द्वारा सुरक्षित रहता है (4 गलत)।", "id": 70}, {"type": "oneliner", "topic": "Reptilia (Snakes)", "q_en": "Which anatomical feature reliably distinguishes a venomous Hydrophis (sea snake) from non-venomous terrestrial colubrid snakes?", "q_hi": "कौन-सी शारीरिक विशेषता विषैले समुद्री सांप हाइड्रोफिस (Hydrophis) को विषहीन स्थलीय कोलुब्रिड सांपों से विश्वसनीय रूप से अलग करती है?", "opts_en": ["Broad belly shields (ventrals) spanning the entire width of the abdomen and cylindrical tail", "Small hexagonal scales on the head and a distinct rattle at the tail tip", "Laterally compressed oar-like tail and small, narrow ventral scales not spanning the belly width", "Presence of a deep loreal pit between the nostril and the eye"], "opts_hi": ["उदर की पूरी चौड़ाई में फैले चौड़े उदरीय शल्क (ventrals) और बेलनाकार पूंछ", "सिर पर छोटे षट्कोणीय शल्क और पूंछ के सिरे पर एक स्पष्ट झुनझुना (rattle)", "पार्श्व रूप से चपटी पतवार जैसी पूंछ और छोटे, संकरे उदरीय शल्क जो उदर की चौड़ाई में नहीं फैले होते", "नासाछिद्र और आंख के बीच एक गहरे लोरियल गड्ढे (loreal pit) की उपस्थिति"], "ans": 2, "exp_en": "All sea snakes (Hydrophiinae, e.g., Hydrophis, Enhydrina) are venomous and adapted to marine life with a laterally compressed, paddle-like tail and reduced/absent broad ventral plates.", "exp_hi": "सभी समुद्री सांप (जैसे हाइड्रोफिस) विषैले होते हैं और समुद्री जीवन के लिए पार्श्व रूप से चपटी पतवार जैसी पूंछ तथा संकरे/हासित उदरीय शल्कों द्वारा अनुकूलित होते हैं।", "id": 71}, {"type": "match", "topic": "Biochemistry (Coenzymes)", "q_en": "Match List-I (Vitamin) with List-II (Derived Coenzyme & Reaction Mediated):", "q_hi": "सूची-I (विटामिन) को सूची-II (व्युत्पन्न सह-एंजाइम और मध्यस्थ अभिक्रिया) के साथ सुमेलित करें:", "col1_en": ["A. Thiamine (Vitamin B1)", "B. Pyridoxine (Vitamin B6)", "C. Biotin (Vitamin B7)", "D. Pantothenic acid (Vitamin B5)"], "col2_en": ["1. Coenzyme A (CoA); acyl group transfer", "2. Thiamine pyrophosphate (TPP); oxidative decarboxylation of alpha-keto acids", "3. Biocytin; ATP-dependent carboxylation reactions (e.g., pyruvate carboxylase)", "4. Pyridoxal phosphate (PLP); transamination and amino acid decarboxylation"], "col1_hi": ["A. थायमिन (विटामिन B1)", "B. पाइरिडॉक्सिन (विटामिन B6)", "C. बायोटिन (विटामिन B7)", "D. पैंटोथेनिक अम्ल (विटामिन B5)"], "col2_hi": ["1. सह-एंजाइम A (CoA); एसिल समूह स्थानांतरण", "2. थायमिन पाइरोफॉस्फेट (TPP); अल्फा-कीटो अम्लों का ऑक्सीडेटिव विकार्बोक्सिलीकरण", "3. बायोसाइटिन; ATP-निर्भर कार्बोक्सिलीकरण अभिक्रियाएं", "4. पाइरिडॉक्सल फॉस्फेट (PLP); पार-अमीनीकरण और अमीनो अम्ल विकार्बोक्सिलीकरण"], "opts_en": ["A-2, B-3, C-4, D-1", "A-4, B-2, C-1, D-3", "A-2, B-4, C-3, D-1", "A-1, B-4, C-3, D-2"], "opts_hi": ["A-2, B-3, C-4, D-1", "A-4, B-2, C-1, D-3", "A-2, B-4, C-3, D-1", "A-1, B-4, C-3, D-2"], "ans": 2, "exp_en": "Thiamine (B1) -> TPP (A-2); Pyridoxine (B6) -> PLP (B-4); Biotin (B7) -> Biocytin/carboxylations (C-3); Pantothenic acid (B5) -> CoA (D-1).", "exp_hi": "थायमिन (B1) -> TPP (A-2); पाइरिडॉक्सिन (B6) -> PLP (B-4); बायोटिन (B7) -> बायोसाइटिन (C-3); पैंटोथेनिक अम्ल (B5) -> CoA (D-1)।", "id": 72}, {"type": "match", "topic": "Algae (Classification)", "q_en": "Match List-I (Algal Class) with List-II (Characteristic Pigments, Reserve Food & Flagella):", "q_hi": "सूची-I (शैवाल वर्ग) को सूची-II (विशिष्ट वर्णक, संचित भोजन और कशाभ) के साथ सुमेलित करें:", "col1_en": ["A. Chlorophyceae", "B. Phaeophyceae", "C. Rhodophyceae", "D. Xanthophyceae"], "col2_en": ["1. Chl a, c, fucoxanthin; Laminarin and mannitol; 2 unequal lateral flagella", "2. Chl a, d, r-phycoerythrin; Floridean starch; Flagella completely absent", "3. Chl a, e, beta-carotene; Chrysolaminarin (leucosin) and oil; 2 unequal anterior flagella", "4. Chl a, b; True starch (amylose + amylopectin); 2–8 equal anterior whiplash flagella"], "col1_hi": ["A. क्लोरोफाइसी (Chlorophyceae)", "B. फियोफाइसी (Phaeophyceae)", "C. रोडोफाइसी (Rhodophyceae)", "D. ज़ैंथोफाइसी (Xanthophyceae)"], "col2_hi": ["1. क्लोरोफिल a, c, फ्यूकोज़ैंथिन; लैमिनेरिन और मैनिटॉल; 2 असमान पार्श्व कशाभ", "2. क्लोरोफिल a, d, r-फाइकोएरिथ्रिन; फ्लोरिडियन स्टार्च; कशाभ पूर्णतः अनुपस्थित", "3. क्लोरोफिल a, e; क्राइसोलैमिनेरिन और तेल; 2 असमान अग्र कशाभ", "4. क्लोरोफिल a, b; वास्तविक स्टार्च; 2–8 समान अग्र प्रतोद कशाभ"], "opts_en": ["A-4, B-2, C-1, D-3", "A-4, B-1, C-2, D-3", "A-3, B-1, C-2, D-4", "A-1, B-4, C-3, D-2"], "opts_hi": ["A-4, B-2, C-1, D-3", "A-4, B-1, C-2, D-3", "A-3, B-1, C-2, D-4", "A-1, B-4, C-3, D-2"], "ans": 1, "exp_en": "Chlorophyceae -> Chl a,b / Starch (A-4); Phaeophyceae -> Fucoxanthin / Laminarin-mannitol / lateral flagella (B-1); Rhodophyceae -> Phycoerythrin / Floridean starch / non-flagellate (C-2); Xanthophyceae -> Chrysolaminarin / heterokont anterior flagella (D-3).", "exp_hi": "क्लोरोफाइसी -> क्लोरोफिल a,b / स्टार्च (A-4); फियोफाइसी -> फ्यूकोज़ैंथिन / लैमिनेरिन (B-1); रोडोफाइसी -> फाइकोएरिथ्रिन / फ्लोरिडियन स्टार्च (C-2); ज़ैंथोफाइसी -> क्राइसोलैमिनेरिन (D-3)।", "id": 73}, {"type": "match", "topic": "Biotechnology (Plant Tissue Culture)", "q_en": "Match List-I (Tissue Culture Technique) with List-II (Primary Application & Explants):", "q_hi": "सूची-I (ऊतक संवर्धन तकनीक) को सूची-II (प्राथमिक अनुप्रयोग और कर्तोतक) के साथ सुमेलित करें:", "col1_en": ["A. Meristem-tip culture", "B. Anther / Microspore culture", "C. Protoplast fusion (Somatic hybridization)", "D. Embryo rescue"], "col2_en": ["1. Overcoming post-zygotic interspecific incompatibility via immature hybrid embryo culture", "2. Production of virus-free clonal plants from virus-infected mother stock", "3. Generation of homozygous doubled-haploid pure lines in a single generation", "4. Production of cybrids and intergeneric somatic hybrids (e.g., Pomato) using PEG or electrofusion"], "col1_hi": ["A. विभज्योतक-शीर्ष संवर्धन", "B. परागकोश / लघुबीजाणु संवर्धन", "C. जीवद्रव्यक संलयन (कायिक संकरण)", "D. भ्रूण बचाव (Embryo rescue)"], "col2_hi": ["1. अपरिपक्व संकर भ्रूण संवर्धन द्वारा निषेचन-पश्च अंतरजातीय असंगतता पर काबू पाना", "2. विषाणु-संक्रमित मातृ पादप से विषाणु-मुक्त क्लोनीय पौधों का उत्पादन", "3. एक ही पीढ़ी में समयुग्मजी द्विगुणित-अगुणित शुद्ध वंशक्रमों का निर्माण", "4. PEG या विद्युत-संलयन का उपयोग करके साइब्रिड और अंतरवंशीय कायिक संकर (जैसे पोमैटो) का उत्पादन"], "opts_en": ["A-1, B-3, C-4, D-2", "A-3, B-2, C-1, D-4", "A-2, B-3, C-4, D-1", "A-2, B-4, C-3, D-1"], "opts_hi": ["A-1, B-3, C-4, D-2", "A-3, B-2, C-1, D-4", "A-2, B-3, C-4, D-1", "A-2, B-4, C-3, D-1"], "ans": 2, "exp_en": "Meristem-tip culture -> Virus-free plants (A-2); Anther culture -> Haploids/doubled haploids (B-3); Protoplast fusion -> Somatic hybrids/cybrids (C-4); Embryo rescue -> Overcoming post-zygotic incompatibility (D-1).", "exp_hi": "विभज्योतक-शीर्ष संवर्धन -> विषाणु-मुक्त पौधे (A-2); परागकोश संवर्धन -> अगुणित/द्विगुणित-अगुणित (B-3); जीवद्रव्यक संलयन -> कायिक संकर (C-4); भ्रूण बचाव -> निषेचन-पश्च असंगतता पर काबू (D-1)।", "id": 74}, {"type": "stmt5", "topic": "Gymnosperms (Cycas, Pinus, Ephedra)", "q_en": "Carefully evaluate the following five statements on Gymnosperms:", "q_hi": "अनावृतबीजियों (Gymnosperms) पर निम्नलिखित पांच कथनों का सावधानीपूर्वक मूल्यांकन करें:", "stmts_en": ["1. Cycas has a prominent well-organized female cone (ovulate strobilus) bearing woody ovuliferous scales.", "2. Pinus ovules are bitegmic and orthotropous, and its pollen grains lack air sacs (wings).", "3. Vessels are completely absent in the secondary xylem of all gymnosperms without exception, including Gnetales.", "4. Coralloid roots of Cycas exhibit positive geotropism and harbor nitrogen-fixing Azotobacter bacteria.", "5. Ephedra belongs to Gnetales, possesses vessels in its secondary xylem, exhibits double-fertilization-like fusion, and yields the alkaloid ephedrine."], "stmts_hi": ["1. साइकस (Cycas) में काष्ठीय बीजांडधर शल्कों को धारण करने वाला एक प्रमुख सुसंगठित मादा शंकु (ovulate strobilus) होता है।", "2. पाइनस (Pinus) के बीजांड द्विअध्यावरणी और ऋजु (orthotropous) होते हैं, और इसके परागकणों में वायु कोष (पंख) नहीं होते हैं।", "3. नीटेल्स (Gnetales) सहित बिना किसी अपवाद के सभी अनावृतबीजियों के द्वितीयक जाइलम में वाहिकाएं (vessels) पूर्णतः अनुपस्थित होती हैं।", "4. साइकस की प्रवालभ जड़ें (Coralloid roots) धनात्मक गुरुत्वानुवर्तन प्रदर्शित करती हैं और नाइट्रोजन-स्थिरीकारी एजोटोबैक्टर जीवाणुओं को आश्रय देती हैं।", "5. एफेड्रा (Ephedra) नीटेल्स से संबंधित है, इसके द्वितीयक जाइलम में वाहिकाएं होती हैं, दोहरे निषेचन जैसा संलयन प्रदर्शित करता है, और इससे एल्कलॉइड एफेड्रिन प्राप्त होता है।"], "opts_en": ["Only 3 and 5 are correct", "Only 5 is correct", "Only 1 and 5 are correct", "Only 4 and 5 are correct"], "opts_hi": ["केवल 3 और 5 सही हैं", "केवल 5 सही है", "केवल 1 और 5 सही हैं", "केवल 4 और 5 सही हैं"], "ans": 1, "exp_en": "Only statement 5 is correct! Cycas lacks a compact female cone—its megasporophylls are loosely arranged at the stem apex (1 is false); Pinus ovules are unitegmic and pollen is winged/saccate (2 is false); Gnetales (Ephedra, Gnetum, Welwitschia) possess xylem vessels (3 is false); Cycas coralloid roots are apogeotropic and harbor cyanobacteria Anabaena/Nostoc (4 is false).", "exp_hi": "केवल कथन 5 सही है! साइकस में सघन मादा शंकु नहीं होता (1 गलत); पाइनस के बीजांड एकअध्यावरणी और परागकण पंखयुक्त होते हैं (2 गलत); नीटेल्स में जाइलम वाहिकाएं होती हैं (3 गलत); साइकस की प्रवालभ जड़ें अपगुरुत्वानुवर्ती होती हैं और नील-हरित शैवाल एनाबीना/नॉस्टॉक रखती हैं (4 गलत)।", "id": 75}, {"type": "stmt4", "topic": "Algae & Lichens", "q_en": "Consider the following four statements about Algae:", "q_hi": "शैवालों (Algae) के बारे में निम्नलिखित चार कथनों पर विचार करें:", "stmts_en": ["1. In Oedogonium, macrandrous species have antheridia and oogonia on normal-sized filaments, whereas nannandrous species produce dwarf males from androspores.", "2. Ectocarpus exhibits an isomorphic alternation of generations between haploid gametophytes and diploid sporophytes.", "3. Batrachospermum is a freshwater red alga (Rhodophyceae) that appears blue-green or olive-green due to phycoerythrin/phycocyanin ratio.", "4. Floridean starch stored in Rhodophyceae is structurally identical to cellulose with beta-1,4-glycosidic linkages."], "stmts_hi": ["1. ऊडोगोनियम (Oedogonium) में, दीर्घपुंपुष्पी (macrandrous) जातियों में सामान्य आकार के तंतुओं पर पुंधानी और अंडधानी होती हैं, जबकि वामनपुंपुष्पी (nannandrous) जातियां एंड्रोस्पोर से बौने नर उत्पन्न करती हैं।", "2. एक्टोकार्पस (Ectocarpus) अगुणित युग्मकोद्भिद और द्विगुणित बीजाणुद्भिद के बीच समरूपी पीढ़ी एकांतरण प्रदर्शित करता है।", "3. बैट्राकोस्पर्मम (Batrachospermum) एक अलवणजलीय लाल शैवाल (रोडोफाइसी) है जो फाइकोएरिथ्रिन/फाइकोसायनिन अनुपात के कारण नीला-हरा या जैतूनी-हरा दिखाई देता है।", "4. रोडोफाइसी में संचित फ्लोरिडियन स्टार्च बीटा-1,4-ग्लाइकोसिडिक बंधों के साथ संरचनात्मक रूप से सेल्यूलोज के समान होता है।"], "opts_en": ["All 1, 2, 3 and 4 are correct", "Only 3 and 4 are correct", "Only 1, 2 and 3 are correct", "Only 1 and 2 are correct"], "opts_hi": ["सभी 1, 2, 3 और 4 सही हैं", "केवल 3 और 4 सही हैं", "केवल 1, 2 और 3 सही हैं", "केवल 1 और 2 सही हैं"], "ans": 2, "exp_en": "Statements 1, 2, and 3 are true. Statement 4 is false because Floridean starch is an alpha-1,4 / alpha-1,6 branched glucan similar to amylopectin and glycogen, not cellulose.", "exp_hi": "कथन 1, 2 और 3 सत्य हैं। कथन 4 गलत है क्योंकि फ्लोरिडियन स्टार्च अल्फा-1,4 / अल्फा-1,6 शाखित ग्लूकन है जो एमाइलोपेक्टिन और ग्लाइकोजन के समान होता है, सेल्यूलोज के नहीं।", "id": 76}, {"type": "match", "topic": "Embryology (Mammalian Placenta)", "q_en": "Match List-I (Histological Placenta Type) with List-II (Maternal Layers Retained & Example):", "q_hi": "सूची-I (ऊतकीय अपरा प्रकार) को सूची-II (बनी रहने वाली मातृ परतें और उदाहरण) के साथ सुमेलित करें:", "col1_en": ["A. Epitheliochorial", "B. Syndesmochorial", "C. Endotheliochorial", "D. Hemochorial"], "col2_en": ["1. Only maternal capillary endothelium retained; Dog and Cat (Carnivores)", "2. All 3 maternal layers intact (epithelium, connective tissue, endothelium); Pig and Horse", "3. All maternal barriers eroded; chorionic villi bathed directly in maternal blood; Human and Rabbit", "4. Uterine epithelium eroded; chorion contacts maternal connective tissue; Cow and Sheep"], "col1_hi": ["A. एपिथीलियोकोरियल", "B. सिंडेस्मोकोरियल", "C. एंडोथीलियोकोरियल", "D. हीमोकोरियल"], "col2_hi": ["1. केवल मातृ केशिका अंतःस्तर बना रहता है; कुत्ता और बिल्ली (मांसाहारी)", "2. सभी 3 मातृ परतें अक्षुण्ण (उपकला, संयोजी ऊतक, अंतःस्तर); सुअर और घोड़ा", "3. सभी मातृ अवरोध नष्ट; जरायु अंकुर सीधे मातृ रक्त में डूबे रहते हैं; मानव और खरगोश", "4. गर्भाशय उपकला नष्ट; जरायु मातृ संयोजी ऊतक के संपर्क में; गाय और भेड़"], "opts_en": ["A-3, B-4, C-1, D-2", "A-2, B-4, C-1, D-3", "A-2, B-1, C-4, D-3", "A-4, B-2, C-3, D-1"], "opts_hi": ["A-3, B-4, C-1, D-2", "A-2, B-4, C-1, D-3", "A-2, B-1, C-4, D-3", "A-4, B-2, C-3, D-1"], "ans": 1, "exp_en": "Grosser's classification: Epitheliochorial = 6 layers intact (Pig/Horse -> A-2); Syndesmochorial = 5 layers (Ruminants Cow/Sheep -> B-4); Endotheliochorial = 4 layers (Carnivores Dog/Cat -> C-1); Hemochorial = 3 fetal layers only (Primates/Rabbit -> D-3).", "exp_hi": "ग्रॉसर का वर्गीकरण: एपिथीलियोकोरियल = सुअर/घोड़ा (A-2); सिंडेस्मोकोरियल = गाय/भेड़ (B-4); एंडोथीलियोकोरियल = कुत्ता/बिल्ली (C-1); हीमोकोरियल = मानव/खरगोश (D-3)।", "id": 77}, {"type": "stmt4", "topic": "Molecular Biology (DNA Replication)", "q_en": "Examine the following four statements regarding prokaryotic DNA replication in E. coli:", "q_hi": "ई. कोलाई (E. coli) में प्रोकैरियोटिक डीएनए प्रतिकृति के संबंध में निम्नलिखित चार कथनों की जांच करें:", "stmts_en": ["1. DnaA protein binds to 9-mer repeats at oriC to initiate localized melting of the AT-rich 13-mer region.", "2. DnaB helicase translocates in the 5' → 3' direction along the lagging-strand template.", "3. DNA Polymerase I removes RNA primers via its 5' → 3' exonuclease activity and fills gaps via 5' → 3' polymerase activity.", "4. DNA gyrase (a type II topoisomerase) introduces negative supercoils ahead of the replication fork using ATP."], "stmts_hi": ["1. DnaA प्रोटीन AT-समृद्ध 13-mer क्षेत्र के स्थानीयकृत गलन को प्रारंभ करने के लिए oriC पर 9-mer पुनरावृत्तियों से जुड़ता है।", "2. DnaB हेलिकेज पश्चगामी-रज्जुक टेम्पलेट (lagging-strand template) के साथ 5' → 3' दिशा में स्थानांतरित होता है।", "3. डीएनए पॉलीमरेज़ I अपनी 5' → 3' एक्सोन्यूक्लिएज गतिविधि द्वारा आरएनए प्राइमर हटाता है और 5' → 3' पॉलीमरेज़ गतिविधि द्वारा रिक्तियों को भरता है।", "4. डीएनए गाइरेज़ (एक टाइप II टोपोआइसोमेरेज़) ATP का उपयोग करके प्रतिकृति द्विशाख के आगे ऋणात्मक अतिवलयन (negative supercoils) उत्पन्न करता है।"], "opts_en": ["Only 1 and 3 are correct", "All 1, 2, 3 and 4 are correct", "Only 2, 3 and 4 are correct", "Only 1, 2 and 4 are correct"], "opts_hi": ["केवल 1 और 3 सही हैं", "सभी 1, 2, 3 और 4 सही हैं", "केवल 2, 3 और 4 सही हैं", "केवल 1, 2 और 4 सही हैं"], "ans": 1, "exp_en": "All four statements are 100% biochemically accurate descriptions of E. coli chromosomal DNA replication.", "exp_hi": "सभी चार कथन ई. कोलाई गुणसूत्री डीएनए प्रतिकृति के 100% जैव-रासायनिक रूप से सटीक विवरण हैं।", "id": 78}, {"type": "match", "topic": "Bryophytes (Comparative)", "q_en": "Match List-I (Bryophyte Genus) with List-II (Distinctive Morphological / Anatomical Feature):", "q_hi": "सूची-I (ब्रायोफाइट वंश) को सूची-II (विशिष्ट आकारिकीय / शारीरिक विशेषता) के साथ सुमेलित करें:", "col1_en": ["A. Riccia", "B. Marchantia", "C. Pellia", "D. Sphagnum"], "col2_en": ["1. Gemma cups on dorsal thallus surface and stalked umbrella-like antheridiophores/archegoniophores", "2. Sporophyte consists solely of a spherical capsule embedded in gametophyte; foot and seta absent", "3. Retort cells and large dead hyaline water-holding cells alternating with photosynthetic chlorocysts", "4. Elaterophore present at the base of the capsule along with elaters"], "col1_hi": ["A. रिक्सिया (Riccia)", "B. मार्केंशिया (Marchantia)", "C. पेलिया (Pellia)", "D. स्फैगनम (Sphagnum)"], "col2_hi": ["1. पृष्ठीय थैलस सतह पर जेम्मा कप तथा सवृंत छतरीनुमा पुंधानीधर/स्त्रीधानीधर", "2. बीजाणुद्भिद केवल युग्मकोद्भिद में धंसे गोलाकार संपुट से बना होता है; पाद और सीटा अनुपस्थित", "3. रिटॉर्ट कोशिकाएं तथा प्रकाशसंश्लेषी क्लोरोसिस्ट के साथ एकांतरित बड़ी मृत पारभासी जल-धारक कोशिकाएं", "4. इलेटर्स के साथ संपुट के आधार पर इलेटरोफोर (elaterophore) की उपस्थिति"], "opts_en": ["A-1, B-2, C-3, D-4", "A-2, B-1, C-4, D-3", "A-2, B-4, C-1, D-3", "A-3, B-1, C-4, D-2"], "opts_hi": ["A-1, B-2, C-3, D-4", "A-2, B-1, C-4, D-3", "A-2, B-4, C-1, D-3", "A-3, B-1, C-4, D-2"], "ans": 1, "exp_en": "Riccia -> Simplest sporophyte (capsule only, no foot/seta) (A-2); Marchantia -> Gemma cups & gametangiophores (B-1); Pellia -> Basal elaterophore (C-4); Sphagnum -> Retort cells & hyaline cells (D-3).", "exp_hi": "रिक्सिया -> केवल संपुट, पाद और सीटा अनुपस्थित (A-2); मार्केंशिया -> जेम्मा कप (B-1); पेलिया -> आधारीय इलेटरोफोर (C-4); स्फैगनम -> रिटॉर्ट और पारभासी कोशिकाएं (D-3)।", "id": 79}, {"type": "match", "topic": "Chordata (Neuroanatomy)", "q_en": "Match List-I (Cranial Nerve) with List-II (Modality & Primary Innervation):", "q_hi": "सूची-I (कपाल तंत्रिका) को सूची-II (प्रकार और प्राथमिक तंत्रिकायन) के साथ सुमेलित करें:", "col1_en": ["A. Trigeminal (CN V)", "B. Facial (CN VII)", "C. Glossopharyngeal (CN IX)", "D. Vagus (CN X)"], "col2_en": ["1. Mixed; taste from posterior 1/3 of tongue and parotid salivary gland", "2. Mixed; major parasympathetic innervation to thoracic and abdominal viscera", "3. Mixed; facial expression muscles, taste from anterior 2/3 of tongue, submandibular/sublingual glands", "4. Mixed; general sensation from face and motor innervation to muscles of mastication"], "col1_hi": ["A. ट्राइजेमिनल (CN V)", "B. फेशियल (CN VII)", "C. ग्लोसोफैरिंजियल (CN IX)", "D. वेगस (CN X)"], "col2_hi": ["1. मिश्रित; जीभ के पिछले 1/3 भाग से स्वाद और पैरोटिड लार ग्रंथि", "2. मिश्रित; वक्षीय और उदरीय अंतरंग अंगों को प्रमुख परानुकंपी तंत्रिकायन", "3. मिश्रित; चेहरे की अभिव्यक्ति पेशियां, जीभ के अगले 2/3 भाग से स्वाद", "4. मिश्रित; चेहरे से सामान्य संवेदना और चर्वण (mastication) पेशियों को प्रेरक तंत्रिकायन"], "opts_en": ["A-4, B-3, C-1, D-2", "A-2, B-3, C-1, D-4", "A-4, B-1, C-3, D-2", "A-3, B-4, C-2, D-1"], "opts_hi": ["A-4, B-3, C-1, D-2", "A-2, B-3, C-1, D-4", "A-4, B-1, C-3, D-2", "A-3, B-4, C-2, D-1"], "ans": 0, "exp_en": "CN V (Trigeminal) -> Mastication & facial sensation (A-4); CN VII (Facial) -> Facial expression & anterior 2/3 tongue taste (B-3); CN IX (Glossopharyngeal) -> Posterior 1/3 tongue taste & parotid (C-1); CN X (Vagus) -> Thoracic/abdominal viscera (D-2).", "exp_hi": "CN V (ट्राइजेमिनल) -> चर्वण पेशियां (A-4); CN VII (फेशियल) -> जीभ का अगला 2/3 भाग (B-3); CN IX (ग्लोसोफैरिंजियल) -> जीभ का पिछला 1/3 भाग (C-1); CN X (वेगस) -> वक्षीय/उदरीय अंग (D-2)।", "id": 80}, {"type": "oneliner", "topic": "Aschelminthes (Ascaris)", "q_en": "In Ascaris lumbricoides, how many juvenile moults occur inside the human host after ingestion of embryonated eggs, and where does the final moult take place?", "q_hi": "एस्केरिस लुम्ब्रिकोइड्स (Ascaris lumbricoides) में भ्रूणयुक्त अंडों के अंतर्ग्रहण के बाद मानव परपोषी के भीतर कितने किशोर निर्मोचन (juvenile moults) होते हैं, और अंतिम निर्मोचन कहाँ होता है?", "opts_en": ["Three moults inside the human host: 2nd and 3rd in the alveoli of lungs, and 4th (final) in the small intestine", "Two moults in the human stomach and two in the hepatic portal vein", "All four moults occur inside the eggshell before hatching", "One moult inside the soil and three inside the human liver"], "opts_hi": ["मानव परपोषी के भीतर तीन निर्मोचन: दूसरा और तीसरा फेफड़ों की कूपिकाओं (alveoli) में, और चौथा (अंतिम) छोटी आंत में", "दो निर्मोचन मानव आमाशय में और दो यकृत निवाहिका शिरा में", "अंडोत्पत्ति से पहले सभी चार निर्मोचन अंडे के कवच के भीतर होते हैं", "एक निर्मोचन मिट्टी के भीतर और तीन मानव यकृत के भीतर"], "ans": 0, "exp_en": "1st moult occurs inside the egg in soil (forming infective 2nd-stage rhabditiform larva); inside humans, the 2nd and 3rd moults occur in the lung alveoli, and the 4th (final) moult occurs in the small intestine.", "exp_hi": "पहला निर्मोचन मिट्टी में अंडे के भीतर होता है (संक्रामक द्वितीय-अवस्था रैब्डिटिफॉर्म लार्वा बनाता है); मानव के भीतर दूसरा और तीसरा निर्मोचन फेफड़ों की कूपिकाओं में तथा चौथा (अंतिम) निर्मोचन छोटी आंत में होता है।", "id": 81}, {"type": "oneliner", "topic": "Biochemistry (Enzymes)", "q_en": "In enzyme kinetics, an uncompetitive inhibitor binds exclusively to which species, and how does it alter Km and Vmax?", "q_hi": "एंजाइम गतिकी में, एक अप्रतिस्पर्धी संदमक (uncompetitive inhibitor) विशेष रूप से किस प्रजाति से जुड़ता है, और यह Km तथा Vmax को कैसे परिवर्तित करता है?", "opts_en": ["Free enzyme (E); increases apparent Km and leaves Vmax unchanged", "Allosteric site of E; increases both Km and Vmax", "Enzyme-substrate complex (ES); decreases both apparent Km and apparent Vmax proportionally", "Both E and ES equally; decreases Vmax and leaves Km unchanged"], "opts_hi": ["मुक्त एंजाइम (E); आभासी Km को बढ़ाता है और Vmax को अपरिवर्तित रखता है", "E के एलोस्टेरिक स्थल से; Km और Vmax दोनों को बढ़ाता है", "एंजाइम-क्रियाधार संकुल (ES); आभासी Km और आभासी Vmax दोनों को आनुपातिक रूप से कम करता है", "E और ES दोनों से समान रूप से; Vmax को कम करता है और Km को अपरिवर्तित रखता है"], "ans": 2, "exp_en": "An uncompetitive inhibitor binds only to the ES complex (forming ESI), preventing product formation and shifting equilibrium toward ES, thus lowering both apparent Vmax and apparent Km equally (parallel lines on Lineweaver-Burk plot).", "exp_hi": "एक अप्रतिस्पर्धी संदमक केवल ES संकुल से जुड़ता है (ESI बनाता है), जिससे उत्पाद निर्माण रुक जाता है और साम्यावस्था ES की ओर खिसकती है, परिणामस्वरूप आभासी Vmax और आभासी Km दोनों समान रूप से कम हो जाते हैं।", "id": 82}, {"type": "oneliner", "topic": "Pteridophytes (Marsilea)", "q_en": "In Marsilea, the sporocarp is morphologically interpreted as a modified:", "q_hi": "मार्सीलिया (Marsilea) में बीजाणुफलिका (sporocarp) की आकारिकीय व्याख्या किसके रूपांतरण के रूप में की जाती है?", "opts_en": ["Fertile pinna (leaflet) folded along the midrib enclosing sori", "Rhizome apex bearing aggregated sporangia", "Adventitious root nodule enclosing megasporangia", "Modified strobilus formed by fusion of four sporophylls"], "opts_hi": ["मध्यशिरा के साथ मुड़ा हुआ जननक्षम पर्णक (fertile pinna) जो सोराई को घेरे रहता है", "एकत्रित बीजाणुधानियों को धारण करने वाला प्रकंद शीर्ष", "गुरुबीजाणुधानियों को घेरने वाली अपस्थानिक मूल ग्रंथिका", "चार बीजाणुपर्णों के संलयन से बना रूपांतरित शंकु (strobilus)"], "ans": 0, "exp_en": "According to the laminar/pinna hypothesis (supported by vascular anatomy), the Marsilea sporocarp is a modified fertile pinna/leaflet whose margins have folded over and fused to enclose sori.", "exp_hi": "पर्णक परिकल्पना (संवहनी शारीरिकी द्वारा समर्थित) के अनुसार, मार्सीलिया का स्पोरोकार्प एक रूपांतरित जननक्षम पर्णक है जिसके किनारे मुड़कर और संलयित होकर सोराई को घेर लेते हैं।", "id": 83}, {"type": "oneliner", "topic": "Evolution (Hardy-Weinberg)", "q_en": "In a population at Hardy-Weinberg equilibrium for an autosomal recessive lethal disorder (aa) occurring at a frequency of 1 in 10,000 live births, what is the approximate frequency of heterozygous carriers (Aa)?", "q_hi": "एक अलिंगसूत्री अप्रभावी घातक विकार (aa) के लिए हार्डी-वेनबर्ग साम्यावस्था वाली आबादी में, जो 10,000 जीवित जन्मों में 1 की आवृत्ति पर होता है, विषमयुग्मजी वाहकों (Aa) की अनुमानित आवृत्ति क्या है?", "opts_en": ["0.0099 (approx. 1 in 100)", "0.0001 (1 in 10,000)", "0.1980 (approx. 1 in 5)", "0.0198 (approx. 1 in 50)"], "opts_hi": ["0.0099 (लगभग 100 में 1)", "0.0001 (10,000 में 1)", "0.1980 (लगभग 5 में 1)", "0.0198 (लगभग 50 में 1)"], "ans": 3, "exp_en": "q^2 = 1/10,000 = 0.0001 => q = 0.01. Since p + q = 1, p = 0.99. Carrier frequency 2pq = 2 × 0.99 × 0.01 = 0.0198 (approx. 2% or 1 in 50).", "exp_hi": "q^2 = 1/10,000 = 0.0001 => q = 0.01। चूंकि p + q = 1, अतः p = 0.99। वाहक आवृत्ति 2pq = 2 × 0.99 × 0.01 = 0.0198 (लगभग 2% या 50 में 1)।", "id": 84}, {"type": "oneliner", "topic": "Fungi (Puccinia)", "q_en": "Which spore stage of Puccinia graminis tritici is binucleate (dikaryotic), infects barberry leaves, and is formed by meiosis of teliospores?", "q_hi": "पक्सिनिया ग्रैमिनिस ट्रिटिसाई (Puccinia graminis tritici) की कौन-सी बीजाणु अवस्था बर्बरी (barberry) की पत्तियों को संक्रमित करती है और टिलियोस्पोर के अर्धसूत्री विभाजन से बनती है?", "opts_en": ["Pycniospores (dikaryotic)", "Aeciospores (dikaryotic)", "Urediniospores (dikaryotic)", "Basidiospores (monokaryotic haploid)"], "opts_hi": ["पिक्नियोस्पोर (द्विकेंद्रकी)", "एसियोस्पोर (द्विकेंद्रकी)", "यूरिडिनियोस्पोर (द्विकेंद्रकी)", "बेसिडियोस्पोर (एककेंद्रकी अगुणित)"], "ans": 3, "exp_en": "Careful reading! Teliospores (2n) germinate to form a promycelium/basidium that undergoes meiosis to produce haploid, monokaryotic basidiospores (n), which infect the alternate host Berberis vulgaris (barberry).", "exp_hi": "ध्यान दें: टिलियोस्पोर (2n) अंकुरित होकर बेसिडियम बनाते हैं जिसमें अर्धसूत्री विभाजन द्वारा अगुणित, एककेंद्रकी बेसिडियोस्पोर (n) बनते हैं, जो एकांतर परपोषी बर्बरी (Berberis) की पत्तियों को संक्रमित करते हैं।", "id": 85}, {"type": "stmt5", "topic": "Plant Physiology (Photoperiodism & Vernalization)", "q_en": "Evaluate the following five statements regarding Photoperiodism and Vernalization:", "q_hi": "दीप्तिकालिता (Photoperiodism) और वसंतीकरण (Vernalization) के संबंध में निम्नलिखित पांच कथनों का मूल्यांकन करें:", "stmts_en": ["1. In short-day plants (SDPs), interrupting the critical dark period with a brief flash of red light (660 nm) inhibits flowering, which is reversed by subsequent far-red light (730 nm).", "2. Phytochrome Pr absorbs far-red light (730 nm) and converts into the biologically active Pfr form.", "3. The stimulus of photoperiodism is perceived by the shoot apical meristem, whereas vernalization is perceived exclusively by mature leaves.", "4. FLOWERING LOCUS T (FT) protein synthesized in leaf phloem companion cells acts as the mobile florigen signal transported to the shoot apex.", "5. Vernalization in winter wheat is irreversible even if plants are exposed to high temperatures (35–40°C) immediately after cold treatment."], "stmts_hi": ["1. अल्प-प्रदीप्तिकाली पौधों (SDPs) में, लाल प्रकाश (660 nm) की एक संक्षिप्त चमक के साथ क्रांतिक अंधकार अवधि को बाधित करने से पुष्पन रुक जाता है, जो बाद में सुदूर-लाल प्रकाश (730 nm) द्वारा उलट जाता है।", "2. फाइटोक्रोम Pr सुदूर-लाल प्रकाश (730 nm) को अवशोषित करता है और जैविक रूप से सक्रिय Pfr रूप में परिवर्तित हो जाता है।", "3. दीप्तिकालिता का उद्दीपन प्ररोह शीर्षस्थ विभज्योतक द्वारा ग्रहण किया जाता है, जबकि वसंतीकरण विशेष रूप से परिपक्व पत्तियों द्वारा ग्रहण किया जाता है।", "4. पर्ण फ्लोएम सहचर कोशिकाओं में संश्लेषित FLOWERING LOCUS T (FT) प्रोटीन प्ररोह शीर्ष तक ले जाए जाने वाले गतिशील फ्लोरिजेन संकेत के रूप में कार्य करता है।", "5. शीतकालीन गेहूं में वसंतीकरण अपरिवर्तनीय है, भले ही शीत उपचार के तुरंत बाद पौधों को उच्च तापमान (35–40°C) के संपर्क में लाया जाए।"], "opts_en": ["Only 1, 4 and 5 are correct", "Only 1, 2 and 4 are correct", "Only 1 and 4 are correct", "Only 3, 4 and 5 are correct"], "opts_hi": ["केवल 1, 4 और 5 सही हैं", "केवल 1, 2 और 4 सही हैं", "केवल 1 और 4 सही हैं", "केवल 3, 4 और 5 सही हैं"], "ans": 2, "exp_en": "Statements 1 and 4 are correct. Statement 2 is reversed (Pr absorbs red 660 nm; Pfr absorbs far-red 730 nm). Statement 3 is reversed (photoperiodism is perceived by leaves; vernalization by dividing cells of shoot apex/embryo). Statement 5 is false because high temperature causes devernalization.", "exp_hi": "कथन 1 और 4 सही हैं। कथन 2 उलटा है (Pr लाल 660 nm अवशोषित करता है)। कथन 3 उलटा है (दीप्तिकालिता पत्तियों द्वारा और वसंतीकरण प्ररोह शीर्ष/भ्रूण द्वारा ग्रहण किया जाता है)। कथन 5 गलत है क्योंकि उच्च तापमान से विवसंतीकरण (devernalization) हो जाता है।", "id": 86}, {"type": "stmt5", "topic": "Chordata (Pisces, Amphibia, Reptilia, Aves)", "q_en": "Consider the following five statements on Vertebrate comparative biology:", "q_hi": "कशेरुकी तुलनात्मक जीवविज्ञान पर निम्नलिखित पांच कथनों पर विचार करें:", "stmts_en": ["1. In Scoliodon, the spiral valve (scroll valve) inside the intestine increases absorptive surface area and slows food passage.", "2. In Rana tigrina (frog), Bidder's canal is located inside the kidney and conveys spermatozoa from the vasa efferentia into the urinogenital duct.", "3. In Columba livia (pigeon), the pecten is a vascular, comb-like pigmented projection from the blind spot into the vitreous humor aiding nutrition and accommodation.", "4. Both birds and crocodiles possess a three-chambered heart with an incomplete interventricular septum.", "5. In Uromastix, Jacobson's organ (vomeronasal organ) is absent and the skull is diapsid with two temporal fossae."], "stmts_hi": ["1. स्कोलियोडॉन में, आंत के भीतर सर्पिल कपाट (scroll valve) अवशोषण सतह क्षेत्र को बढ़ाता है और भोजन के मार्ग को धीमा करता है।", "2. राना टिग्रिना (मेंढक) में, बिडर की नाल (Bidder's canal) वृक्क के भीतर स्थित होती है और शुक्राणुओं को शुक्रवाहिकाओं से मूत्रजनन वाहिनी में ले जाती है।", "3. कोलंबा लिविया (कबूतर) में, पेक्टेन (pecten) अंध बिंदु से काचाभ द्रव (vitreous humor) में निकला एक संवहनी, कंघी जैसा वर्णकयुक्त प्रवर्ध है जो पोषण और समंजन में सहायता करता है।", "4. पक्षियों और मगरमच्छों दोनों में अपूर्ण अंतरानिलय पट वाला तीन-कक्षीय हृदय होता है।", "5. यूरोमैस्टिक्स (Uromastix) में जैकबसन अंग अनुपस्थित होता है और खोपड़ी दो शंख खातों के साथ डायप्सिड होती है।"], "opts_en": ["Only 2, 3 and 4 are correct", "All 1, 2, 3, 4 and 5 are correct", "Only 1, 2 and 3 are correct", "Only 1, 3 and 5 are correct"], "opts_hi": ["केवल 2, 3 और 4 सही हैं", "सभी 1, 2, 3, 4 और 5 सही हैं", "केवल 1, 2 और 3 सही हैं", "केवल 1, 3 और 5 सही हैं"], "ans": 2, "exp_en": "Statements 1, 2, and 3 are true. Statement 4 is false because both crocodiles and birds have a complete four-chambered heart. Statement 5 is false because Uromastix has a well-developed Jacobson's organ in the roof of the buccal cavity.", "exp_hi": "कथन 1, 2 और 3 सत्य हैं। कथन 4 गलत है क्योंकि मगरमच्छों और पक्षियों दोनों में पूर्ण चार-कक्षीय हृदय होता है। कथन 5 गलत है क्योंकि यूरोमैस्टिक्स की मुखगुहा की छत में सुविकसित जैकबसन अंग होता है।", "id": 87}, {"type": "oneliner", "topic": "Embryology (Chick)", "q_en": "During gastrulation in a chick embryo, Hensen's node (primitive knot) is functionally homologous to which structure in amphibian gastrulation?", "q_hi": "चूजे (Chick) के भ्रूण में गैस्ट्रुलेशन के दौरान, हेंसन की गाँठ (Hensen's node) उभयचर गैस्ट्रुलेशन की किस संरचना के कार्यात्मक रूप से समजात (homologous) है?", "opts_en": ["Yolk plug of the late gastrula", "Ventral lip of the blastopore", "Grey crescent of the unsegmented zygote", "Dorsal lip of the blastopore (Spemann's organizer)"], "opts_hi": ["विलंबित गैस्ट्रुला का पीतक प्लग (Yolk plug)", "ब्लास्टोपोर का अधर ओष्ठ (Ventral lip)", "अखंडित युग्मनज का धूसर अर्धचंद्र (Grey crescent)", "ब्लास्टोपोर का पृष्ठीय ओष्ठ (स्पेमैन का संगठनकर्ता / Spemann's organizer)"], "ans": 3, "exp_en": "Hensen's node at the anterior end of the primitive streak in avian/mammalian embryos acts as the primary embryonic organizer, functionally homologous to the dorsal lip of the amphibian blastopore.", "exp_hi": "पक्षी/स्तनधारी भ्रूणों में आद्य रेखा (primitive streak) के अग्र सिरे पर स्थित हेंसन की गाँठ प्राथमिक भ्रूणीय संगठनकर्ता के रूप में कार्य करती है, जो उभयचर ब्लास्टोपोर के पृष्ठीय ओष्ठ के समजात है।", "id": 88}, {"type": "oneliner", "topic": "Plant Embryology (Polygonum)", "q_en": "In a mature Polygonum-type (monosporic, 8-nucleate) embryo sac, what is the ploidy of the central cell just after triple fusion and the antipodals respectively?", "q_hi": "एक परिपक्व पॉलीगोनम-प्रकार (एकबीजाणुज, 8-केंद्रकी) भ्रूणकोष में, त्रिसंलयन (triple fusion) के ठीक बाद केंद्रीय कोशिका और प्रतिव्यासांत कोशिकाओं (antipodals) की गुणितता क्रमशः क्या होती है?", "opts_en": ["2n and 3n", "3n and n", "2n and n", "3n and 2n"], "opts_hi": ["2n और 3n", "3n और n", "2n और n", "3n और 2n"], "ans": 1, "exp_en": "In Polygonum-type embryo sac, two haploid polar nuclei (n + n) fuse with one haploid male gamete (n) during triple fusion to form a triploid (3n) primary endosperm nucleus in the central cell, while the 3 antipodal cells remain haploid (n).", "exp_hi": "पॉलीगोनम-प्रकार के भ्रूणकोष में, दो अगुणित ध्रुवीय केंद्रक (n + n) त्रिसंलयन के दौरान एक अगुणित नर युग्मक (n) से संलयित होकर केंद्रीय कोशिका में त्रिगुणित (3n) प्राथमिक भ्रूणपोष केंद्रक बनाते हैं, जबकि 3 प्रतिव्यासांत कोशिकाएं अगुणित (n) रहती हैं।", "id": 89}, {"type": "oneliner", "topic": "Lichens", "q_en": "Which specialized vegetative reproductive structures in lichens consist of a few algal cells enveloped by fungal hyphae and appear as powdery granules on the thallus surface?", "q_hi": "लाइकेन में कौन-सी विशिष्ट कायिक जनन संरचनाएं कवक तंतुओं से घिरी कुछ शैवाल कोशिकाओं से बनी होती हैं और थैलस की सतह पर चूर्णिल कणिकाओं के रूप में दिखाई देती हैं?", "opts_en": ["Soredia", "Cephalodia", "Perithecia", "Cyphellae"], "opts_hi": ["सोरेडिया (Soredia)", "सिफैलोडिया (Cephalodia)", "पेरिथीसिया (Perithecia)", "साइफेली (Cyphellae)"], "ans": 0, "exp_en": "Soredia are microscopic, non-corticate powdery propagules containing a few phycobiont cells wrapped in mycobiont hyphae, dispersed by wind for vegetative propagation in lichens.", "exp_hi": "सोरेडिया सूक्ष्म, वल्कुटहीन चूर्णिल प्रवर्ध होते हैं जिनमें कवक तंतुओं से लिपटी कुछ शैवाल कोशिकाएं होती हैं, जो लाइकेन में कायिक प्रवर्धन के लिए वायु द्वारा प्रकीर्णित होते हैं।", "id": 90}];
+
+let candidateName = "";
+let currentIdx = 0;
+let userAnswers = new Array(QUESTIONS.length).fill(null);
+let visited = new Array(QUESTIONS.length).fill(false);
+let markedReview = new Array(QUESTIONS.length).fill(false);
+let totalSeconds = 90 * 60; // 90 minutes countdown
+let timerInterval = null;
+let testSubmitted = false;
+
+function startTest() {
+  const input = document.getElementById("candidateName");
+  const err = document.getElementById("nameError");
+  const val = input.value.trim();
+  if (!val) {
+    err.style.display = "block";
+    input.focus();
+    return;
+  }
+  err.style.display = "none";
+  candidateName = val;
+  document.getElementById("displayCandName").textContent = "Candidate: " + candidateName;
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("examScreen").classList.add("active");
+
+  buildPalette();
+  loadQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    totalSeconds--;
+    if (totalSeconds <= 0) {
+      totalSeconds = 0;
+      updateTimerDisplay();
+      clearInterval(timerInterval);
+      alert("Time is up! Your test is being submitted automatically.");
+      submitTest();
+      return;
+    }
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+  const el = document.getElementById("timerDisplay");
+  el.textContent = String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+  if (totalSeconds <= 300) {
+    el.classList.add("danger");
+  }
+}
+
+function buildPalette() {
+  const grid = document.getElementById("paletteGrid");
+  grid.innerHTML = "";
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const btn = document.createElement("button");
+    btn.className = "p-btn";
+    btn.id = "pbtn-" + i;
+    btn.textContent = i + 1;
+    btn.onclick = () => loadQuestion(i);
+    grid.appendChild(btn);
+  }
+  updatePaletteStyles();
+}
+
+function updatePaletteStyles() {
+  let cntAns = 0, cntNotAns = 0, cntRev = 0, cntNotVis = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const btn = document.getElementById("pbtn-" + i);
+    if (!btn) continue;
+    btn.className = "p-btn";
+    if (i === currentIdx) btn.classList.add("current");
+
+    if (markedReview[i]) {
+      btn.classList.add("marked");
+      cntRev++;
+    } else if (userAnswers[i] !== null) {
+      btn.classList.add("answered");
+      cntAns++;
+    } else if (visited[i]) {
+      btn.classList.add("not-answered");
+      cntNotAns++;
+    } else {
+      cntNotVis++;
+    }
+  }
+  document.getElementById("cntAns").textContent = cntAns;
+  document.getElementById("cntNotAns").textContent = cntNotAns;
+  document.getElementById("cntRev").textContent = cntRev;
+  document.getElementById("cntNotVis").textContent = cntNotVis;
+}
+
+function loadQuestion(idx) {
+  currentIdx = idx;
+  visited[idx] = true;
+  const q = QUESTIONS[idx];
+
+  document.getElementById("qHeaderNum").textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+  document.getElementById("qTopicTag").textContent = q.topic;
+
+  let html = `
+    <div class="q-text-en">Q${idx + 1}. ${q.q_en}</div>
+    <div class="q-text-hi">प्र.${idx + 1}. ${q.q_hi}</div>
+  `;
+
+  if (q.type === "stmt4" || q.type === "stmt5") {
+    html += `<div class="stmt-box">`;
+    for (let s = 0; s < q.stmts_en.length; s++) {
+      html += `
+        <div class="stmt-item">
+          <div class="stmt-en">${q.stmts_en[s]}</div>
+          <div class="stmt-hi">${q.stmts_hi[s]}</div>
+        </div>
+      `;
+    }
+    html += `</div>`;
+  } else if (q.type === "match") {
+    html += `
+      <div class="match-table-wrap">
+        <table class="match-table">
+          <thead>
+            <tr>
+              <th>List-I (सूची-I)</th>
+              <th>List-II (सूची-II)</th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+    for (let r = 0; r < 4; r++) {
+      html += `
+        <tr>
+          <td>
+            <div class="m-en">${q.col1_en[r]}</div>
+            <div class="m-hi">${q.col1_hi[r]}</div>
+          </td>
+          <td>
+            <div class="m-en">${q.col2_en[r]}</div>
+            <div class="m-hi">${q.col2_hi[r]}</div>
+          </td>
+        </tr>
+      `;
+    }
+    html += `</tbody></table></div>`;
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  html += `<div class="options-list">`;
+  for (let o = 0; o < 4; o++) {
+    const isSel = userAnswers[idx] === o ? "selected" : "";
+    html += `
+      <div class="option-card ${isSel}" onclick="selectOption(${o})">
+        <div class="opt-circle">${letters[o]}</div>
+        <div class="opt-content">
+          <div class="opt-en">${q.opts_en[o]}</div>
+          <div class="opt-hi">${q.opts_hi[o]}</div>
+        </div>
+      </div>
+    `;
+  }
+  html += `</div>`;
+
+  document.getElementById("questionBody").innerHTML = html;
+  updatePaletteStyles();
+}
+
+function selectOption(optIdx) {
+  userAnswers[currentIdx] = optIdx;
+  loadQuestion(currentIdx);
+}
+
+function clearResponse() {
+  userAnswers[currentIdx] = null;
+  markedReview[currentIdx] = false;
+  loadQuestion(currentIdx);
+}
+
+function toggleMarkReview() {
+  markedReview[currentIdx] = !markedReview[currentIdx];
+  updatePaletteStyles();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) loadQuestion(currentIdx - 1);
+}
+
+function saveAndNext() {
+  if (currentIdx < QUESTIONS.length - 1) {
+    loadQuestion(currentIdx + 1);
+  } else {
+    updatePaletteStyles();
+  }
+}
+
+function confirmSubmit() {
+  const answeredCount = userAnswers.filter(a => a !== null).length;
+  const ok = confirm(`You have answered ${answeredCount} out of ${QUESTIONS.length} questions.\nAre you sure you want to submit the test?`);
+  if (ok) submitTest();
+}
+
+// Custom Piecewise Linear Expected Percentile Formula:
+// <= 0 -> 0.00
+// 0 to 154 -> linear from 0.00 to 50.00
+// 154 to 264 -> linear from 50.00 to 100.00
+// >= 264 -> 100.00
+function computeExpectedPercentile(score) {
+  if (score <= 0) return "0.00";
+  if (score >= 264) return "100.00";
+  let pct = 0;
+  if (score <= 154) {
+    pct = (score / 154) * 50;
+  } else {
+    pct = 50 + ((score - 154) / (264 - 154)) * 50;
+  }
+  return pct.toFixed(2);
+}
+
+function submitTest() {
+  if (testSubmitted) return;
+  testSubmitted = true;
+  clearInterval(timerInterval);
+
+  const elapsed = (90 * 60) - totalSeconds;
+  const eMins = Math.floor(elapsed / 60);
+  const eSecs = elapsed % 60;
+
+  let correct = 0, wrong = 0, skipped = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (userAnswers[i] === null) {
+      skipped++;
+    } else if (userAnswers[i] === QUESTIONS[i].ans) {
+      correct++;
+    } else {
+      wrong++;
+    }
+  }
+
+  const posMarks = correct * 3;
+  const negMarks = wrong * 1;
+  const totalScore = posMarks - negMarks;
+  const percentile = computeExpectedPercentile(totalScore);
+  const attempted = correct + wrong;
+  const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(2) : "0.00";
+
+  const todayStr = new Date().toLocaleDateString("en-IN", {
+    day: "2-digit", month: "short", year: "numeric"
+  });
+
+  document.getElementById("resCandidateInfo").textContent =
+    `Candidate: ${candidateName} | Date: ${todayStr} | Time Taken: ${eMins}m ${eSecs}s`;
+
+  document.getElementById("resTotalScore").textContent = `${totalScore} / 270`;
+  document.getElementById("resPercentile").textContent = `${percentile}%ile`;
+  document.getElementById("resCorrect").textContent = correct;
+  document.getElementById("resPosMarks").textContent = `+${posMarks} Marks`;
+  document.getElementById("resWrong").textContent = wrong;
+  document.getElementById("resNegMarks").textContent = `-${negMarks} Marks`;
+  document.getElementById("resSkipped").textContent = skipped;
+  document.getElementById("resAccuracy").textContent = `${accuracy}%`;
+
+  renderSolutions("all");
+
+  document.getElementById("examScreen").classList.remove("active");
+  document.getElementById("resultScreen").classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function filterSolutions(mode, btnEl) {
+  document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+  btnEl.classList.add("active");
+  renderSolutions(mode);
+}
+
+function renderSolutions(filterMode) {
+  const container = document.getElementById("solutionsContainer");
+  const letters = ["A", "B", "C", "D"];
+  let html = "";
+
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const q = QUESTIONS[i];
+    const uAns = userAnswers[i];
+    let status = "skipped";
+    if (uAns !== null) {
+      status = (uAns === q.ans) ? "correct" : "wrong";
+    }
+
+    if (filterMode !== "all" && status !== filterMode) continue;
+
+    let badgeHtml = `<span class="rev-status st-skipped">Unattempted (0)</span>`;
+    if (status === "correct") badgeHtml = `<span class="rev-status st-correct">Correct (+3)</span>`;
+    if (status === "wrong") badgeHtml = `<span class="rev-status st-wrong">Incorrect (-1)</span>`;
+
+    html += `
+      <div class="review-card ${status}">
+        <div class="rev-head">
+          <div><strong>Q${i + 1}.</strong> <span class="tag-topic">${q.topic}</span></div>
+          ${badgeHtml}
+        </div>
+        <div class="q-text-en" style="font-size:0.98rem;">${q.q_en}</div>
+        <div class="q-text-hi" style="font-size:0.95rem; margin-bottom:10px;">${q.q_hi}</div>
+    `;
+
+    if (q.type === "stmt4" || q.type === "stmt5") {
+      html += `<div class="stmt-box" style="padding:10px 12px; margin-bottom:10px;">`;
+      for (let s = 0; s < q.stmts_en.length; s++) {
+        html += `
+          <div class="stmt-item">
+            <div class="stmt-en" style="font-size:0.89rem;">${q.stmts_en[s]}</div>
+            <div class="stmt-hi" style="font-size:0.86rem;">${q.stmts_hi[s]}</div>
+          </div>
+        `;
+      }
+      html += `</div>`;
+    } else if (q.type === "match") {
+      html += `
+        <div class="match-table-wrap" style="margin-bottom:10px;">
+          <table class="match-table" style="font-size:0.86rem;">
+            <thead>
+              <tr><th>List-I (सूची-I)</th><th>List-II (सूची-II)</th></tr>
+            </thead>
+            <tbody>
+      `;
+      for (let r = 0; r < 4; r++) {
+        html += `
+          <tr>
+            <td><div class="m-en">${q.col1_en[r]}</div><div class="m-hi">${q.col1_hi[r]}</div></td>
+            <td><div class="m-en">${q.col2_en[r]}</div><div class="m-hi">${q.col2_hi[r]}</div></td>
+          </tr>
+        `;
+      }
+      html += `</tbody></table></div>`;
+    }
+
+    for (let o = 0; o < 4; o++) {
+      let cls = "rev-opt";
+      let marker = "";
+      if (o === q.ans) {
+        cls += " ans-true";
+        marker = " &#10004; [Correct Answer]";
+      }
+      if (uAns === o && o !== q.ans) {
+        cls += " ans-user-wrong";
+        marker = " &#10008; [Your Choice]";
+      } else if (uAns === o && o === q.ans) {
+        marker = " &#10004; [Your Choice - Correct]";
+      }
+      html += `
+        <div class="${cls}">
+          <strong>(${letters[o]})</strong> ${q.opts_en[o]} / <span style="color:#1e40af;">${q.opts_hi[o]}</span> <strong>${marker}</strong>
+        </div>
+      `;
+    }
+
+    html += `
+        <div class="exp-box">
+          <div><strong>Explanation (English):</strong> ${q.exp_en}</div>
+          <div style="margin-top:5px;"><strong>व्याख्या (हिन्दी):</strong> ${q.exp_hi}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = html || `<p style="text-align:center; color:var(--muted); padding:20px;">No questions match this filter.</p>`;
+}
+</script>
+</body>
+</html>
